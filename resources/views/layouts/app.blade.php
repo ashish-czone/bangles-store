@@ -1,0 +1,19 @@
+<html>
+<head>
+    <title>App Name - @yield('title')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet"/>
+    @stack('styles')
+</head>
+<body>
+@section('sidebar')
+
+@show
+
+<div class="container">
+    @yield('content')
+</div>
+<script type="application/javascript" src="{{ asset('js/app.js') }}"></script>
+@stack('scripts')
+</body>
+</html>

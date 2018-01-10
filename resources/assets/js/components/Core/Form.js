@@ -1,0 +1,144 @@
+import React, {Component} from 'react'
+import {FormGroup,ControlLabel,FormControl,HelpBlock, Button} from 'react-bootstrap'
+import Spinner from './Spinner'
+import ValidationErrors from './ValidationErrors'
+import FlashMessage from './FlashMessage'
+
+class InputRow extends Component{
+
+    constructor(props){
+        super(props);
+        this.state = {
+            value: props.value
+        };
+    }
+
+    handleChange(e) {
+        this.setState({ value: e.target.value });
+        if(this.props.onChange){
+            this.props.onChange(e);
+        }
+    }
+
+    getValidationState() {
+        const length = this.state.value.length;
+        if (length > 10) return 'success';
+        else if (length > 5) return 'warning';
+        else if (length > 0) return 'error';
+        return null;
+    }
+
+    render(){
+        let label = this.props.noLabel === true? null : (this.props.label || this.props.name);
+        let placeholder = this.props.placeholder || this.props.name;
+        let props = this.props;
+        if(this.props.type === 'select'){
+            props = Object.assign({}, this.props, {
+                componentClass: 'select',
+                placeholder: 'select'
+            })
+        }
+        return <FormGroup
+            controlId={this.props.controlId}
+            validationState={(this.props.errors && this.props.errors.length > 0)? 'error': null}
+        >
+            {label &&
+                <ControlLabel>{label}</ControlLabel>
+            }
+            {this.props.type === 'select' && <FormControl
+                {...props}
+                onChange={this.handleChange.bind(this)}
+            >
+                {this.props.options && Object.keys(this.props.options) && Object.keys(this.props.options).map((option, index) => {
+                    return <option key={index} value={option}>{this.props.options[option]}</option>
+                })}
+                {this.props.options && this.props.options.constructor === 'Array' && this.props.options.map((option, index) => {
+                    return <option key={index} value={option}>{option}</option>
+                })}
+            </FormControl>
+            }
+            {(this.props.type === 'text' || this.props.type === 'file' || this.props.type === 'date' || this.props.type === 'dateime') &&
+            <FormControl
+                {...props}
+                placeholder={placeholder}
+                value={this.state.value}
+                onChange={this.handleChange.bind(this)}
+            />
+            }
+
+
+
+            {this.props.errors && this.props.errors.length > 0 && this.props.errors.map((error, index) => {
+                return <p key={index} className="text-danger">{error}</p>
+            })}
+            <FormControl.Feedback />
+            {this.props.help &&
+                <HelpBlock>{this.props.help}</HelpBlock>
+            }
+        </FormGroup>
+    }
+}
+
+class ButtonRow extends Component{
+
+
+    render(){
+        let label = this.props.label || 'Submit';
+        let type = this.props.type || 'submit';
+        let classes = this.props.className || "btn btn-primary";
+        return <Button type={type} className={classes} disabled={this.props.loading?true:false}>{label}
+            {this.props.loading && <Spinner/>}
+            </Button>
+    }
+}
+
+class Form extends Component{
+
+    constructor(){
+        super()
+        this.state = {
+            errors: [],
+            loading: false
+        }
+    }
+
+    handleSubmit(e){
+        e.preventDefault();
+        let method = this.props.method || 'POST';
+        this.setState({loading: true});
+
+        axios.post(this.props.action, $(e.target).serialize())
+            .then( (response) => {
+                this.props.onSubmit && this.props.onSubmit(response.data);
+                this.setState({loading: false});
+                if(this.props.successmessage){
+                    FlashMessage.showSuccess(this.props.successmessage);
+                }
+                if(this.props.successredirect){
+                    window.location.href = this.props.successredirect;
+                }
+            })
+            .catch( (error) => {
+                if(error.response.status === 422){
+                    this.setState({errors: error.response.data.errors});
+                }
+                this.setState({loading: false});
+            });
+    }
+
+    render(){
+        return <form onSubmit={this.handleSubmit.bind(this)}>
+            <ValidationErrors messages={this.state.errors}/>
+            {React.Children.map(this.props.children, (child) => {
+                return React.cloneElement(child, {
+                        errors:this.state.errors[child.props.name],
+                        loading: this.state.loading
+                    })
+
+            })}
+            </form>
+    }
+}
+
+
+export {InputRow,ButtonRow,Form}
