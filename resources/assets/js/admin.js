@@ -21,6 +21,7 @@ let reactComponents = {
     CrudTable: require('./components/Core/Crud/CrudTable').default,
     SearchForm: require('./components/Core/Crud/SearchForm').default,
     FlashMessage: require('./components/Core/FlashMessage').default,
+    ProductForm: require('./components/Catalog/ProductForm').default,
 };
 _.each(document.querySelectorAll('[data-react]'), element => {
     let props ={};

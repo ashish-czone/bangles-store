@@ -1,5 +1,5 @@
 import React, {Component} from 'react'
-import {FormGroup,ControlLabel,FormControl,HelpBlock, Button} from 'react-bootstrap'
+import {FormGroup,ControlLabel,FormControl,HelpBlock, Button,InputGroup, Checkbox, Radio} from 'react-bootstrap'
 import Spinner from './Spinner'
 import ValidationErrors from './ValidationErrors'
 import FlashMessage from './FlashMessage'
@@ -28,24 +28,8 @@ class InputRow extends Component{
         return null;
     }
 
-    render(){
-        let label = this.props.noLabel === true? null : (this.props.label || this.props.name);
-        let placeholder = this.props.placeholder || this.props.name;
-        let props = this.props;
-        if(this.props.type === 'select'){
-            props = Object.assign({}, this.props, {
-                componentClass: 'select',
-                placeholder: 'select'
-            })
-        }
-        return <FormGroup
-            controlId={this.props.controlId}
-            validationState={(this.props.errors && this.props.errors.length > 0)? 'error': null}
-        >
-            {label &&
-                <ControlLabel>{label}</ControlLabel>
-            }
-            {this.props.type === 'select' && <FormControl
+    control(props, placeholder, label){
+        return [this.props.type === 'select' && <FormControl
                 {...props}
                 onChange={this.handleChange.bind(this)}
             >
@@ -55,17 +39,51 @@ class InputRow extends Component{
                 {this.props.options && this.props.options.constructor === 'Array' && this.props.options.map((option, index) => {
                     return <option key={index} value={option}>{option}</option>
                 })}
-            </FormControl>
-            }
-            {(this.props.type === 'text' || this.props.type === 'file' || this.props.type === 'date' || this.props.type === 'dateime') &&
-            <FormControl
-                {...props}
-                placeholder={placeholder}
-                value={this.state.value}
-                onChange={this.handleChange.bind(this)}
-            />
+            </FormControl>,
+
+        (this.props.type === 'text' || this.props.type === 'textarea' || this.props.type === 'file' || this.props.type === 'date' || this.props.type === 'dateime') &&
+        <FormControl
+            {...props}
+            placeholder={placeholder}
+            value={this.state.value}
+            onChange={this.handleChange.bind(this)}
+        />,
+            this.props.type === 'checkbox' && <Checkbox {...props}
+                                                        placeholder={placeholder}
+                                                        value={this.state.value}
+                                                        onChange={this.handleChange.bind(this)}>
+                {label}
+            </Checkbox>,
+            this.props.type === 'radio' && <Radio {...props}
+                                                        placeholder={placeholder}
+                                                        value={this.state.value}
+                                                        onChange={this.handleChange.bind(this)}>
+                {label}
+            </Radio>
+        ]
+    }
+
+    render(){
+        let label = this.props.noLabel === true? null : (this.props.label || this.props.name);
+        let placeholder = this.props.placeholder || this.props.name;
+        let props = this.props;
+        if(this.props.type === 'select' || this.props.type === 'textarea'){
+            props = Object.assign({}, this.props, {
+                componentClass: this.props.type,
+                placeholder: 'select'
+            })
+        }
+        return <FormGroup
+            controlId={this.props.controlId}
+            validationState={(this.props.errors && this.props.errors.length > 0)? 'error': null}
+        >
+            {label && this.props.type !== 'radio' && this.props.type !== 'checkbox' &&
+                <ControlLabel>{label}</ControlLabel>
             }
 
+            {this.props.addon && <InputGroup>
+                <InputGroup.Addon>{this.props.addon}</InputGroup.Addon>{this.control(props, placeholder, label)}</InputGroup>}
+            {!this.props.addon && this.control(props, placeholder, label)}
 
 
             {this.props.errors && this.props.errors.length > 0 && this.props.errors.map((error, index) => {
