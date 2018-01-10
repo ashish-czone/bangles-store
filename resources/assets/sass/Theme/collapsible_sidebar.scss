@@ -13,9 +13,12 @@ $sidebarHeader: lighten(#8eb4cb, 10%);
   min-height: 100vh;
 }
 
+/**
+//To completely hide the sidebar, uncomment the line below
 #sidebar.active {
   margin-left: -250px;
 }
+ */
 
 #sidebar {
   /* don't forget to add all the previously mentioned styles here too */
