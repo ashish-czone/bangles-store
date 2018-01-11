@@ -29,6 +29,7 @@
     "react-bootstrap": "^0.31.5",
     "react-bootstrap-datetimepicker": "git://github.com/Eonasdan/bootstrap-datetimepicker.git#master",
     "react-file-reader-input": "^1.1.4",
-    "react-prop-types": "^0.4.0"
+    "react-prop-types": "^0.4.0",
+    "react-tinymce": "^0.7.0"
   }
 }

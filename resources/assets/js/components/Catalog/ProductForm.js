@@ -30,7 +30,7 @@ export default class ProductForm extends Component{
                 <Panel>
                     <InputRow type="text" name="product[title]" model={model} label="Title"/>
                     <InputRow type="text" name="product[sku]" label="SKU (Stock Keeping Unit)"/>
-                    <InputRow type="textarea" name="product[description]"/>
+                    <InputRow type="editor" name="product[description]"/>
                     <InputRow type="text" name="product[product_type]" label="Type (optional)"/>
                     <InputRow type="text" name="product[vendor]" label="Vendor (optional)"/>
                 </Panel>

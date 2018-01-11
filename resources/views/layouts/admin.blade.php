@@ -15,7 +15,9 @@
     </div>
 
 </div>
+<script src="//tinymce.cachefly.net/4.2/tinymce.min.js"></script>
 <script type="application/javascript" src="{{ asset('js/admin.js') }}"></script>
+
 @stack('scripts')
 </body>
 </html>

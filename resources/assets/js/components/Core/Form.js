@@ -4,6 +4,7 @@ import Spinner from './Spinner'
 import ValidationErrors from './ValidationErrors'
 import FlashMessage from './FlashMessage'
 import FileReaderInput from 'react-file-reader-input';
+import TinyMCE from 'react-tinymce';
 
 class InputRow extends Component{
 
@@ -23,6 +24,10 @@ class InputRow extends Component{
         if(this.props.onChange){
             this.props.onChange(e);
         }
+    }
+
+    handleEditorChange(e) {
+        console.log(e.target.getContent());
     }
 
     handleFileAdd(e, results){
@@ -48,7 +53,16 @@ class InputRow extends Component{
     }
 
     control(props, placeholder, label){
-        return [this.props.type === 'select' && <FormControl
+        return [
+            this.props.type === 'editor' && <TinyMCE
+                content="<p>This is the initial content of the editor</p>"
+                config={{
+                    plugins: 'autolink link image lists print preview',
+                    toolbar: 'undo redo | bold italic | alignleft aligncenter alignright'
+                }}
+                onChange={this.handleEditorChange.bind(this)}
+            />,
+            this.props.type === 'select' && <FormControl
                 {...props}
                 onChange={this.handleChange.bind(this)}
             >
