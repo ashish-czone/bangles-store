@@ -38,27 +38,31 @@ export default class ProductForm extends Component{
                     <InputRow type="file" name="product[images][]" multiple/>
                 </Panel>
                 <Panel>
-                    <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="product[price]"/>
-                    </div>
-                    <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="product[compare_at_price]"/>
-                    </div>
-                    <div className="col-md-6">
-                    <InputRow type="checkbox" name="product[taxable]" label="Is Taxable?"/>
+                    <div className="row">
+                        <div className="col-md-6">
+                        <InputRow addon="Rs." type="text" name="product[price]"/>
+                        </div>
+                        <div className="col-md-6">
+                        <InputRow addon="Rs." type="text" name="product[compare_at_price]"/>
+                        </div>
+                        <div className="col-md-6">
+                        <InputRow type="checkbox" name="product[taxable]" label="Is Taxable?"/>
+                        </div>
                     </div>
                 </Panel>
                 <Panel>
                     <h3>Shipping</h3>
                     <InputRow type="checkbox" name="product[requires_shipping]" label="Requires Shipping?"/>
-                    <InputRow type="text" name="product[weight]" label="Weight" addonAfter={
+                    <div className="row">
+                    <InputRow bsClass="col-md-4" type="text" name="product[weight]" label="Weight" addonAfter={
                         <FormControl componentClass="select" bsClass="no-border no-background" name="product[weight_unit]">
-                            <option value="kg">Kg</option>
+                            <option value="kg">kg</option>
                             <option value="g">g</option>
                             <option value="oz">oz</option>
                             <option value="lb">lb</option>
                         </FormControl>
                     }/>
+                    </div>
                 </Panel>
                 <Panel>
                     <h3>Add Variants</h3>

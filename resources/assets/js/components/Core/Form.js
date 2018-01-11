@@ -120,6 +120,7 @@ class InputRow extends Component{
         return <FormGroup
             controlId={this.props.controlId}
             validationState={(this.props.errors && this.props.errors.length > 0)? 'error': null}
+            bsClass={this.props.bsClass}
         >
             {label && this.props.type !== 'radio' && this.props.type !== 'checkbox' &&
                 <ControlLabel>{label}</ControlLabel>
