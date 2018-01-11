@@ -15,25 +15,26 @@ export default class ProductForm extends Component{
     render(){
         let model = this.props.model || {};
         return <Form {...this.props} onSubmit={this.onSubmit.bind(this)}>
+            <input type="hidden" name="_token" value={this.props.token}/>
             <div className="row">
             <div className="col-md-8">
                 <Panel>
-                    <InputRow type="text" name="title"/>
-                    <InputRow type="text" name="sku" label="SKU (Stock Keeping Unit)"/>
-                    <InputRow type="textarea" name="description"/>
+                    <InputRow type="text" name="product[title]" label="Title"/>
+                    <InputRow type="text" name="product[sku]" label="SKU (Stock Keeping Unit)"/>
+                    <InputRow type="textarea" name="product[description]"/>
                 </Panel>
                 <Panel>
-                    <InputRow type="file" name="images" multiple/>
+                    <InputRow type="file" name="product[images][]" multiple/>
                 </Panel>
                 <Panel>
                     <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="price"/>
+                    <InputRow addon="Rs." type="text" name="product[variant][price]"/>
                     </div>
                     <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="compare_at_price"/>
+                    <InputRow addon="Rs." type="text" name="product[variant][compare_at_price]"/>
                     </div>
                     <div className="col-md-6">
-                    <InputRow type="checkbox" name="taxable" label="Is Taxable?"/>
+                    <InputRow type="checkbox" name="product[variant][taxable]" label="Is Taxable?"/>
                     </div>
                 </Panel>
                 <Panel>
@@ -42,16 +43,16 @@ export default class ProductForm extends Component{
                         {(idx) => {
                             return <div className="row">
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"variants["+idx+"][color]"} placeholder="Color" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][color]"} placeholder="Color" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"variants["+idx+"][size]"} placeholder="Size" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][size]"} placeholder="Size" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow addon="Rs." type="text" name={"variants["+idx+"][price]"} placeholder="Price" noLabel/>
+                                    <InputRow addon="Rs." type="text" name={"product[variants]["+idx+"][price]"} placeholder="Price" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"variants["+idx+"][sku]"} placeholder="SKU" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][sku]"} placeholder="SKU" noLabel/>
                                 </div>
                             </div>
                         }}
@@ -61,7 +62,7 @@ export default class ProductForm extends Component{
             <div className="col-md-4">
 
                 <Panel>
-                    <InputRow type="checkbox" name="categories"/>
+                    <InputRow type="checkbox" name="product[categories][]" options={this.props.categories}/>
                 </Panel>
             </div>
             </div>

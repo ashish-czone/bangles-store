@@ -82,12 +82,19 @@ class InputRow extends Component{
                         </div>
                     })}
                 </div>],
-            this.props.type === 'checkbox' && <Checkbox {...props}
+            this.props.type === 'checkbox' && !this.props.options && <Checkbox {...props}
                                                         placeholder={placeholder}
                                                         value={this.state.value}
                                                         onChange={this.handleChange.bind(this)}>
                 {label}
             </Checkbox>,
+            this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key) => {
+                return <Checkbox {...props}
+                                 value={key}
+                                 >
+                    {this.props.options[key]}
+                </Checkbox>
+            }),
             this.props.type === 'radio' && <Radio {...props}
                                                         placeholder={placeholder}
                                                         value={this.state.value}
@@ -155,31 +162,36 @@ class Form extends Component{
     }
 
     handleSubmit(e){
-        e.preventDefault();
-        let method = this.props.method || 'POST';
-        this.setState({loading: true});
+        if(this.props.noAjax){
+            this.props.onSubmit && this.props.onSubmit(e);
+        }else{
+            e.preventDefault();
+            let method = this.props.method || 'POST';
+            this.setState({loading: true});
 
-        axios.post(this.props.action, $(e.target).serialize())
-            .then( (response) => {
-                this.props.onSubmit && this.props.onSubmit(response.data);
-                this.setState({loading: false});
-                if(this.props.successmessage){
-                    FlashMessage.showSuccess(this.props.successmessage);
-                }
-                if(this.props.successredirect){
-                    window.location.href = this.props.successredirect;
-                }
-            })
-            .catch( (error) => {
-                if(error.response.status === 422){
-                    this.setState({errors: error.response.data.errors});
-                }
-                this.setState({loading: false});
-            });
+            axios.post(this.props.action, $(e.target).serialize())
+                .then( (response) => {
+                    this.props.onSubmit && this.props.onSubmit(response.data);
+                    this.setState({loading: false});
+                    if(this.props.successmessage){
+                        FlashMessage.showSuccess(this.props.successmessage);
+                    }
+                    if(this.props.successredirect){
+                        window.location.href = this.props.successredirect;
+                    }
+                })
+                .catch( (error) => {
+                    if(error.response.status === 422){
+                        this.setState({errors: error.response.data.errors});
+                    }
+                    this.setState({loading: false});
+                });
+        }
+
     }
 
     render(){
-        return <form onSubmit={this.handleSubmit.bind(this)}>
+        return <form method={this.props.method || 'POST'} action={this.props.action} onSubmit={this.handleSubmit.bind(this)}>
             <ValidationErrors messages={this.state.errors}/>
             {React.Children.map(this.props.children, (child) => {
                 return React.cloneElement(child, {
