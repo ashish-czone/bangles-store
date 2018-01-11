@@ -23,7 +23,7 @@ export default class ProductForm extends Component{
                     <InputRow type="textarea" name="description"/>
                 </Panel>
                 <Panel>
-                    <InputRow type="file" name="images"/>
+                    <InputRow type="file" name="images" multiple/>
                 </Panel>
                 <Panel>
                     <div className="col-md-6">

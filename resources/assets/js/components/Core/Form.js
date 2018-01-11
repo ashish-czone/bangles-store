@@ -3,13 +3,15 @@ import {FormGroup,ControlLabel,FormControl,HelpBlock, Button,InputGroup, Checkbo
 import Spinner from './Spinner'
 import ValidationErrors from './ValidationErrors'
 import FlashMessage from './FlashMessage'
+import FileReaderInput from 'react-file-reader-input';
 
 class InputRow extends Component{
 
     constructor(props){
         super(props);
         this.state = {
-            value: props.value
+            value: props.value,
+            files: []
         };
     }
 
@@ -18,6 +20,20 @@ class InputRow extends Component{
         if(this.props.onChange){
             this.props.onChange(e);
         }
+    }
+
+    handleFileAdd(e, results){
+        results.forEach(result => {
+            const [e, file] = result;
+            //this.props.dispatch(uploadFile(e.target.result));
+            console.log(`Successfully uploaded ${file.name}!`);
+        });
+        this.setState({ files: this.state.files.concat(results) });
+    }
+
+    handleFileRemove(index, e){
+        this.state.files.splice(index, 1);
+        this.setState({ files: this.state.files});
     }
 
     getValidationState() {
@@ -41,13 +57,31 @@ class InputRow extends Component{
                 })}
             </FormControl>,
 
-        (this.props.type === 'text' || this.props.type === 'textarea' || this.props.type === 'file' || this.props.type === 'date' || this.props.type === 'dateime') &&
+        (this.props.type === 'text' || this.props.type === 'textarea' || this.props.type === 'date' || this.props.type === 'dateime') &&
         <FormControl
             {...props}
             placeholder={placeholder}
             value={this.state.value}
             onChange={this.handleChange.bind(this)}
         />,
+            this.props.type === 'file' && [<FileReaderInput {...props} as="url" id="my-file-input"
+                                                           onChange={this.handleFileAdd.bind(this)}>
+                <Button>Select a file!</Button>
+
+            </FileReaderInput>,
+                <div className="row">
+                    {this.state.files && this.state.files.map((result, index) => {
+                        const [e, file] = result;
+                        return <div key={index} className="col-md-4">
+                            <div><img className="img-responsive img-rounded center-block" src={e.target.result} />
+                            <input type="hidden" name={this.props.name} value={e.target.result}/>
+                            </div>
+                            <div>
+                                Name: {file.name}<i className="fa fa-remove" onClick={this.handleFileRemove.bind(this, index)}/>
+                            </div>
+                        </div>
+                    })}
+                </div>],
             this.props.type === 'checkbox' && <Checkbox {...props}
                                                         placeholder={placeholder}
                                                         value={this.state.value}
