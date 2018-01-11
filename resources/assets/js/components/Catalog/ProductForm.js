@@ -22,20 +22,27 @@ export default class ProductForm extends Component{
                     <InputRow type="text" name="product[title]" label="Title"/>
                     <InputRow type="text" name="product[sku]" label="SKU (Stock Keeping Unit)"/>
                     <InputRow type="textarea" name="product[description]"/>
+                    <InputRow type="text" name="product[type]" label="Type (optional)"/>
+                    <InputRow type="text" name="product[vendor]" label="Vendor (optional)"/>
                 </Panel>
                 <Panel>
                     <InputRow type="file" name="product[images][]" multiple/>
                 </Panel>
                 <Panel>
                     <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="product[variant][price]"/>
+                    <InputRow addon="Rs." type="text" name="product[price]"/>
                     </div>
                     <div className="col-md-6">
-                    <InputRow addon="Rs." type="text" name="product[variant][compare_at_price]"/>
+                    <InputRow addon="Rs." type="text" name="product[compare_at_price]"/>
                     </div>
                     <div className="col-md-6">
-                    <InputRow type="checkbox" name="product[variant][taxable]" label="Is Taxable?"/>
+                    <InputRow type="checkbox" name="product[taxable]" label="Is Taxable?"/>
                     </div>
+                </Panel>
+                <Panel>
+                    <h3>Shipping</h3>
+                    <InputRow type="checkbox" name="product[requires_shipping]" label="Requires Shipping?" checked/>
+                    <InputRow type="text" name="product[weight]" label="Weight" addon="Kg"/>
                 </Panel>
                 <Panel>
                     <h3>Add Variants</h3>
