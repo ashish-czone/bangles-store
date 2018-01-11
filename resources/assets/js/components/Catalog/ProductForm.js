@@ -54,8 +54,8 @@ export default class ProductForm extends Component{
                     <h3>Shipping</h3>
                     <InputRow type="checkbox" name="product[requires_shipping]" label="Requires Shipping?"/>
                     <div className="row">
-                    <InputRow bsClass="col-md-4" type="text" name="product[weight]" label="Weight" addonAfter={
-                        <FormControl componentClass="select" bsClass="no-border no-background" name="product[weight_unit]">
+                    <InputRow className="col-md-4" type="text" name="product[weight]" label="Weight" addonAfter={
+                        <FormControl componentClass="select" bsClass="no-border no-background" name="product[weight_unit]" placeholder="0.00">
                             <option value="kg">kg</option>
                             <option value="g">g</option>
                             <option value="oz">oz</option>
