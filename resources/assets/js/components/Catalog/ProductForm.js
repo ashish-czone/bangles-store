@@ -1,7 +1,7 @@
 import React, {Component} from 'react'
 import ReactDOM from 'react-dom';
 import {Form,InputRow, ButtonRow} from '../Core/Form'
-import {PanelGroup, Panel} from 'react-bootstrap'
+import {PanelGroup, Panel, DropdownButton, InputGroup, MenuItem,FormControl} from 'react-bootstrap'
 import AddRemoveRows from '../Core/AddRemoveRows'
 
 
@@ -13,16 +13,25 @@ export default class ProductForm extends Component{
     }
 
     render(){
-        let model = this.props.model || {};
+        let model = this.props.model || {
+            product:{
+                title: 'test',
+                variants:[
+                    {
+                        color:'red'
+                    }
+                ]
+            }
+        };
         return <Form {...this.props} onSubmit={this.onSubmit.bind(this)}>
             <input type="hidden" name="_token" value={this.props.token}/>
             <div className="row">
             <div className="col-md-8">
                 <Panel>
-                    <InputRow type="text" name="product[title]" label="Title"/>
+                    <InputRow type="text" name="product[title]" model={model} label="Title"/>
                     <InputRow type="text" name="product[sku]" label="SKU (Stock Keeping Unit)"/>
                     <InputRow type="textarea" name="product[description]"/>
-                    <InputRow type="text" name="product[type]" label="Type (optional)"/>
+                    <InputRow type="text" name="product[product_type]" label="Type (optional)"/>
                     <InputRow type="text" name="product[vendor]" label="Vendor (optional)"/>
                 </Panel>
                 <Panel>
@@ -41,25 +50,32 @@ export default class ProductForm extends Component{
                 </Panel>
                 <Panel>
                     <h3>Shipping</h3>
-                    <InputRow type="checkbox" name="product[requires_shipping]" label="Requires Shipping?" checked/>
-                    <InputRow type="text" name="product[weight]" label="Weight" addon="Kg"/>
+                    <InputRow type="checkbox" name="product[requires_shipping]" label="Requires Shipping?"/>
+                    <InputRow type="text" name="product[weight]" label="Weight" addonAfter={
+                        <FormControl componentClass="select" bsClass="no-border no-background" name="product[weight_unit]">
+                            <option value="kg">Kg</option>
+                            <option value="g">g</option>
+                            <option value="oz">oz</option>
+                            <option value="lb">lb</option>
+                        </FormControl>
+                    }/>
                 </Panel>
                 <Panel>
                     <h3>Add Variants</h3>
-                    <AddRemoveRows>
+                    <AddRemoveRows items={model.product.variants}>
                         {(idx) => {
                             return <div className="row">
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"product[variants]["+idx+"][color]"} placeholder="Color" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][color]"} model={model} placeholder="Color" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"product[variants]["+idx+"][size]"} placeholder="Size" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][size]"} model={model} placeholder="Size" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow addon="Rs." type="text" name={"product[variants]["+idx+"][price]"} placeholder="Price" noLabel/>
+                                    <InputRow addon="Rs." type="text" name={"product[variants]["+idx+"][price]"} model={model} placeholder="Price" noLabel/>
                                 </div>
                                 <div className="col-md-3">
-                                    <InputRow type="text" name={"product[variants]["+idx+"][sku]"} placeholder="SKU" noLabel/>
+                                    <InputRow type="text" name={"product[variants]["+idx+"][sku]"} model={model} placeholder="SKU" noLabel/>
                                 </div>
                             </div>
                         }}

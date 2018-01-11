@@ -70,7 +70,7 @@ export default class AddRemoveRows extends Component{
                     return (
                         <div key={idx}>
                             {this.props.children(idx)}
-                            {idx >= parseInt(this.props.minItems) && !this.props.removeButton && <button type="button" onClick={this.handleRemoveItem.bind(this, idx)} className="small">Remove Item</button>
+                            {idx >= parseInt(this.props.minItems) && !this.props.removeButton && <i onClick={this.handleRemoveItem.bind(this, idx)} className="fa fa-minus"/>
                             }
                             {idx >= parseInt(this.props.minItems) && this.props.removeButton && React.cloneElement(
                                 this.props.removeButton,
@@ -86,7 +86,7 @@ export default class AddRemoveRows extends Component{
                     {onClick: this.handleAddItem.bind(this)}
                     )
                 }
-                {parseInt(this.props.maxItems) > this.state.items.length && !this.props.addButton && <button type="button" onClick={this.handleAddItem.bind(this)} className="small">Add Item</button>}
+                {parseInt(this.props.maxItems) > this.state.items.length && !this.props.addButton && <i onClick={this.handleAddItem.bind(this)} className="fa fa-plus"/>}
             </div>
         )
 

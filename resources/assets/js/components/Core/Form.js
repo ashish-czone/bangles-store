@@ -9,8 +9,11 @@ class InputRow extends Component{
 
     constructor(props){
         super(props);
+        let key = this.props.name.replace(/\]\[/g, '.').replace('[', '.').replace(']', '');
+
+        let value = this.props.value || (this.props.model && getObjectValue(this.props.model, key));
         this.state = {
-            value: props.value,
+            value: value,
             files: []
         };
     }
@@ -84,7 +87,7 @@ class InputRow extends Component{
                 </div>],
             this.props.type === 'checkbox' && !this.props.options && <Checkbox {...props}
                                                         placeholder={placeholder}
-                                                        value={this.state.value}
+                                                        value={1}
                                                         onChange={this.handleChange.bind(this)}>
                 {label}
             </Checkbox>,
@@ -122,9 +125,19 @@ class InputRow extends Component{
                 <ControlLabel>{label}</ControlLabel>
             }
 
-            {this.props.addon && <InputGroup>
-                <InputGroup.Addon>{this.props.addon}</InputGroup.Addon>{this.control(props, placeholder, label)}</InputGroup>}
-            {!this.props.addon && this.control(props, placeholder, label)}
+            {(this.props.addon || this.props.addonAfter) && <InputGroup>
+                {this.props.addon &&
+                <InputGroup.Addon>{this.props.addon}</InputGroup.Addon>
+                }
+                {this.control(props, placeholder, label)}
+                {this.props.addonAfter &&
+                <InputGroup.Addon>{this.props.addonAfter}</InputGroup.Addon>
+                }
+            </InputGroup>
+            }
+
+            {!this.props.addon && !this.props.addonAfter && this.control(props, placeholder, label)}
+
 
 
             {this.props.errors && this.props.errors.length > 0 && this.props.errors.map((error, index) => {
@@ -190,16 +203,19 @@ class Form extends Component{
 
     }
 
+    enrichChild(child){
+        return {
+            model: this.props.model,
+            errors: this.state.errors[child.props.name],
+            loading: this.state.loading
+        };
+    }
+
     render(){
+        let _this = this;
         return <form method={this.props.method || 'POST'} action={this.props.action} onSubmit={this.handleSubmit.bind(this)}>
             <ValidationErrors messages={this.state.errors}/>
-            {React.Children.map(this.props.children, (child) => {
-                return React.cloneElement(child, {
-                        errors:this.state.errors[child.props.name],
-                        loading: this.state.loading
-                    })
-
-            })}
+            {this.props.children}
             </form>
     }
 }
