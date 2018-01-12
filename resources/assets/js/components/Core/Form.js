@@ -10,7 +10,7 @@ class InputRow extends Component{
 
     constructor(props){
         super(props);
-        let value, checked;
+        let value, checked, checkedList = [];
         if(typeof this.props.name !== 'function'){
             let key = this.props.name.replace(/\]\[/g, '.').replace('[', '.').replace(']', '');
             value = this.props.value || (this.props.model && getObjectValue(this.props.model, key));
@@ -18,11 +18,17 @@ class InputRow extends Component{
         if(this.props.type === 'checkbox' && !this.props.options){
             checked = value === 1;
         }
+        if(this.props.type === 'checkbox' && this.props.options){
+            let keys = this.props.name(0).replace(/\]\[/g, '.').replace('[', '.').replace(']', '').split(".");
+            this.props.model[keys[0]].map((item, index) => {
+                checkedList.push(item[keys[2]]);
+            })
+        }
         this.state = {
             value: value,
             files: [],
             checked: checked,
-            checkedList: []
+            checkedList: checkedList
         };
     }
 
@@ -136,7 +142,7 @@ class InputRow extends Component{
             this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key, index) => {
                 return <Checkbox {...props} name={this.props.name(index)}
                                  value={key}
-                                 checked={this.state.checkedList.indexOf(key) !== -1}
+                                 checked={this.state.checkedList.indexOf(parseInt(key)) !== -1}
                                  onChange={this.handleMultiChange.bind(this, key, index)}
                                  >
                     {this.props.options[key]}
