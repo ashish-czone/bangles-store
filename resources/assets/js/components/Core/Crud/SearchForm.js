@@ -8,7 +8,8 @@ export default class SearchForm extends Component{
 
 
     render(){
-        let model = getUrlParams() || {filters: []};
+        let params = getUrlParams();
+        let model = (params && params.filters)? params : {filters: []};
         return <Panel header="Search">
             <form className="form-inline" method="GET" action={this.props.action}>
             {Object.keys(this.props.schema.properties).map((column, index) => {
