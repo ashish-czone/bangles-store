@@ -1,6 +1,6 @@
 import React, {Component} from 'react'
 import ReactDOM from 'react-dom';
-import {Form,InputRow, ButtonRow} from '../Core/Form'
+import {Form,InputRow, ButtonRow, FilesList} from '../Core/Form'
 import {PanelGroup, Panel, DropdownButton, InputGroup, MenuItem,FormControl} from 'react-bootstrap'
 import AddRemoveRows from '../Core/AddRemoveRows'
 
@@ -28,32 +28,33 @@ export default class ProductForm extends Component{
             <div className="col-md-8">
                 <Panel>
                     <InputRow type="text" name="title" model={model} label="Title"/>
-                    <InputRow type="text" name="sku" label="SKU (Stock Keeping Unit)"/>
-                    <InputRow type="editor" name="description"/>
-                    <InputRow type="text" name="product_type" label="Type (optional)"/>
-                    <InputRow type="text" name="vendor" label="Vendor (optional)"/>
+                    <InputRow type="text" name="sku" model={model} label="SKU (Stock Keeping Unit)"/>
+                    <InputRow type="editor" name="description" model={model}/>
+                    <InputRow type="text" name="product_type" model={model} label="Type (optional)"/>
+                    <InputRow type="text" name="vendor" model={model} label="Vendor (optional)"/>
                 </Panel>
                 <Panel>
-                    <InputRow type="file" name="images[]" multiple/>
+                    <InputRow type="file" name={(idx) => `images[${idx}][file]`} multiple/>
+                    <FilesList files={model.images} deleteUrl={this.props.imagedeleteurl}/>
                 </Panel>
                 <Panel>
                     <div className="row">
                         <div className="col-md-6">
-                        <InputRow addon="Rs." type="text" name="price"/>
+                        <InputRow addon="Rs." type="text" name="price" model={model}/>
                         </div>
                         <div className="col-md-6">
-                        <InputRow addon="Rs." type="text" name="compare_at_price"/>
+                        <InputRow addon="Rs." type="text" name="compare_at_price" model={model}/>
                         </div>
                         <div className="col-md-6">
-                        <InputRow type="checkbox" name="taxable" label="Is Taxable?"/>
+                        <InputRow type="checkbox" name="taxable" label="Is Taxable?" model={model}/>
                         </div>
                     </div>
                 </Panel>
                 <Panel>
                     <h3>Shipping</h3>
-                    <InputRow type="checkbox" name="requires_shipping" label="Requires Shipping?"/>
+                    <InputRow type="checkbox" name="requires_shipping" label="Requires Shipping?" model={model}/>
                     <div className="row">
-                    <InputRow className="col-md-4" type="text" name="weight" label="Weight" addonAfter={
+                    <InputRow className="col-md-4" type="text" name="weight" model={model} label="Weight" addonAfter={
                         <FormControl componentClass="select" bsClass="no-border no-background" name="weight_unit" placeholder="0.00">
                             <option value="kg">kg</option>
                             <option value="g">g</option>
@@ -88,7 +89,7 @@ export default class ProductForm extends Component{
             <div className="col-md-4">
 
                 <Panel>
-                    <InputRow type="checkbox" name="categories[]" options={this.props.categories}/>
+                    <InputRow type="checkbox" name={(idx) => `categories[${idx}][product_category_id]`} options={this.props.categories} model={model}/>
                 </Panel>
             </div>
             </div>

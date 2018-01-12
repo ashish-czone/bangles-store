@@ -10,9 +10,12 @@ class InputRow extends Component{
 
     constructor(props){
         super(props);
-        let key = this.props.name.replace(/\]\[/g, '.').replace('[', '.').replace(']', '');
+        let value;
+        if(typeof this.props.name !== 'function'){
+            let key = this.props.name.replace(/\]\[/g, '.').replace('[', '.').replace(']', '');
+            value = this.props.value || (this.props.model && getObjectValue(this.props.model, key));
+        }
 
-        let value = this.props.value || (this.props.model && getObjectValue(this.props.model, key));
         this.state = {
             value: value,
             files: []
@@ -94,7 +97,7 @@ class InputRow extends Component{
                         const [e, file] = result;
                         return <div key={index} className="col-md-4">
                             <div><img className="img-responsive img-rounded center-block" src={e.target.result} />
-                            <input type="hidden" name={this.props.name} value={e.target.result}/>
+                            <input type="hidden" name={this.props.name(index)} value={e.target.result}/>
                             </div>
                             <div>
                                 Name: {file.name}<i className="fa fa-remove" onClick={this.handleFileRemove.bind(this, index)}/>
@@ -108,8 +111,8 @@ class InputRow extends Component{
                                                         onChange={this.handleChange.bind(this)}>
                 {label}
             </Checkbox>,
-            this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key) => {
-                return <Checkbox {...props}
+            this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key, index) => {
+                return <Checkbox {...props} name={this.props.name(index)}
                                  value={key}
                                  >
                     {this.props.options[key]}
@@ -166,6 +169,46 @@ class InputRow extends Component{
                 <HelpBlock>{this.props.help}</HelpBlock>
             }
         </FormGroup>
+    }
+}
+
+class FilesList extends Component{
+
+    constructor(props){
+        super(props);
+        this.state = {
+            files: props.files,
+            loading: false
+        };
+    }
+
+    handleFileRemove(image, index, e){
+        this.setState({loading: true});
+        let url = this.props.deleteUrl+'/'+image.id;
+        axios.post(url, $(e.target).serialize())
+            .then( (response) => {
+                this.props.onDelete && this.props.onDelete(image, index);
+                FlashMessage.showSuccess('File successfully deleted');
+                this.state.files.splice(index, 1);
+                this.setState({loading: false, files: this.state.files})
+            })
+            .catch( (error) => {
+                this.setState({loading: false});
+            });
+    }
+
+    render(){
+        return <div className="row">
+            {this.state.files && this.state.files.map((image, index) => {
+                return <div key={index} className="col-md-4">
+                    <div><img className="img-responsive img-rounded center-block" src={image.file} />
+                    </div>
+                    <div>
+                        <i className="fa fa-remove" onClick={this.handleFileRemove.bind(this, image, index)}/>{this.props.loading && <Spinner/>}
+                    </div>
+                </div>
+            })}
+        </div>
     }
 }
 
@@ -239,4 +282,4 @@ class Form extends Component{
 }
 
 
-export {InputRow,ButtonRow,Form}
+export {InputRow,ButtonRow,Form, FilesList}
