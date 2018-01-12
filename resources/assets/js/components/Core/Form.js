@@ -46,11 +46,16 @@ class InputRow extends Component{
 
     handleMultiChange(key, index, e){
         if(e.target.checked){
-            this.state.checkedList.push(key);
+            this.state.checkedList.push(parseInt(key));
             this.setState({checkedList:this.state.checkedList});
         }else{
-            this.state.checkedList.splice(index, 1);
-            this.setState({checkedList:this.state.checkedList});
+            let checkedList = []
+            this.state.checkedList.map((id) => {
+                if(id !== parseInt(key)){
+                    checkedList.push(id);
+                }
+            });
+            this.setState({checkedList:checkedList});
         }
     }
 
