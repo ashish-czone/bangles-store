@@ -4,6 +4,7 @@ import {Panel, ListGroup} from 'react-bootstrap'
 import {ButtonRow} from "./Form";
 import {FormGroup,ControlLabel,FormControl,HelpBlock, Button} from 'react-bootstrap'
 import Spinner from './Spinner'
+import FlashMessage from './FlashMessage'
 
 class Table extends Component{
 
