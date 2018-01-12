@@ -77,7 +77,7 @@ class PaginatedTableWithActions extends Component{
         };
     }
 
-    onDeleteClicked(e, item, index){
+    onDeleteClicked(item, index, e){
         e.preventDefault();
         this.setState({deleting: item.id});
 
