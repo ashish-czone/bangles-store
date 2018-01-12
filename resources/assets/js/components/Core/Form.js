@@ -28,6 +28,7 @@ class InputRow extends Component{
 
     handleEditorChange(e) {
         console.log(e.target.getContent());
+        e.target.save();
     }
 
     handleFileAdd(e, results){
@@ -55,12 +56,14 @@ class InputRow extends Component{
     control(props, placeholder, label){
         return [
             this.props.type === 'editor' && <TinyMCE
-                content="<p>This is the initial content of the editor</p>"
+                name={this.props.name}
+                //content="<p>This is the initial content of the editor</p>"
                 config={{
                     plugins: 'autolink link image lists print preview',
                     toolbar: 'undo redo | bold italic | alignleft aligncenter alignright'
                 }}
                 onChange={this.handleEditorChange.bind(this)}
+
             />,
             this.props.type === 'select' && <FormControl
                 {...props}

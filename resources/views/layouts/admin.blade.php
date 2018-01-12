@@ -8,9 +8,13 @@
 <body>
 <FlashMessage data-react="FlashMessage"></FlashMessage>
 <div class="wrapper">
+    @auth('admin')
     @include('theme::elements.collapsible_sidebar')
+    @endauth
     <div class="container">
+        @auth('admin')
         @include('theme::elements.toggle_sidebar')
+        @endauth
         @yield('content')
     </div>
 
