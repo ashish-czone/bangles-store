@@ -18,9 +18,9 @@ class InputRow extends Component{
         if(this.props.type === 'checkbox' && !this.props.options){
             checked = value === 1;
         }
-        if(this.props.type === 'checkbox' && this.props.options){
+        if(this.props.type === 'checkbox' && this.props.options && this.props.model){
             let keys = this.props.name(0).replace(/\]\[/g, '.').replace('[', '.').replace(']', '').split(".");
-            this.props.model[keys[0]].map((item, index) => {
+            this.props.model[keys[0]] && this.props.model[keys[0]].map((item, index) => {
                 checkedList.push(item[keys[2]]);
             })
         }
