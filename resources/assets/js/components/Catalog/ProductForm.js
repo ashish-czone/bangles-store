@@ -89,7 +89,7 @@ export default class ProductForm extends Component{
             <div className="col-md-4">
 
                 <Panel>
-                    <InputRow type="checkbox" name={(idx) => `categories[${idx}][product_category_id]`} options={this.props.categories} model={model}/>
+                    <InputRow type="checkbox" name={(idx) => `categoriesRef[${idx}][product_category_id]`} options={this.props.categories} model={model}/>
                 </Panel>
             </div>
             </div>

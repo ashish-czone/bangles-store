@@ -10,27 +10,46 @@ class InputRow extends Component{
 
     constructor(props){
         super(props);
-        let value;
+        let value, checked;
         if(typeof this.props.name !== 'function'){
             let key = this.props.name.replace(/\]\[/g, '.').replace('[', '.').replace(']', '');
             value = this.props.value || (this.props.model && getObjectValue(this.props.model, key));
         }
-
+        if(this.props.type === 'checkbox' && !this.props.options){
+            checked = value === 1;
+        }
         this.state = {
             value: value,
-            files: []
+            files: [],
+            checked: checked,
+            checkedList: []
         };
     }
 
     handleChange(e) {
-        this.setState({ value: e.target.value });
+        if(e.target.type === 'checkbox' || e.target.type === 'radio'){
+            this.setState({checked: e.target.checked})
+        }else{
+            this.setState({ value: e.target.value });
+        }
+
         if(this.props.onChange){
             this.props.onChange(e);
         }
     }
 
+    handleMultiChange(key, index, e){
+        if(e.target.checked){
+            this.state.checkedList.push(key);
+            this.setState({checkedList:this.state.checkedList});
+        }else{
+            this.state.checkedList.splice(index, 1);
+            this.setState({checkedList:this.state.checkedList});
+        }
+    }
+
     handleEditorChange(e) {
-        console.log(e.target.getContent());
+        //console.log(e.target.getContent());
         e.target.save();
     }
 
@@ -105,15 +124,20 @@ class InputRow extends Component{
                         </div>
                     })}
                 </div>],
-            this.props.type === 'checkbox' && !this.props.options && <Checkbox {...props}
+            this.props.type === 'checkbox' && !this.props.options && [
+                <input type="hidden" name={this.props.name} value={0}/>,
+                <Checkbox {...props}
                                                         placeholder={placeholder}
                                                         value={1}
+                                                        checked={this.state.checked}
                                                         onChange={this.handleChange.bind(this)}>
                 {label}
-            </Checkbox>,
+            </Checkbox>],
             this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key, index) => {
                 return <Checkbox {...props} name={this.props.name(index)}
                                  value={key}
+                                 checked={this.state.checkedList.indexOf(key) !== -1}
+                                 onChange={this.handleMultiChange.bind(this, key, index)}
                                  >
                     {this.props.options[key]}
                 </Checkbox>
