@@ -6,9 +6,10 @@
     @stack('styles')
 </head>
 <body>
-@section('sidebar')
+@section('topmenu')
 
 @show
+
 
 <div class="container">
     @yield('content')
