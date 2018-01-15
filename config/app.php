@@ -181,10 +181,8 @@ return [
         Collective\Html\HtmlServiceProvider::class,
 
         \Czone\Core\CoreServiceProvider::class,
-        \Czone\Listings\ListingServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
-        \Czone\ECommerce\Catalog\CatalogServiceProvider::class,
-        \Czone\ECommerce\Dashboard\DashboardServiceProvider::class
+        \Czone\ECommerce\ECommerceServiceProvider::class
 
     ],
 
