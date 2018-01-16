@@ -6,9 +6,8 @@
     @stack('styles')
 </head>
 <body>
-@section('topmenu')
-
-@show
+<FlashMessage data-react="FlashMessage"></FlashMessage>
+@include('elements.topmenu')
 
 
 <div class="container">
