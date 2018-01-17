@@ -17,7 +17,15 @@ export default class CrudForm extends Component{
                 let widget = this.props.schema.uiSchema[column]['ui:widget'];
 
                 if (widget === 'select'){
-                    return <InputRow key={index} type="select" options={this.props.schema.properties[column]['enum']} name={column} value={model[column]}/>
+                    let options = [];
+                    if(this.props.schema.properties[column]['enumNames']){
+                        this.props.schema.properties[column]['enumNames'].map((title, index) => {
+                            options[this.props.schema.properties[column]['enum'][index]] = title;
+                        })
+                    }else{
+                        options = this.props.schema.properties[column]['enum'];
+                    }
+                    return <InputRow key={index} type="select" options={options} name={column} value={model[column]}/>
                 }else{
                     return <InputRow key={index} type={widget} name={column} value={model[column]}/>
                 }
