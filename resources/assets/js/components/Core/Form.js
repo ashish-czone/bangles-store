@@ -151,7 +151,7 @@ class InputRow extends Component{
                                  checked={this.state.checkedList.indexOf(parseInt(key)) !== -1}
                                  onChange={this.handleMultiChange.bind(this, key, index)}
                                  >
-                    {this.props.options[key]}
+                    {this.props.enumNames? this.props.enumNames[key]: this.props.options[key]}
                 </Checkbox>
             }),
             this.props.type === 'radio' && <Radio {...props}

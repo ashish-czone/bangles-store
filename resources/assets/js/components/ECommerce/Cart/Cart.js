@@ -49,7 +49,7 @@ export default class Cart extends Component{
             show: this.state.show
         };
 
-        return <span><button type="button" class="btn btn-default navbar-btn" onClick={this.handleToggle}>
+        return <span><button type="button" className="btn btn-default navbar-btn" onClick={this.handleToggle}>
                 <i className="fa fa-shopping-cart"></i>
                 <span className="badge">{this.state.cart.cartItems.length}</span>
         </button>

@@ -13,15 +13,8 @@ export default class ProductForm extends Component{
     }
 
     render(){
-        let model = this.props.model || {
-             title: 'test',
-                variants:[
-                    {
-                        color:'red'
-                    }
-                ]
+        let model = this.props.model || {variants:[]};
 
-        };
         return <Form {...this.props} onSubmit={this.onSubmit.bind(this)}>
             <input type="hidden" name="_token" value={this.props.token}/>
             <div className="row">
@@ -89,7 +82,7 @@ export default class ProductForm extends Component{
             <div className="col-md-4">
 
                 <Panel>
-                    <InputRow type="checkbox" name={(idx) => `categoriesRef[${idx}][product_category_id]`} options={this.props.categories} model={model}/>
+                    <InputRow type="checkbox" name={(idx) => `categoriesRef[${idx}][product_category_id]`} enumNames={this.props.categories.enumNames} options={this.props.categories.enum} model={model}/>
                 </Panel>
             </div>
             </div>
