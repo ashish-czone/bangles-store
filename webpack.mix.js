@@ -10,6 +10,7 @@ let mix = require('laravel-mix');
  | file for the application as well as bundling up all the JS files.
  |
  */
+mix.setResourceRoot('../');
 
 mix.react('resources/assets/js/app.js', 'public/js')
     .sourceMaps()
