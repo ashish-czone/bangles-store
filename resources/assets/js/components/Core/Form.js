@@ -100,9 +100,11 @@ class InputRow extends Component{
             />,
             this.props.type === 'select' && <FormControl
                 {...props}
+                placeholder={placeholder}
                 value={this.state.value}
                 onChange={this.handleChange.bind(this)}
             >
+                {placeholder && <option value={''}>{placeholder}</option>}
                 {this.props.options && Object.keys(this.props.options) && Object.keys(this.props.options).map((option, index) => {
                     return <option key={index} value={option}>{this.props.options[option]}</option>
                 })}
