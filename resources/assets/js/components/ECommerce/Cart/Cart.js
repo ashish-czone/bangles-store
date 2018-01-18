@@ -71,7 +71,8 @@ export default class Cart extends Component{
                             let product = item.product || item.variant;
                             return <div key={index} style={{borderBottom:'1px solid #ccc'}}>
                                 <div>{product.title}</div>
-                                <div>Rs. {product.price}</div>
+                                <div>Price: Rs. {product.price}</div>
+                                <div>Quantity: {item.quantity}</div>
                             </div>
                         })}
                     </div>
