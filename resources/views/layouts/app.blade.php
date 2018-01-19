@@ -8,8 +8,9 @@
 <body>
 <FlashMessage data-react="FlashMessage"></FlashMessage>
 @include('elements.topmenu')
-
-
+<div class="container">
+    @yield('breadcrumbs')
+</div>
 <div class="container">
     @yield('content')
 </div>
