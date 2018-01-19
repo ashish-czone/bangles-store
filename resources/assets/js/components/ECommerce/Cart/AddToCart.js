@@ -30,8 +30,8 @@ export default class AddToCart extends Component{
 
     render(){
 
-        return <a className="btn btn-success" onClick={this.handleClick.bind(this)}>
+        return <div onClick={this.handleClick.bind(this)}>
             <span>Add To Cart</span>{this.props.loading && <Spinner/>}
-        </a>
+        </div>
     }
 }

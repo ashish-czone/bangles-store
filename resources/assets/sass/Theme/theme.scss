@@ -1,7 +1,14 @@
+@import "utils.scss";
 .no-border{
   border:none;
 }
 
 .no-background{
   background: none;
+}
+
+button.transparent {
+  outline: none !important;
+  border: none;
+  background: transparent;
 }
