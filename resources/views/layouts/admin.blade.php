@@ -15,6 +15,9 @@
         @auth('admin')
         @include('theme::elements.toggle_sidebar')
         @endauth
+        @if (Session::has('success'))
+            <div class="alert alert-success">{{ Session::pull('success') }}</div>
+        @endif
         @yield('content')
     </div>
 
