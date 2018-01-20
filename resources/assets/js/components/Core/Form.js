@@ -147,9 +147,9 @@ class InputRow extends Component{
             </Checkbox>],
             this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key, index) => {
                 return <Checkbox {...props} name={this.props.name(index)}
-                                 value={key}
-                                 checked={this.state.checkedList.indexOf(parseInt(key)) !== -1}
-                                 onChange={this.handleMultiChange.bind(this, key, index)}
+                                 value={this.props.options[key]}
+                                 checked={this.state.checkedList.indexOf(parseInt(this.props.options[key])) !== -1}
+                                 onChange={this.handleMultiChange.bind(this, this.props.options[key], index)}
                                  >
                     {this.props.enumNames? this.props.enumNames[key]: this.props.options[key]}
                 </Checkbox>
