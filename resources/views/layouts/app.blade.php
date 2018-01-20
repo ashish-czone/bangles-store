@@ -20,7 +20,8 @@
 
     @component('elements.footer')
         @endcomponent
-
+@component('elements.back_to_top')
+    @endcomponent
 <script type="application/javascript" src="{{ asset('js/app.js') }}"></script>
 @stack('script')
 </body>
