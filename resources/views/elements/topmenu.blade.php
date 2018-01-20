@@ -32,6 +32,7 @@
                 </li>
                 @endguest
                 <li>
+
                     @component('cart::blocks.cart')
                         @endcomponent
                        

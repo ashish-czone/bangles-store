@@ -8,8 +8,8 @@ import ReactDOM from 'react-dom';
 
 require('./bootstrap');
 
-import Carousel from 'slick-carousel'
-
+import 'slick-carousel'
+import 'theme'
 /**
  * Next, we will create a fresh React component instance and attach it to
  * the page. Then, you may begin adding components to this application
@@ -34,3 +34,4 @@ _.each(document.querySelectorAll('[data-react]'), element => {
         });
     ReactDOM.render(React.createElement(reactComponents[element.getAttribute('data-react')],props),element);
 });
+

@@ -43,44 +43,27 @@ export default class Cart extends Component{
 
     render(){
 
-        const sharedProps = {
-            container: this,
-            target: this.getTarget,
-            show: this.state.show
-        };
+        return <div className="header-wrapicon1">
+            <a className="m-t-15 dis-block" onClick={this.handleToggle}>
+                <i className="fa fa-shopping-cart cart-icon"></i>
+                <span className="badge header-notification-count">{this.state.cart.cartItems.length}</span>
+            </a>
 
-        return <span><button type="button" className="btn btn-default navbar-btn" onClick={this.handleToggle}>
-                <i className="fa fa-shopping-cart"></i>
-                <span className="badge">{this.state.cart.cartItems.length}</span>
-        </button>
-
-            <Overlay {...sharedProps} placement="bottom" rootClose>
-                <div className="cart-contents panel panel-default" style={{
-                    position: 'absolute',
-                    boxShadow: '0 5px 10px rgba(0, 0, 0, 0.2)',
-                    border: '1px solid #CCC',
-                    borderRadius: 3,
-                    marginRight: 0,
-                    marginTop: 36,
-                    padding: 10,
-                    zIndex: 10
-                }}>
-                    <div className="panel-heading">Cart</div>
-                    <div className="panel-body">
+           <div className={this.state.show? "header-cart show-header-dropdown": "header-cart"}>
+                    <ul className="header-cart-wrapitem">
                         {this.state.cart.cartItems.map((item, index) => {
                             let product = item.product || item.variant;
-                            return <div key={index} style={{borderBottom:'1px solid #ccc'}}>
+                            return <li key={index} style={{borderBottom:'1px solid #ccc'}}>
                                 <div>{product.title}</div>
                                 <div>Price: Rs. {product.price}</div>
                                 <div>Quantity: {item.quantity}</div>
-                            </div>
+                            </li>
                         })}
-                    </div>
+                    </ul>
                     <div className="panel-footer">
                         <button type="button" className="btn btn-default" onClick={this.handleCheckout}>Checkout</button>
                     </div>
-                    </div>
-            </Overlay>
-        </span>
+           </div>
+        </div>
     }
 }
