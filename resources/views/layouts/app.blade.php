@@ -17,6 +17,10 @@
     @endif
     @yield('content')
 </div>
+
+    @component('elements.footer')
+        @endcomponent
+
 <script type="application/javascript" src="{{ asset('js/app.js') }}"></script>
 @stack('script')
 </body>
