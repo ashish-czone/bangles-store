@@ -3,7 +3,7 @@
     <title>App Name - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet"/>
-    @stack('styles')
+    @stack('style')
 </head>
 <body>
 <FlashMessage data-react="FlashMessage"></FlashMessage>
@@ -25,6 +25,6 @@
 <script src="//tinymce.cachefly.net/4.2/tinymce.min.js"></script>
 <script type="application/javascript" src="{{ asset('js/admin.js') }}"></script>
 
-@stack('scripts')
+@stack('script')
 </body>
 </html>
