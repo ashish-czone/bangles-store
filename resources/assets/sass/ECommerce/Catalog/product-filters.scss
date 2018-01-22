@@ -1,0 +1,26 @@
+.product-filter-link{
+  display: block;
+  padding: 10px;
+  font-size: 1.1em;
+}
+
+.product-filter-content{
+  padding-left: 20px;
+}
+
+.product-filter-link[data-toggle="collapse"] {
+  position: relative;
+}
+
+.product-filter-link[aria-expanded="false"]::before, .product-filter-link[aria-expanded="true"]::before {
+  content: '\e259';
+  display: block;
+  position: absolute;
+  right: 20px;
+  font-family: 'Glyphicons Halflings';
+  font-size: .9em;
+}
+
+.product-filter-link[aria-expanded="true"]::before {
+  content: '\e260';
+}
