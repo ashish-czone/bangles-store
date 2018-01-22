@@ -182,7 +182,8 @@ return [
 
         \Czone\Core\CoreServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
-        \Czone\ECommerce\ECommerceServiceProvider::class
+        \Czone\ECommerce\ECommerceServiceProvider::class,
+        \Czone\CMS\CmsServiceProvider::class
 
     ],
 

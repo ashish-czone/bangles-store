@@ -1,0 +1,53 @@
+<!-- Sidebar Links -->
+<ul class="list-unstyled components">
+    <li class="active">
+        <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false">
+            <i class="glyphicon glyphicon-home"></i>
+            Home
+        </a>
+    </li>
+    <li>
+        <a href="#products-submenu" data-toggle="collapse" aria-expanded="false">
+            <i class="glyphicon glyphicon-duplicate"></i>
+            Products
+        </a>
+        <ul class="collapse list-unstyled" id="products-submenu">
+            <li><a href="{{url('/admin/catalog/products/index')}}">Products</a></li>
+            <li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>
+            <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="#">
+            <i class="glyphicon glyphicon-link"></i>
+            Orders
+        </a>
+    </li>
+    <li>
+        <a href="#">
+            <i class="glyphicon glyphicon-link"></i>
+            Customers
+        </a>
+    </li>
+    <li>
+        <a href="#cms-submenu" data-toggle="collapse" aria-expanded="false">
+            <i class="glyphicon glyphicon-duplicate"></i>
+            CMS
+        </a>
+        <ul class="collapse list-unstyled" id="cms-submenu">
+            <li><a href="{{url('/admin/cms/pages/index')}}">Pages</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="#">
+            <i class="glyphicon glyphicon-send"></i>
+            Settings
+        </a>
+    </li>
+    <li>
+        <a href="{{route('admin.getLogout')}}">
+            <i class="glyphicon glyphicon-send"></i>
+            Logout
+        </a>
+    </li>
+</ul>
