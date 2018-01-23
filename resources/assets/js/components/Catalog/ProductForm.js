@@ -63,6 +63,7 @@ export default class ProductForm extends Component{
                         {(idx) => {
                             return <div className="row">
                                 <div className="col-md-3">
+                                    <InputRow type="text" name={"variants["+idx+"][id]"} model={model} noLabel/>
                                     <InputRow type="text" name={"variants["+idx+"][color]"} model={model} placeholder="Color" noLabel/>
                                 </div>
                                 <div className="col-md-3">
