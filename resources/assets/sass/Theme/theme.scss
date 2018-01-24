@@ -1,5 +1,6 @@
 @import "utils.scss";
 @import "slick.scss";
+@import "menu.scss";
 *{
   margin: 0;
   padding: 0;
@@ -32,3 +33,23 @@ button.transparent {
   font-size: 10px;
 }
 
+.background-image{
+  -webkit-background-size:cover;
+  background-size:cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.mobile {
+  display: none;
+}
+
+@media screen and (max-width: 992px) {
+  .desktop {
+    display: none !important;
+  }
+
+  .mobile {
+    display: block;
+  }
+}

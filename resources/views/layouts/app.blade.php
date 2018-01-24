@@ -7,7 +7,7 @@
 </head>
 <body>
 <FlashMessage data-react="FlashMessage"></FlashMessage>
-@include('elements.topmenu')
+@include('elements.topmenu_hover')
 <div class="container">
     @yield('breadcrumbs')
 </div>
