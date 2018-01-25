@@ -6,7 +6,7 @@ import FlashMessage from './FlashMessage'
 import FileReaderInput from 'react-file-reader-input';
 import TinyMCE from 'react-tinymce';
 
-class InputRow extends Component{
+class Input extends Component{
 
     constructor(props){
         super(props);
@@ -78,14 +78,6 @@ class InputRow extends Component{
         this.setState({ files: this.state.files});
     }
 
-    getValidationState() {
-        const length = this.state.value.length;
-        if (length > 10) return 'success';
-        else if (length > 5) return 'warning';
-        else if (length > 0) return 'error';
-        return null;
-    }
-
     control(props, placeholder, label){
         return [
             this.props.type === 'editor' && <TinyMCE
@@ -111,15 +103,15 @@ class InputRow extends Component{
                 })}
             </FormControl>,
 
-        (this.props.type === 'text' || this.props.type === 'textarea' || this.props.type === 'date' || this.props.type === 'dateime') &&
-        <FormControl
-            {...props}
-            placeholder={placeholder}
-            value={this.state.value}
-            onChange={this.handleChange.bind(this)}
-        />,
+            (this.props.type === 'text' || this.props.type === 'textarea' || this.props.type === 'date' || this.props.type === 'dateime') &&
+            <FormControl
+                {...props}
+                placeholder={placeholder}
+                value={this.state.value}
+                onChange={this.handleChange.bind(this)}
+            />,
             this.props.type === 'file' && [<FileReaderInput {...props} as="url" id="my-file-input"
-                                                           onChange={this.handleFileAdd.bind(this)}>
+                                                            onChange={this.handleFileAdd.bind(this)}>
                 <Button>Select a file!</Button>
 
             </FileReaderInput>,
@@ -128,7 +120,7 @@ class InputRow extends Component{
                         const [e, file] = result;
                         return <div key={index} className="col-md-4">
                             <div><img className="img-responsive img-rounded center-block" src={e.target.result} />
-                            <input type="hidden" name={this.props.name(index)} value={e.target.result}/>
+                                <input type="hidden" name={this.props.name(index)} value={e.target.result}/>
                             </div>
                             <div>
                                 Name: {file.name}<i className="fa fa-remove" onClick={this.handleFileRemove.bind(this, index)}/>
@@ -139,40 +131,61 @@ class InputRow extends Component{
             this.props.type === 'checkbox' && !this.props.options && [
                 <input type="hidden" name={this.props.name} value={0}/>,
                 <Checkbox {...props}
-                                                        placeholder={placeholder}
-                                                        value={1}
-                                                        checked={this.state.checked}
-                                                        onChange={this.handleChange.bind(this)}>
-                {label}
-            </Checkbox>],
+                          placeholder={placeholder}
+                          value={1}
+                          checked={this.state.checked}
+                          onChange={this.handleChange.bind(this)}>
+                    {label}
+                </Checkbox>],
             this.props.type === 'checkbox' && this.props.options && Object.keys(this.props.options).map((key, index) => {
                 return <Checkbox {...props} name={this.props.name(index)}
                                  value={this.props.options[key]}
                                  checked={this.state.checkedList.indexOf(parseInt(this.props.options[key])) !== -1}
                                  onChange={this.handleMultiChange.bind(this, this.props.options[key], index)}
-                                 >
+                >
                     {this.props.enumNames? this.props.enumNames[key]: this.props.options[key]}
                 </Checkbox>
             }),
             this.props.type === 'radio' && <Radio {...props}
-                                                        placeholder={placeholder}
-                                                        value={this.state.value}
-                                                        onChange={this.handleChange.bind(this)}>
+                                                  placeholder={placeholder}
+                                                  value={this.state.value}
+                                                  onChange={this.handleChange.bind(this)}>
                 {label}
             </Radio>
         ]
     }
 
-    render(){
-        let label = this.props.noLabel === true? null : (this.props.label || this.props.name);
-        let placeholder = this.props.placeholder || this.props.name;
+    render() {
+        let label = this.props.noLabel === true ? null : (this.props.label || this.props.name);
+        let placeholder = this.props.noPlaceholder === true ? null : (this.props.placeholder || this.props.name);
         let props = this.props;
-        if(this.props.type === 'select' || this.props.type === 'textarea'){
+        if (this.props.type === 'select' || this.props.type === 'textarea') {
             props = Object.assign({}, this.props, {
                 componentClass: this.props.type,
                 placeholder: 'select'
             })
         }
+        return this.control(props, placeholder, label);
+    }
+
+}
+
+class InputRow extends Component{
+
+
+
+    getValidationState() {
+        const length = this.state.value.length;
+        if (length > 10) return 'success';
+        else if (length > 5) return 'warning';
+        else if (length > 0) return 'error';
+        return null;
+    }
+
+
+
+    render(){
+        let label = this.props.noLabel === true ? null : (this.props.label || this.props.name);
         return <FormGroup
             controlId={this.props.controlId}
             validationState={(this.props.errors && this.props.errors.length > 0)? 'error': null}
@@ -186,14 +199,14 @@ class InputRow extends Component{
                 {this.props.addon &&
                 <InputGroup.Addon>{this.props.addon}</InputGroup.Addon>
                 }
-                {this.control(props, placeholder, label)}
+                <Input {...this.props}/>
                 {this.props.addonAfter &&
                 <InputGroup.Addon>{this.props.addonAfter}</InputGroup.Addon>
                 }
             </InputGroup>
             }
 
-            {!this.props.addon && !this.props.addonAfter && this.control(props, placeholder, label)}
+            {!this.props.addon && !this.props.addonAfter && <Input {...this.props}/>}
 
 
 
@@ -320,4 +333,4 @@ class Form extends Component{
 }
 
 
-export {InputRow,ButtonRow,Form, FilesList}
+export {InputRow, Input, ButtonRow,Form, FilesList}

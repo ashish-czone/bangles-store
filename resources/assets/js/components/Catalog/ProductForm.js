@@ -1,6 +1,6 @@
 import React, {Component} from 'react'
 import ReactDOM from 'react-dom';
-import {Form,InputRow, ButtonRow, FilesList} from '../Core/Form'
+import {Form,InputRow, Input, ButtonRow, FilesList} from '../Core/Form'
 import {PanelGroup, Panel, DropdownButton, InputGroup, MenuItem,FormControl} from 'react-bootstrap'
 import AddRemoveRows from '../Core/AddRemoveRows'
 
@@ -47,13 +47,8 @@ export default class ProductForm extends Component{
                     <h3>Shipping</h3>
                     <InputRow type="checkbox" name="requires_shipping" label="Requires Shipping?" model={model}/>
                     <div className="row">
-                    <InputRow className="col-md-4" type="text" name="weight" model={model} label="Weight" addonAfter={
-                        <FormControl componentClass="select" bsClass="no-border no-background" name="weight_unit" placeholder="0.00">
-                            <option value="kg">kg</option>
-                            <option value="g">g</option>
-                            <option value="oz">oz</option>
-                            <option value="lb">lb</option>
-                        </FormControl>
+                    <InputRow className="col-md-4" type="text" name="weight" model={model} label="Weight" placeholder="0.00" addonAfter={
+                        <Input type="select" bsClass="no-border no-background" name="weight_unit" noLabel noPlaceholder model={model} options={['kg', 'g', 'oz', 'lb']}/>
                     }/>
                     </div>
                 </Panel>
