@@ -237,7 +237,9 @@ class FilesList extends Component{
         return <div className="row">
             {this.state.files && this.state.files.map((image, index) => {
                 return <div key={index} className="col-md-4">
-                    <div><img className="img-responsive img-rounded center-block" src={image.file} />
+                    <div>
+                        <img className="img-responsive img-rounded center-block" src={image.file} />
+                        <input type="hidden" name={"images["+image.id+"][id]"} value={image.id}/>
                     </div>
                     <div>
                         <i className="fa fa-remove" onClick={this.handleFileRemove.bind(this, image, index)}/>{this.props.loading && <Spinner/>}

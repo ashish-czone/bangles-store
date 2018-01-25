@@ -1,34 +1,36 @@
-@media (min-width: 768px) {
+@media screen and (min-width: 768px){
   .main_navigation .menu-link:hover > .menu_wrap_sub {
     visibility: visible;
     top: 100%;
     opacity: 1 !important;
+    display: block;
   }
-
+  .main_navigation .menu_wrap_sub {
+    min-width: 200px;
+    position: absolute;
+    padding: 0;
+    visibility: hidden;
+    top: 130%;
+    width: 100%;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    opacity: 0;
+    text-align: left;
+    background: #fff;
+    -webkit-transition: all .2s ease-in-out;
+    -moz-transition: all .2s ease-in-out;
+    -ms-transition: all .2s ease-in-out;
+    -o-transition: all .2s ease-in-out;
+    -webkit-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
+    -moz-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
+    box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
+    border-top: none !important;
+    border: 1px solid #e8e8e8;
+  }
 }
 
-.main_navigation .menu_wrap_sub {
-  min-width: 200px;
-  position: absolute;
-  padding: 0;
-  visibility: hidden;
-  top: 130%;
-  width: 100%;
-  min-height: 400px;
-  margin: 0 auto;
-  left: 0;
-  right: 0;
-  z-index: 99999;
-  opacity: 0;
-  text-align: left;
-  background: #fff;
-  -webkit-transition: all .2s ease-in-out;
-  -moz-transition: all .2s ease-in-out;
-  -ms-transition: all .2s ease-in-out;
-  -o-transition: all .2s ease-in-out;
-  -webkit-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-  -moz-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-  box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-  border-top: none !important;
-  border: 1px solid #e8e8e8;
-}
+
+
+
