@@ -16,12 +16,12 @@ require('./bootstrap');
 
 
 let reactComponents = {
-    Login: require('./components/Core/Admin/Login').default,
-    CrudForm: require('./components/Core/Crud/CrudForm').default,
-    CrudTable: require('./components/Core/Crud/CrudTable').default,
-    SearchForm: require('./components/Core/Crud/SearchForm').default,
-    FlashMessage: require('./components/Core/FlashMessage').default,
-    ProductForm: require('./components/Catalog/ProductForm').default,
+    //Login: require('./components/Core/Admin/Login').default,
+    //CrudForm: require('./components/Core/Crud/CrudForm').default,
+    //CrudTable: require('./components/Core/Crud/CrudTable').default,
+    //SearchForm: require('./components/Core/Crud/SearchForm').default,
+    //FlashMessage: require('./components/Core/FlashMessage').default,
+    //ProductForm: require('./components/Catalog/ProductForm').default,
 };
 _.each(document.querySelectorAll('[data-react]'), element => {
     let props ={};
