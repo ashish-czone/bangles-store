@@ -15,6 +15,8 @@
             <li><a href="{{url('/admin/catalog/products/index')}}">Products</a></li>
             <li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>
             <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
+            <li><a href="{{url('/admin/attributes/attributes/index')}}">Attributes</a></li>
+            <li><a href="{{url('/admin/attributes/attribute_values/index')}}">Attribute Values</a></li>
         </ul>
     </li>
     <li>
@@ -24,7 +26,7 @@
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{url('/admin/users/customers/index')}}">
             <i class="glyphicon glyphicon-link"></i>
             Customers
         </a>
