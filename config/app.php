@@ -183,7 +183,8 @@ return [
         \Czone\Core\CoreServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
         \Czone\ECommerce\ECommerceServiceProvider::class,
-        \Czone\CMS\CmsServiceProvider::class
+        \Czone\CMS\CmsServiceProvider::class,
+        \Czone\Attributes\AttributesServiceProvider::class
 
     ],
 
@@ -238,7 +239,7 @@ return [
         'Html' => Collective\Html\HtmlFacade::class,
 
         'Eloquent' => \Czone\Core\Api\BaseModel::class,
-        'BsForm' => Watson\BootstrapForm\Facades\BootstrapForm::class,
+        'BsForm' => \Czone\Core\Api\Facades\BootstrapForm::class
     ],
 
 ];
