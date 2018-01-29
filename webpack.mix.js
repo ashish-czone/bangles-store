@@ -18,7 +18,7 @@ mix.react('resources/assets/js/app.js', 'public/js')
     .sourceMaps();
 
 
-mix.react('resources/assets/js/admin.js', 'public/js')
+mix.js('resources/assets/js/admin.js', 'public/js')
     .sourceMaps()
     .sass('resources/assets/sass/admin.scss', 'public/css')
     .sourceMaps();
