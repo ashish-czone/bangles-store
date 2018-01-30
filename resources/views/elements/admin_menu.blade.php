@@ -41,6 +41,12 @@
         </ul>
     </li>
     <li>
+        <a href="{{url('/admin/users/users/index')}}">
+            <i class="glyphicon glyphicon-link"></i>
+            Users
+        </a>
+    </li>
+    <li>
         <a href="#">
             <i class="glyphicon glyphicon-send"></i>
             Settings
