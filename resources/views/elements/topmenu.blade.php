@@ -24,7 +24,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Welcome {{Auth::user()->name}}<span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{route('user.edit')}}">My Account</a></li>
-                        <li><a href="#">My Wishlist</a></li>
+                        <li><a href="{{route('watches.index')}}">My Wishlist</a></li>
                         <li><a href="#">My Orders</a></li>
                         <li role="separator" class="divider"></li>
                         <li><a href="{{route('user.logout')}}">Logout</a></li>
