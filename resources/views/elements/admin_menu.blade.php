@@ -31,6 +31,15 @@
         </a>
     </li>
     <li>
+        <a href="#newsletters-submenu" data-toggle="collapse" aria-expanded="false">
+            <i class="glyphicon glyphicon-duplicate"></i>
+            Marketing
+        </a>
+        <ul class="collapse list-unstyled" id="newsletters-submenu">
+            <li><a href="{{url('/admin/newsletters/newsletters/sendform')}}">Newsletters</a></li>
+        </ul>
+    </li>
+    <li>
         <a href="#cms-submenu" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-duplicate"></i>
             CMS
