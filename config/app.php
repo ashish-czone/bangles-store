@@ -184,7 +184,8 @@ return [
         \Czone\Theme\ThemeServiceProvider::class,
         \Czone\ECommerce\ECommerceServiceProvider::class,
         \Czone\CMS\CmsServiceProvider::class,
-        \Czone\Attributes\AttributesServiceProvider::class
+        \Czone\Attributes\AttributesServiceProvider::class,
+	    \Czone\Core\Countries\CountriesServiceProvider::class
 
     ],
 
