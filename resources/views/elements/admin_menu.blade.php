@@ -19,7 +19,7 @@
         </ul>
     </li>
     <li>
-        <a href="#">
+        <a href="{{url('/admin/sales/orders/index')}}">
             <i class="glyphicon glyphicon-link"></i>
             Orders
         </a>
