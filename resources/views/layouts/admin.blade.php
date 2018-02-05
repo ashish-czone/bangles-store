@@ -24,7 +24,7 @@
 </div>
 <script src="//tinymce.cachefly.net/4.2/tinymce.min.js"></script>
 <script type="application/javascript" src="{{ asset('js/admin.js') }}"></script>
-
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 @stack('script')
 </body>
 </html>
