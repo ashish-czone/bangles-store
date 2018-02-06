@@ -25,7 +25,7 @@
                     <ul class="dropdown-menu">
                         <li><a href="{{route('user.edit')}}">My Account</a></li>
                         <li><a href="{{route('watches.index')}}">My Wishlist</a></li>
-                        <li><a href="#">My Orders</a></li>
+                        <li><a href="{{route('user.orders')}}">My Orders</a></li>
                         <li role="separator" class="divider"></li>
                         <li><a href="{{route('user.logout')}}">Logout</a></li>
                     </ul>
