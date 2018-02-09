@@ -20,4 +20,3 @@ window.Vue = require('vue');
 window.Vue.EventBus = new Vue();
 
 
-
