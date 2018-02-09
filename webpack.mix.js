@@ -14,6 +14,7 @@ mix.setResourceRoot('../');
 
 mix.js('resources/assets/js/app.js', 'public/js')
     .sourceMaps()
+    .copy('resources/assets/js/includes.js', 'public/js')
    .sass('resources/assets/sass/app.scss', 'public/css')
     .sourceMaps();
 
