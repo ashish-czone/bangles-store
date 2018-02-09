@@ -77,3 +77,4 @@ $.ajaxPrefilter(function(options, originalOptions, jqXHR){
         options.data += "_token=" + encodeURIComponent(csrf_token);
     }
 });
+
