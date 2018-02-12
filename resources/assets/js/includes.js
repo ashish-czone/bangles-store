@@ -1,5 +1,6 @@
 function onConfirmation_confirmAction(callback) {
     callback();
+    $('#confirmation-popup').remove();
 }
 function onConfirmation(callback) {
 
