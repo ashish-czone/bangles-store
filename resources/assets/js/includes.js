@@ -1,30 +1,32 @@
-function onConfirmation_confirmAction(callback) {
-    callback();
-    $('#confirmation-popup').remove();
-}
-function onConfirmation(callback) {
 
-    let html = `<div id="confirmation-popup" class="ui-modal-wrapper">
-        <div class="ui-modal-background"></div>
-        <div class="ui-modal-contents">
-            <div class="ui-modal">
-                <div class="ui-modal-header">
-                    <div class="ui-modal-header-title">Confirmation</div>
-                    <div><a class="fa fa-close" href="javascript:void(0)" onclick="$('#confirmation-popup').remove();"></a></div>
+
+
+function confirmationPromise() {
+    return new Promise(function(resolve, reject) {
+        // do a thing, possibly async, then…
+        let html = $(`<div id="confirmation-popup" class="ui-modal-wrapper">
+            <div class="ui-modal-background"></div>
+            <div class="ui-modal-contents">
+                <div class="ui-modal">
+                    <div class="ui-modal-header">
+                        <div class="ui-modal-header-title">Confirmation</div>
+                        <div><a class="fa fa-close" href="javascript:void(0)" onclick="$('#confirmation-popup').remove();"></a></div>
+                    </div>
+                    <div class="ui-modal-body" style="height:200px">
+                        Are you sure?
                 </div>
-                <div class="ui-modal-body" style="height:200px">
-                    Are you sure?
+                <div class="ui-modal-footer">
+                    <button class="btn btn-default" type="button" onclick="$('#confirmation-popup').remove();">No</button>
+                    <button id="yes-button" class="btn btn-primary" type="button">Yes</button>
+                </div>
+    
             </div>
-            <div class="ui-modal-footer">
-                <button class="btn btn-default" type="button" onclick="$('#confirmation-popup').remove();">No</button>
-                <button class="btn btn-primary" type="button" onclick="onConfirmation_confirmAction(${callback})">Yes</button>
-            </div>
-
         </div>
-    </div>
-</div>`;
-    $('body').append(html);
+    </div>`);
+        html.find('#yes-button').on('click', resolve);
+        $('body').append(html);
 
+    });
 }
 
 $(function ($) {
