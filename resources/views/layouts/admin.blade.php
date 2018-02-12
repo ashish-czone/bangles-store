@@ -17,6 +17,8 @@
         @endauth
         @if (Session::has('success'))
             <div class="alert alert-success fa">{{ Session::pull('success') }}</div>
+        @elseif (Session::has('failure'))
+            <div class="alert alert-danger fa">{{ Session::pull('failure') }}</div>
         @endif
         @yield('content')
     </div>

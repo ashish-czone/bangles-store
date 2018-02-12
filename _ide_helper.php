@@ -1,7 +1,7 @@
 <?php
 /**
  * A helper file for Laravel 5, to provide autocomplete information to your IDE
- * Generated for Laravel 5.5.28 on 2018-01-30.
+ * Generated for Laravel 5.5.33 on 2018-02-12.
  *
  * @author Barry vd. Heuvel <barryvdh@gmail.com>
  * @see https://github.com/barryvdh/laravel-ide-helper
@@ -894,7 +894,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Register a binding with the container.
          *
-         * @param string|array $abstract
+         * @param string $abstract
          * @param \Closure|string|null $concrete
          * @param bool $shared
          * @return void 
@@ -980,7 +980,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Register a shared binding in the container.
          *
-         * @param string|array $abstract
+         * @param string $abstract
          * @param \Closure|string|null $concrete
          * @return void 
          * @static 
@@ -1178,7 +1178,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Register a new resolving callback.
          *
-         * @param string $abstract
+         * @param \Closure|string $abstract
          * @param \Closure|null $callback
          * @return void 
          * @static 
@@ -1192,7 +1192,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Register a new after resolving callback for all types.
          *
-         * @param string $abstract
+         * @param \Closure|string $abstract
          * @param \Closure|null $callback
          * @return void 
          * @static 
@@ -2179,6 +2179,17 @@ namespace Illuminate\Support\Facades {
         public static function setEchoFormat($format)
         {
             \Illuminate\View\Compilers\BladeCompiler::setEchoFormat($format);
+        }
+        
+        /**
+         * Set the echo format to double encode entities.
+         *
+         * @return void 
+         * @static 
+         */ 
+        public static function doubleEncode()
+        {
+            \Illuminate\View\Compilers\BladeCompiler::doubleEncode();
         }
         
         /**
@@ -5819,7 +5830,7 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|array $view
          * @param array $data
-         * @return \Illuminate\View\View 
+         * @return string 
          * @static 
          */ 
         public static function render($view, $data = array())
@@ -6961,7 +6972,7 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $default
-         * @return mixed 
+         * @return \Symfony\Component\HttpFoundation\ParameterBag|mixed 
          * @static 
          */ 
         public static function json($key = null, $default = null)
@@ -7061,7 +7072,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the JSON payload for the request.
          *
-         * @param array $json
+         * @param \Symfony\Component\HttpFoundation\ParameterBag $json
          * @return $this 
          * @static 
          */ 
@@ -7220,7 +7231,7 @@ namespace Illuminate\Support\Facades {
          * @param array $cookies The request cookies ($_COOKIE)
          * @param array $files The request files ($_FILES)
          * @param array $server The server parameters ($_SERVER)
-         * @param string $content The raw body data
+         * @param string|resource $content The raw body data
          * @return static 
          * @static 
          */ 
@@ -8876,6 +8887,16 @@ namespace Illuminate\Support\Facades {
         public static function hasMacro($name)
         {
             return \Illuminate\Routing\ResponseFactory::hasMacro($name);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function attachment($content, $type, $name)
+        {
+            return \Illuminate\Routing\ResponseFactory::attachment($content, $type, $name);
         }
          
     }
@@ -11203,6 +11224,17 @@ namespace Illuminate\Support\Facades {
         public static function defaults($defaults)
         {
             \Illuminate\Routing\UrlGenerator::defaults($defaults);
+        }
+        
+        /**
+         * Get the default named parameters used by the URL generator.
+         *
+         * @return array 
+         * @static 
+         */ 
+        public static function getDefaultParameters()
+        {
+            return \Illuminate\Routing\UrlGenerator::getDefaultParameters();
         }
         
         /**
@@ -13892,7 +13924,7 @@ namespace Czone\Core\Api {
          * Execute the query and get the first result.
          *
          * @param array $columns
-         * @return \Illuminate\Database\Eloquent\Model|static|null 
+         * @return \Illuminate\Database\Eloquent\Model|object|static|null 
          * @static 
          */ 
         public static function first($columns = array())
@@ -15031,6 +15063,17 @@ namespace Czone\Core\Api {
         }
         
         /**
+         * Determine if no rows exist for the current query.
+         *
+         * @return bool 
+         * @static 
+         */ 
+        public static function doesntExist()
+        {
+            return \Illuminate\Database\Query\Builder::doesntExist();
+        }
+        
+        /**
          * Retrieve the "count" result of the query.
          *
          * @param string $columns
@@ -15378,6 +15421,36 @@ namespace Czone\Core\Api\Facades {
         public static function addonSelect($name, $list = array(), $selected = null, $options = array())
         {
             return \Czone\Core\Api\Classes\BootstrapForm::addonSelect($name, $list, $selected, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function range($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::range($name, $label, $value, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function numericStepper($name, $value = 1, $min = 1, $max = 10, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::numericStepper($name, $value, $min, $max, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function editor($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::editor($name, $label, $value, $options);
         }
         
         /**
@@ -16012,6 +16085,46 @@ namespace Czone\Core\Api\Facades {
             //Method inherited from \Watson\BootstrapForm\BootstrapForm            
             return \Czone\Core\Api\Classes\BootstrapForm::flattenFieldName($field);
         }
+        
+        /**
+         * Register a custom macro.
+         *
+         * @param string $name
+         * @param object|callable $macro
+         * @return void 
+         * @static 
+         */ 
+        public static function macro($name, $macro)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::macro($name, $macro);
+        }
+        
+        /**
+         * Mix another object into the class.
+         *
+         * @param object $mixin
+         * @return void 
+         * @static 
+         */ 
+        public static function mixin($mixin)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::mixin($mixin);
+        }
+        
+        /**
+         * Checks if macro is registered.
+         *
+         * @param string $name
+         * @return bool 
+         * @static 
+         */ 
+        public static function hasMacro($name)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::hasMacro($name);
+        }
          
     }
  
@@ -16071,604 +16184,6 @@ namespace Intervention\Image\Facades {
         public static function cache($callback, $lifetime = null, $returnObj = false)
         {
             return \Intervention\Image\ImageManager::cache($callback, $lifetime, $returnObj);
-        }
-         
-    }
- 
-}
-
-namespace Watson\BootstrapForm\Facades { 
-
-    class BootstrapForm {
-        
-        /**
-         * Open a form while passing a model and the routes for storing or updating
-         * the model. This will set the correct route along with the correct
-         * method.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function open($options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::open($options);
-        }
-        
-        /**
-         * Reset and close the form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function close()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::close();
-        }
-        
-        /**
-         * Open a vertical (standard) Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function vertical($options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::vertical($options);
-        }
-        
-        /**
-         * Open an inline Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function inline($options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::inline($options);
-        }
-        
-        /**
-         * Open a horizontal Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function horizontal($options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::horizontal($options);
-        }
-        
-        /**
-         * Create a Bootstrap static field.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function staticField($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::staticField($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap text field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function text($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::text($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap email field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function email($name = 'email', $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::email($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap URL field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function url($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::url($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap tel field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function tel($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::tel($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap number field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function number($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::number($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap date field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function date($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::date($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap email time input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function time($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::time($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap textarea field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function textarea($name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::textarea($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap password field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function password($name = 'password', $label = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::password($name, $label, $options);
-        }
-        
-        /**
-         * Create a Bootstrap checkbox input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkbox($name, $label = null, $value = 1, $checked = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::checkbox($name, $label, $value, $checked, $options);
-        }
-        
-        /**
-         * Create a single Bootstrap checkbox element.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxElement($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::checkboxElement($name, $label, $value, $checked, $inline, $options);
-        }
-        
-        /**
-         * Create a collection of Bootstrap checkboxes.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $choices
-         * @param array $checkedValues
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxes($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::checkboxes($name, $label, $choices, $checkedValues, $inline, $options);
-        }
-        
-        /**
-         * Create a Bootstrap radio input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radio($name, $label = null, $value = null, $checked = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::radio($name, $label, $value, $checked, $options);
-        }
-        
-        /**
-         * Create a single Bootstrap radio input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radioElement($name, $label = null, $value = null, $checked = null, $inline = false, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::radioElement($name, $label, $value, $checked, $inline, $options);
-        }
-        
-        /**
-         * Create a collection of Bootstrap radio inputs.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $choices
-         * @param string $checkedValue
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radios($name, $label = null, $choices = array(), $checkedValue = null, $inline = false, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::radios($name, $label, $choices, $checkedValue, $inline, $options);
-        }
-        
-        /**
-         * Create a Bootstrap label.
-         *
-         * @param string $name
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function label($name, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::label($name, $value, $options);
-        }
-        
-        /**
-         * Create a Boostrap submit button.
-         *
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function submit($value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::submit($value, $options);
-        }
-        
-        /**
-         * Create a Boostrap button.
-         *
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function button($value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::button($value, $options);
-        }
-        
-        /**
-         * Create a Boostrap file upload button.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function file($name, $label = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::file($name, $label, $options);
-        }
-        
-        /**
-         * Create the input group for an element with the correct classes for errors.
-         *
-         * @param string $type
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function input($type, $name, $label = null, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::input($type, $name, $label, $value, $options);
-        }
-        
-        /**
-         * Create an addon button element.
-         *
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonButton($label, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::addonButton($label, $options);
-        }
-        
-        /**
-         * Create an addon text element.
-         *
-         * @param string $text
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonText($text, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::addonText($text, $options);
-        }
-        
-        /**
-         * Create an addon icon element.
-         *
-         * @param string $icon
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonIcon($icon, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::addonIcon($icon, $options);
-        }
-        
-        /**
-         * Create a hidden field.
-         *
-         * @param string $name
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function hidden($name, $value = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::hidden($name, $value, $options);
-        }
-        
-        /**
-         * Create a select box field.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $list
-         * @param string $selected
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function select($name, $label = null, $list = array(), $selected = null, $options = array())
-        {
-            return \Watson\BootstrapForm\BootstrapForm::select($name, $label, $list, $selected, $options);
-        }
-        
-        /**
-         * Get a form group with or without a label.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $element
-         * @return string 
-         * @static 
-         */ 
-        public static function getFormGroup($name, $label, $wrapperElement)
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getFormGroup($name, $label, $wrapperElement);
-        }
-        
-        /**
-         * Get the form type.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getType()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getType();
-        }
-        
-        /**
-         * Determine if the form is of a horizontal type.
-         *
-         * @return bool 
-         * @static 
-         */ 
-        public static function isHorizontal()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::isHorizontal();
-        }
-        
-        /**
-         * Set the form type.
-         *
-         * @param string $type
-         * @return void 
-         * @static 
-         */ 
-        public static function setType($type)
-        {
-            \Watson\BootstrapForm\BootstrapForm::setType($type);
-        }
-        
-        /**
-         * Get the column class for the left column of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getLeftColumnClass()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getLeftColumnClass();
-        }
-        
-        /**
-         * Set the column class for the left column of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setLeftColumnClass($class)
-        {
-            \Watson\BootstrapForm\BootstrapForm::setLeftColumnClass($class);
-        }
-        
-        /**
-         * Get the column class for the left column offset of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getLeftColumnOffsetClass()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getLeftColumnOffsetClass();
-        }
-        
-        /**
-         * Set the column class for the left column offset of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setLeftColumnOffsetClass($class)
-        {
-            \Watson\BootstrapForm\BootstrapForm::setLeftColumnOffsetClass($class);
-        }
-        
-        /**
-         * Get the column class for the right column of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getRightColumnClass()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getRightColumnClass();
-        }
-        
-        /**
-         * Set the column class for the right column of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setRightColumnClass($class)
-        {
-            \Watson\BootstrapForm\BootstrapForm::setRightColumnClass($class);
-        }
-        
-        /**
-         * Get the icon prefix.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getIconPrefix()
-        {
-            return \Watson\BootstrapForm\BootstrapForm::getIconPrefix();
-        }
-        
-        /**
-         * Flatten arrayed field names to work with the validator, including removing "[]",
-         * and converting nested arrays like "foo[bar][baz]" to "foo.bar.baz".
-         *
-         * @param string $field
-         * @return string 
-         * @static 
-         */ 
-        public static function flattenFieldName($field)
-        {
-            return \Watson\BootstrapForm\BootstrapForm::flattenFieldName($field);
         }
          
     }
@@ -17414,6 +16929,784 @@ namespace DaveJamesMiller\Breadcrumbs\Facades {
  
 }
 
+namespace Barryvdh\DomPDF { 
+
+    class Facade {
+        
+        /**
+         * Get the DomPDF instance
+         *
+         * @return \Barryvdh\DomPDF\Dompdf 
+         * @static 
+         */ 
+        public static function getDomPDF()
+        {
+            return \Barryvdh\DomPDF\PDF::getDomPDF();
+        }
+        
+        /**
+         * Set the paper size (default A4)
+         *
+         * @param string $paper
+         * @param string $orientation
+         * @return $this 
+         * @static 
+         */ 
+        public static function setPaper($paper, $orientation = 'portrait')
+        {
+            return \Barryvdh\DomPDF\PDF::setPaper($paper, $orientation);
+        }
+        
+        /**
+         * Show or hide warnings
+         *
+         * @param bool $warnings
+         * @return $this 
+         * @static 
+         */ 
+        public static function setWarnings($warnings)
+        {
+            return \Barryvdh\DomPDF\PDF::setWarnings($warnings);
+        }
+        
+        /**
+         * Load a HTML string
+         *
+         * @param string $string
+         * @param string $encoding Not used yet
+         * @return static 
+         * @static 
+         */ 
+        public static function loadHTML($string, $encoding = null)
+        {
+            return \Barryvdh\DomPDF\PDF::loadHTML($string, $encoding);
+        }
+        
+        /**
+         * Load a HTML file
+         *
+         * @param string $file
+         * @return static 
+         * @static 
+         */ 
+        public static function loadFile($file)
+        {
+            return \Barryvdh\DomPDF\PDF::loadFile($file);
+        }
+        
+        /**
+         * Load a View and convert to HTML
+         *
+         * @param string $view
+         * @param array $data
+         * @param array $mergeData
+         * @param string $encoding Not used yet
+         * @return static 
+         * @static 
+         */ 
+        public static function loadView($view, $data = array(), $mergeData = array(), $encoding = null)
+        {
+            return \Barryvdh\DomPDF\PDF::loadView($view, $data, $mergeData, $encoding);
+        }
+        
+        /**
+         * Set/Change an option in DomPdf
+         *
+         * @param array $options
+         * @return static 
+         * @static 
+         */ 
+        public static function setOptions($options)
+        {
+            return \Barryvdh\DomPDF\PDF::setOptions($options);
+        }
+        
+        /**
+         * Output the PDF as a string.
+         *
+         * @return string The rendered PDF as string
+         * @static 
+         */ 
+        public static function output()
+        {
+            return \Barryvdh\DomPDF\PDF::output();
+        }
+        
+        /**
+         * Save the PDF to a file
+         *
+         * @param $filename
+         * @return static 
+         * @static 
+         */ 
+        public static function save($filename)
+        {
+            return \Barryvdh\DomPDF\PDF::save($filename);
+        }
+        
+        /**
+         * Make the PDF downloadable by the user
+         *
+         * @param string $filename
+         * @return \Illuminate\Http\Response 
+         * @static 
+         */ 
+        public static function download($filename = 'document.pdf')
+        {
+            return \Barryvdh\DomPDF\PDF::download($filename);
+        }
+        
+        /**
+         * Return a response with the PDF to show in the browser
+         *
+         * @param string $filename
+         * @return \Illuminate\Http\Response 
+         * @static 
+         */ 
+        public static function stream($filename = 'document.pdf')
+        {
+            return \Barryvdh\DomPDF\PDF::stream($filename);
+        }
+         
+    }
+ 
+}
+
+namespace Watson\BootstrapForm\Facades { 
+
+    class BootstrapForm {
+        
+        /**
+         * Open a form while passing a model and the routes for storing or updating
+         * the model. This will set the correct route along with the correct
+         * method.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function open($options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::open($options);
+        }
+        
+        /**
+         * Reset and close the form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function close()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::close();
+        }
+        
+        /**
+         * Open a vertical (standard) Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function vertical($options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::vertical($options);
+        }
+        
+        /**
+         * Open an inline Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function inline($options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::inline($options);
+        }
+        
+        /**
+         * Open a horizontal Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function horizontal($options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::horizontal($options);
+        }
+        
+        /**
+         * Create a Bootstrap static field.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function staticField($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::staticField($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap text field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function text($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::text($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap email field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function email($name = 'email', $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::email($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap URL field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function url($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::url($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap tel field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function tel($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::tel($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap number field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function number($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::number($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap date field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function date($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::date($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap email time input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function time($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::time($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap textarea field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function textarea($name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::textarea($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap password field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function password($name = 'password', $label = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::password($name, $label, $options);
+        }
+        
+        /**
+         * Create a Bootstrap checkbox input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkbox($name, $label = null, $value = 1, $checked = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::checkbox($name, $label, $value, $checked, $options);
+        }
+        
+        /**
+         * Create a single Bootstrap checkbox element.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxElement($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::checkboxElement($name, $label, $value, $checked, $inline, $options);
+        }
+        
+        /**
+         * Create a collection of Bootstrap checkboxes.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $choices
+         * @param array $checkedValues
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxes($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::checkboxes($name, $label, $choices, $checkedValues, $inline, $options);
+        }
+        
+        /**
+         * Create a Bootstrap radio input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radio($name, $label = null, $value = null, $checked = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::radio($name, $label, $value, $checked, $options);
+        }
+        
+        /**
+         * Create a single Bootstrap radio input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radioElement($name, $label = null, $value = null, $checked = null, $inline = false, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::radioElement($name, $label, $value, $checked, $inline, $options);
+        }
+        
+        /**
+         * Create a collection of Bootstrap radio inputs.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $choices
+         * @param string $checkedValue
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radios($name, $label = null, $choices = array(), $checkedValue = null, $inline = false, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::radios($name, $label, $choices, $checkedValue, $inline, $options);
+        }
+        
+        /**
+         * Create a Bootstrap label.
+         *
+         * @param string $name
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function label($name, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::label($name, $value, $options);
+        }
+        
+        /**
+         * Create a Boostrap submit button.
+         *
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function submit($value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::submit($value, $options);
+        }
+        
+        /**
+         * Create a Boostrap button.
+         *
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function button($value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::button($value, $options);
+        }
+        
+        /**
+         * Create a Boostrap file upload button.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function file($name, $label = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::file($name, $label, $options);
+        }
+        
+        /**
+         * Create the input group for an element with the correct classes for errors.
+         *
+         * @param string $type
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function input($type, $name, $label = null, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::input($type, $name, $label, $value, $options);
+        }
+        
+        /**
+         * Create an addon button element.
+         *
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonButton($label, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::addonButton($label, $options);
+        }
+        
+        /**
+         * Create an addon text element.
+         *
+         * @param string $text
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonText($text, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::addonText($text, $options);
+        }
+        
+        /**
+         * Create an addon icon element.
+         *
+         * @param string $icon
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonIcon($icon, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::addonIcon($icon, $options);
+        }
+        
+        /**
+         * Create a hidden field.
+         *
+         * @param string $name
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function hidden($name, $value = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::hidden($name, $value, $options);
+        }
+        
+        /**
+         * Create a select box field.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $list
+         * @param string $selected
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function select($name, $label = null, $list = array(), $selected = null, $options = array())
+        {
+            return \Watson\BootstrapForm\BootstrapForm::select($name, $label, $list, $selected, $options);
+        }
+        
+        /**
+         * Get a form group with or without a label.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $element
+         * @return string 
+         * @static 
+         */ 
+        public static function getFormGroup($name, $label, $wrapperElement)
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getFormGroup($name, $label, $wrapperElement);
+        }
+        
+        /**
+         * Get the form type.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getType()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getType();
+        }
+        
+        /**
+         * Determine if the form is of a horizontal type.
+         *
+         * @return bool 
+         * @static 
+         */ 
+        public static function isHorizontal()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::isHorizontal();
+        }
+        
+        /**
+         * Set the form type.
+         *
+         * @param string $type
+         * @return void 
+         * @static 
+         */ 
+        public static function setType($type)
+        {
+            \Watson\BootstrapForm\BootstrapForm::setType($type);
+        }
+        
+        /**
+         * Get the column class for the left column of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getLeftColumnClass()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getLeftColumnClass();
+        }
+        
+        /**
+         * Set the column class for the left column of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setLeftColumnClass($class)
+        {
+            \Watson\BootstrapForm\BootstrapForm::setLeftColumnClass($class);
+        }
+        
+        /**
+         * Get the column class for the left column offset of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getLeftColumnOffsetClass()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getLeftColumnOffsetClass();
+        }
+        
+        /**
+         * Set the column class for the left column offset of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setLeftColumnOffsetClass($class)
+        {
+            \Watson\BootstrapForm\BootstrapForm::setLeftColumnOffsetClass($class);
+        }
+        
+        /**
+         * Get the column class for the right column of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getRightColumnClass()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getRightColumnClass();
+        }
+        
+        /**
+         * Set the column class for the right column of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setRightColumnClass($class)
+        {
+            \Watson\BootstrapForm\BootstrapForm::setRightColumnClass($class);
+        }
+        
+        /**
+         * Get the icon prefix.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getIconPrefix()
+        {
+            return \Watson\BootstrapForm\BootstrapForm::getIconPrefix();
+        }
+        
+        /**
+         * Flatten arrayed field names to work with the validator, including removing "[]",
+         * and converting nested arrays like "foo[bar][baz]" to "foo.bar.baz".
+         *
+         * @param string $field
+         * @return string 
+         * @static 
+         */ 
+        public static function flattenFieldName($field)
+        {
+            return \Watson\BootstrapForm\BootstrapForm::flattenFieldName($field);
+        }
+        
+        /**
+         * Register a custom macro.
+         *
+         * @param string $name
+         * @param object|callable $macro
+         * @return void 
+         * @static 
+         */ 
+        public static function macro($name, $macro)
+        {
+            \Watson\BootstrapForm\BootstrapForm::macro($name, $macro);
+        }
+        
+        /**
+         * Mix another object into the class.
+         *
+         * @param object $mixin
+         * @return void 
+         * @static 
+         */ 
+        public static function mixin($mixin)
+        {
+            \Watson\BootstrapForm\BootstrapForm::mixin($mixin);
+        }
+        
+        /**
+         * Checks if macro is registered.
+         *
+         * @param string $name
+         * @return bool 
+         * @static 
+         */ 
+        public static function hasMacro($name)
+        {
+            return \Watson\BootstrapForm\BootstrapForm::hasMacro($name);
+        }
+         
+    }
+ 
+}
+
 
 namespace  { 
 
@@ -17489,11 +17782,13 @@ namespace  {
 
     class Image extends \Intervention\Image\Facades\Image {}
 
-    class BootForm extends \Watson\BootstrapForm\Facades\BootstrapForm {}
-
     class Debugbar extends \Barryvdh\Debugbar\Facade {}
 
     class Breadcrumbs extends \DaveJamesMiller\Breadcrumbs\Facades\Breadcrumbs {}
+
+    class PDF extends \Barryvdh\DomPDF\Facade {}
+
+    class BootForm extends \Watson\BootstrapForm\Facades\BootstrapForm {}
  
 }
 
