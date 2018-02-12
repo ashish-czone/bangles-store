@@ -21,6 +21,7 @@ mix.js('resources/assets/js/app.js', 'public/js')
 
 mix.js('resources/assets/js/admin.js', 'public/js')
     .sourceMaps()
+    .copy('resources/assets/js/tinymce/js', 'public/js')
     .sass('resources/assets/sass/admin.scss', 'public/css')
     .sourceMaps();
 
