@@ -183,7 +183,7 @@ return [
         \Czone\Core\CoreServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
         \Czone\ECommerce\ECommerceServiceProvider::class,
-        \Czone\CMS\CmsServiceProvider::class,
+        \Czone\Cms\CmsServiceProvider::class,
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class
 

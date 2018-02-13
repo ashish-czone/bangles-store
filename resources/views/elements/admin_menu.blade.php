@@ -13,7 +13,7 @@
         </a>
         <ul class="collapse list-unstyled" id="products-submenu">
             <li><a href="{{url('/admin/catalog/products/index')}}">Products</a></li>
-            <li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>
+            {{--<li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>--}}
             <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
             <li><a href="{{url('/admin/attributes/attributes/index')}}">Attributes</a></li>
         </ul>
