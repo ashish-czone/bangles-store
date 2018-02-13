@@ -10,20 +10,27 @@ function confirmationPromise() {
                 <div class="ui-modal">
                     <div class="ui-modal-header">
                         <div class="ui-modal-header-title">Confirmation</div>
-                        <div><a class="fa fa-close" href="javascript:void(0)" onclick="$('#confirmation-popup').remove();"></a></div>
+                        <div><a id="close-button" class="fa fa-close" href="javascript:void(0)"></a></div>
                     </div>
                     <div class="ui-modal-body" style="height:200px">
                         Are you sure?
                 </div>
                 <div class="ui-modal-footer">
-                    <button class="btn btn-default" type="button" onclick="$('#confirmation-popup').remove();">No</button>
+                    <button id="cancel-button" class="btn btn-default" type="button">No</button>
                     <button id="yes-button" class="btn btn-primary" type="button">Yes</button>
                 </div>
     
             </div>
         </div>
     </div>`);
-        html.find('#yes-button').on('click', resolve);
+        html.find('#yes-button').on('click', function () {
+            $('#confirmation-popup').remove();
+            resolve();
+        });
+        html.find('#close-button, #cancel-button').on('click', function () {
+            $('#confirmation-popup').remove();
+            reject();
+        });
         $('body').append(html);
 
     });
