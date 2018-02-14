@@ -36,6 +36,7 @@
             Marketing
         </a>
         <ul class="collapse list-unstyled" id="newsletters-submenu">
+            <li><a href="{{url('/admin/newsletters/newsletter_subscribers/index')}}">Subscribers</a></li>
             <li><a href="{{url('/admin/newsletters/newsletters/sendform')}}">Newsletters</a></li>
         </ul>
     </li>
