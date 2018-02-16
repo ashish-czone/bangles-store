@@ -78,3 +78,12 @@ $.ajaxPrefilter(function(options, originalOptions, jqXHR){
     }
 });
 
+
+
+$( document ).ajaxError(function( event, request, settings ) {
+    console.log(event, request, settings)
+    if(request.status==401)
+    {
+        window.location.href = request.responseJSON.redirect_url;
+    }
+});
