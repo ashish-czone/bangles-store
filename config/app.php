@@ -185,7 +185,8 @@ return [
         \Czone\ECommerce\ECommerceServiceProvider::class,
         \Czone\Cms\CmsServiceProvider::class,
         \Czone\Attributes\AttributesServiceProvider::class,
-	    \Czone\Core\Countries\CountriesServiceProvider::class
+	    \Czone\Core\Countries\CountriesServiceProvider::class,
+	    \Czone\Shipments\ShipmentsServiceProvider::class
 
     ],
 
