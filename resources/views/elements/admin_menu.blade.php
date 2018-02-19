@@ -63,7 +63,7 @@
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{url('/admin/settings/settings/edit')}}">
             <i class="glyphicon glyphicon-send"></i>
             Settings
         </a>
