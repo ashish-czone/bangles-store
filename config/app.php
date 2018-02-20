@@ -187,7 +187,8 @@ return [
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class,
 	    \Czone\Shipments\ShipmentsServiceProvider::class,
-	    \Czone\Theme\Widgets\WidgetsServiceProvider::class
+	    \Czone\Theme\Widgets\WidgetsServiceProvider::class,
+	    \Czone\Theme\Banners\BannersServiceProvider::class
 
     ],
 
