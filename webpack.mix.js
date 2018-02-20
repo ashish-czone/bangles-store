@@ -10,7 +10,7 @@ let mix = require('laravel-mix');
  | file for the application as well as bundling up all the JS files.
  |
  */
-mix.setResourceRoot('../');
+mix.setResourceRoot('../../');
 
 let themes = ['bs3', 'bs3-admin'];
 
