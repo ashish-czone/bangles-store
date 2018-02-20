@@ -51,6 +51,16 @@
         </ul>
     </li>
     <li>
+        <a href="#themes-submenu" data-toggle="collapse" aria-expanded="false">
+            <i class="glyphicon glyphicon-duplicate"></i>
+            Themes
+        </a>
+        <ul class="collapse list-unstyled" id="themes-submenu">
+            <li><a href="{{url('/admin/widgets/widgets/index')}}">Widgets</a></li>
+            <li><a href="{{url('/admin/widgets/widgets/index')}}">Banners</a></li>
+        </ul>
+    </li>
+    <li>
         <a href="{{url('/admin/users/users/index')}}">
             <i class="glyphicon glyphicon-link"></i>
             Users

@@ -186,7 +186,8 @@ return [
         \Czone\Cms\CmsServiceProvider::class,
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class,
-	    \Czone\Shipments\ShipmentsServiceProvider::class
+	    \Czone\Shipments\ShipmentsServiceProvider::class,
+	    \Czone\Theme\Widgets\WidgetsServiceProvider::class
 
     ],
 
