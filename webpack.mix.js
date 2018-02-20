@@ -12,19 +12,19 @@ let mix = require('laravel-mix');
  */
 mix.setResourceRoot('../');
 
-mix.js('resources/assets/js/app.js', 'public/js')
-    .sourceMaps()
-    .copy('resources/assets/js/includes.js', 'public/js')
-   .sass('resources/assets/sass/app.scss', 'public/css')
-    .sourceMaps();
+let themes = ['bs3', 'bs3-admin'];
 
+for(let i in themes){
+    mix.js('resources/views/'+themes[i]+'/assets/js/main.js', 'public/'+themes[i]+'/js')
+        .sourceMaps()
+        .sass('resources/views/'+themes[i]+'/assets/sass/main.scss', 'public/'+themes[i]+'/css')
+        .sourceMaps();
 
-mix.js('resources/assets/js/admin.js', 'public/js')
-    .sourceMaps()
+}
+
+mix.copy('resources/assets/js/includes.js', 'public/js')
     .copy('resources/assets/js/tinymce/js', 'public/js')
-    .sass('resources/assets/sass/admin.scss', 'public/css')
-    .sourceMaps();
-
+;
 //if (mix.inProduction()) {
     //mix.version();
 //}
