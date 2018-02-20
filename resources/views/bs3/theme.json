@@ -2,5 +2,6 @@
     "name": "bs3",
     "extends": "",
     "asset-path": "bs3",
-    "positions": ["content"]
+    "positions": ["content"],
+    "area": "frontend"
 }

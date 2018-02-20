@@ -1,0 +1,26 @@
+
+// Fonts
+@import url("https://fonts.googleapis.com/css?family=Raleway:300,400,600");
+
+// Variables
+@import "variables";
+
+// Bootstrap
+@import "~bootstrap-sass/assets/stylesheets/bootstrap";
+
+//Font-awesome
+@import "~font-awesome/scss/font-awesome.scss";
+
+@import "~animate.css";
+
+//Slick slider
+@import '~slick-carousel/slick/slick.scss';
+@import '~slick-carousel/slick/slick-theme.scss';
+
+@import "./Theme/theme.scss";
+@import "./Theme/front.scss";
+
+@import "./ECommerce/Catalog/products_block";
+@import "./ECommerce/Catalog/product-filters";
+@import "./ECommerce/Cart/cart_overlay";
+

@@ -1,0 +1,7 @@
+{
+    "name": "bs4",
+    "extends": "",
+    "asset-path": "bs4",
+    "positions": ["content"],
+    "area": "frontend"
+}
