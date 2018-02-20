@@ -1,5 +1,6 @@
 {
     "name": "bs3",
     "extends": "",
-    "asset-path": "bs3"
+    "asset-path": "bs3",
+    "positions": ["content"]
 }
