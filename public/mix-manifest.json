@@ -1,7 +1,7 @@
 {
-    "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css",
-    "/css/admin.css": "/css/admin.css",
-    "/js/admin.js": "/js/admin.js",
+    "/bs3/js/main.js": "/bs3/js/main.js",
+    "/bs3/css/main.css": "/bs3/css/main.css",
+    "/bs3-admin/css/main.css": "/bs3-admin/css/main.css",
+    "/bs3-admin/js/main.js": "/bs3-admin/js/main.js",
     "/js/includes.js": "/js/includes.js"
 }

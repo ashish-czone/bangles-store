@@ -2,7 +2,7 @@
 <head>
     <title>App Name - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet"/>
+    <link href="{{ asset( theme_url('css/app.css')) }}" rel="stylesheet"/>
     @stack('style')
 </head>
 <body>
@@ -22,7 +22,7 @@
         @endcomponent
 @component('elements.back_to_top')
     @endcomponent
-<script type="application/javascript" src="{{ asset('js/app.js') }}"></script>
+<script type="application/javascript" src="{{ asset( theme_url('js/main.js')) }}"></script>
 @stack('script')
 </body>
 </html>

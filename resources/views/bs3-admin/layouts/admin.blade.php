@@ -2,7 +2,7 @@
 <head>
     <title>App Name - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="{{ asset('css/admin.css') }}" rel="stylesheet"/>
+    <link href="{{ asset(theme_url('css/admin.css')) }}" rel="stylesheet"/>
     @stack('style')
 </head>
 <body>
@@ -25,7 +25,7 @@
 
 </div>
 <script src="{{asset('js/tinymce/tinymce.min.js')}}"></script>
-<script type="application/javascript" src="{{ asset('js/admin.js') }}"></script>
+<script type="application/javascript" src="{{ asset(theme_url('js/main.js')) }}"></script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 <script src="{{asset('js/includes.js')}}">
 
