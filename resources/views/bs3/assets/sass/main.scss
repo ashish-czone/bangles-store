@@ -20,7 +20,7 @@
 @import "./Theme/theme.scss";
 @import "./Theme/front.scss";
 
-@import "./ECommerce/Catalog/products_block";
-@import "./ECommerce/Catalog/product-filters";
-@import "./ECommerce/Cart/cart_overlay";
+@import "ECommerce/Catalog/views/assets/css/products_block";
+@import "ECommerce/Catalog/views/assets/css/product-filters";
+@import "ECommerce/Cart/views/assets/css/cart_overlay";
 
