@@ -1,6 +1,6 @@
 <html>
 <head>
-    <title>App Name - @yield('title')</title>
+    <title>{{config('app.name')}} - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset( theme_url('css/app.css')) }}" rel="stylesheet"/>
     @stack('style')
