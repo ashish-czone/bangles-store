@@ -12,12 +12,28 @@ let mix = require('laravel-mix');
  */
 mix.setResourceRoot('../../');
 
-let themes = ['bs3', 'bs3-admin'];
+
+
+let themes = ['bs3', 'bs3-admin'], paths = ['node_modules'];
 
 for(let i in themes){
+    paths.push(path.resolve(__dirname, "resources/views/"+themes[i]+"/packages/czone"));
+}
+paths.push(path.resolve(__dirname, "packages/czone"));
+
+mix.webpackConfig({
+    resolve: {
+        modules: paths
+    }
+});
+
+for(let i in themes){
+
     mix.js('resources/views/'+themes[i]+'/assets/js/main.js', 'public/'+themes[i]+'/js')
         .sourceMaps()
-        .sass('resources/views/'+themes[i]+'/assets/sass/main.scss', 'public/'+themes[i]+'/css')
+        .sass('resources/views/'+themes[i]+'/assets/sass/main.scss', 'public/'+themes[i]+'/css', {
+            includePaths: ["resources/views/"+themes[i]+"/packages/czone", "packages/czone"]
+        })
         .sourceMaps();
 
 }
