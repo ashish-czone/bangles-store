@@ -73,10 +73,15 @@
         </a>
     </li>
     <li>
-        <a href="{{url('/admin/settings/settings/edit')}}">
+        <a href="#settings" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-send"></i>
             Settings
         </a>
+        <ul class="collapse list-unstyled" id="settings">
+            <li><a href="{{url('/admin/settings/settings/edit')}}">Config</a></li>
+            <li><a href="{{url('/admin/tax/tax_classes/index')}}">Tax Classes</a></li>
+            <li><a href="{{url('/admin/tax/tax_rules/index')}}">Tax Rules</a></li>
+        </ul>
     </li>
     <li>
         <a href="{{route('admin.getLogout')}}">
