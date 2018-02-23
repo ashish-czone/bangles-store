@@ -24,6 +24,23 @@ paths.push(path.resolve(__dirname, "packages/czone"));
 mix.webpackConfig({
     resolve: {
         modules: paths
+    },
+    resolveLoader: {
+        modules: ['node_modules', path.resolve(__dirname, 'packages/czone/Theme/loaders')]
+    },
+    module :{
+        rules:[
+            {
+                test: /\.s[ac]ss$/,
+                enforce:'pre',
+                loader: "import-glob-loader"
+            },
+            {
+                test: /\.js$/,
+                enforce:'pre',
+                loader: "theme-loader"
+            }
+        ]
     }
 });
 

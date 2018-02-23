@@ -17,10 +17,9 @@
 @import '~slick-carousel/slick/slick.scss';
 @import '~slick-carousel/slick/slick-theme.scss';
 
-@import "./Theme/theme.scss";
-@import "./Theme/front.scss";
+@import "./Theme/*";
 
-@import "ECommerce/Catalog/views/assets/css/products_block";
-@import "ECommerce/Catalog/views/assets/css/product-filters";
-@import "ECommerce/Cart/views/assets/css/cart_overlay";
+@import "../../../../../packages/czone/**/*.scss";
+
+@import "../../packages/czone/**/*.scss";
 

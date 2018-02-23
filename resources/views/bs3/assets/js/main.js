@@ -10,7 +10,7 @@ require('./bootstrap');
 
 import 'slick-carousel'
 
-import 'ECommerce/Catalog/views/assets/js/catalog.js'
+import '~theme/catalog.js'
 /**
  * Next, we will create a fresh React component instance and attach it to
  * the page. Then, you may begin adding components to this application
@@ -21,4 +21,7 @@ window.Vue = require('vue');
 
 window.Vue.EventBus = new Vue();
 
-
+/*
+var requireTest = require.context('../../../../../packages/czone', true, /catalog\.js$/);
+requireTest.keys().forEach(requireTest);
+*/

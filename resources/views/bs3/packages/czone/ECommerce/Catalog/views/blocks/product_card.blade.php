@@ -27,7 +27,7 @@
 
     <div class="caption">
         <h4>
-            <a href="{{route('product.view', [$product->slug])}}">jjj{{$product->title}}</a>
+            <a href="{{route('product.view', [$product->slug])}}">{{$product->title}}</a>
         </h4>
         <div class="row">
             <div class="col-xs-12 col-md-6">
