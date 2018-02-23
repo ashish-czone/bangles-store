@@ -57,6 +57,7 @@
         </a>
         <ul class="collapse list-unstyled" id="themes-submenu">
             <li><a href="{{url('/admin/widgets/widgets/index')}}">Widgets</a></li>
+            <li><a href="{{url('/admin/menus/menus/index')}}">Menus</a></li>
             <li><a href="{{url('/admin/banners/theme_banners/index')}}">Banners</a></li>
         </ul>
     </li>
