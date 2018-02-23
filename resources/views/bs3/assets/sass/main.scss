@@ -19,7 +19,5 @@
 
 @import "./Theme/*";
 
-@import "../../../../../packages/czone/**/*.scss";
-
-@import "../../packages/czone/**/*.scss";
+@import "~theme/_styles.scss";
 

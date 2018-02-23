@@ -22,6 +22,9 @@ for(let i in themes){
 paths.push(path.resolve(__dirname, "packages/czone"));
 
 mix.webpackConfig({
+    node: {
+        fs: "empty"
+    },
     resolve: {
         modules: paths
     },
@@ -33,7 +36,15 @@ mix.webpackConfig({
             {
                 test: /\.s[ac]ss$/,
                 enforce:'pre',
-                loader: "import-glob-loader"
+                use:[
+                    {
+                        loader: "theme-loader"
+                    },
+                    {
+                        loader: "import-glob-loader"
+                    }
+                ]
+
             },
             {
                 test: /\.js$/,
