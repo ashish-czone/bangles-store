@@ -6,7 +6,7 @@
             Home
         </a>
     </li>
-    <li>
+    <li class="">
         <a href="#products-submenu" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-duplicate"></i>
             Products
