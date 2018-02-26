@@ -74,6 +74,12 @@
         </a>
     </li>
     <li>
+        <a href="{{url('/admin/contact/contact/index')}}">
+            <i class="glyphicon glyphicon-link"></i>
+            Contact
+        </a>
+    </li>
+    <li>
         <a href="#settings" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-send"></i>
             Settings
