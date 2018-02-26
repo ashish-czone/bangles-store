@@ -74,9 +74,9 @@
         </a>
     </li>
     <li>
-        <a href="{{url('/admin/contact/contact/index')}}">
+        <a href="{{url('/admin/tasks/tasks/index')}}">
             <i class="glyphicon glyphicon-link"></i>
-            Contact
+            Tasks
         </a>
     </li>
     <li>
