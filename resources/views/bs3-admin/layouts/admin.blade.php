@@ -9,11 +9,11 @@
 <FlashMessage data-react="FlashMessage"></FlashMessage>
 <div class="wrapper">
     @auth('admin')
-    @include('theme::elements.collapsible_sidebar')
+    @include('elements.collapsible_sidebar')
     @endauth
     <div class="container">
         @auth('admin')
-        @include('theme::elements.toggle_sidebar')
+        @include('elements.toggle_sidebar')
         @endauth
         @if (Session::has('success'))
             <div class="alert alert-success fa">{{ Session::pull('success') }}</div>
