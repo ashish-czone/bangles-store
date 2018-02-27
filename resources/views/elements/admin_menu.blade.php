@@ -1,17 +1,17 @@
 <!-- Sidebar Links -->
 <ul class="list-unstyled components">
-    <li class="active">
+    <li class="">
         <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-home"></i>
             Home
         </a>
     </li>
-    <li class="">
-        <a href="#products-submenu" data-toggle="collapse" aria-expanded="false">
+    <li class="{{Request::is('admin/catalog/products/index')?'active':''}}">
+        <a class="{{Request::is('admin/catalog/products/index')?'':'collapsed'}}" href="#products-submenu" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-duplicate"></i>
             Products
         </a>
-        <ul class="collapse list-unstyled" id="products-submenu">
+        <ul class="{{Request::is('admin/catalog/products/index')?'in':''}} collapse list-unstyled" id="products-submenu">
             <li><a href="{{url('/admin/catalog/products/index')}}">Products</a></li>
             {{--<li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>--}}
             <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
