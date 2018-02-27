@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AlterUsersTable1 extends Migration
+class BanglesMigration extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,7 @@ class AlterUsersTable1 extends Migration
      */
     public function up()
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dateTime('last_logged_in')->nullable();
-        });
+        //
     }
 
     /**
@@ -25,8 +23,6 @@ class AlterUsersTable1 extends Migration
      */
     public function down()
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('last_logged_in');
-        });
+        //
     }
 }

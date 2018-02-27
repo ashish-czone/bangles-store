@@ -8,7 +8,7 @@
     $(function () {
         /*[ Back to top ]
          ===========================================================*/
-        var windowH = $(window).height()/3;
+        var windowH = $(window).height()/2;
 
         $(window).on('scroll',function(){
             if ($(this).scrollTop() > windowH) {
