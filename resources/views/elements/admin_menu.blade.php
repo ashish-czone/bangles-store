@@ -6,7 +6,7 @@
             Home
         </a>
     </li>
-    <li>
+    <li class="">
         <a href="#products-submenu" data-toggle="collapse" aria-expanded="false">
             <i class="glyphicon glyphicon-duplicate"></i>
             Products
@@ -71,6 +71,12 @@
         <a href="{{url('/admin/users/users/userprofile')}}">
             <i class="glyphicon glyphicon-link"></i>
             My Profile
+        </a>
+    </li>
+    <li>
+        <a href="{{url('/admin/tasks/tasks/index')}}">
+            <i class="glyphicon glyphicon-link"></i>
+            Tasks
         </a>
     </li>
     <li>
