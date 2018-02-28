@@ -2,7 +2,7 @@
     <div class="of-hidden pos-relative">
         <img class="img-responsive img-rounded" src="{{isset($product->image)?$product->image->file:'No Image'}}" alt="" />
         <div class="block2-overlay trans-0-4">
-            <a href="#" class="block2-btn-addwishlist hov-pointer trans-0-4">
+            <a href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" class="block2-btn-addwishlist hov-pointer trans-0-4">
                 <i class="icon-wishlist icon_heart_alt fa fa-heart" aria-hidden="true"></i>
                 <i class="icon-wishlist icon_heart dis-none fa fa-heart" aria-hidden="true"></i>
             </a>
