@@ -15,19 +15,19 @@ mix.setResourceRoot('../../');
 
 
 let themes = ['bs3', 'bs3-admin'], paths = ['node_modules'], copyPaths = [];
-copyPaths.push([{
-    from: '**/web/*',
+copyPaths.push({
+    from: '**/web/**/*',
     to: '[path][name].[ext]',
     context: "packages/czone"
-}]);
+});
 
 for(let i in themes){
     paths.push(path.resolve(__dirname, "resources/views/"+themes[i]+"/packages/czone"));
-    copyPaths.push([{
-        from: '**/web/*',
-        to: themes[i]+'[path][name].[ext]',
+    copyPaths.push({
+        from: '**/web/**/*',
+        to: themes[i]+'/[path][name].[ext]',
         context: "resources/views/"+themes[i]+"/packages/czone"
-    }]);
+    });
 }
 paths.push(path.resolve(__dirname, "packages/czone"));
 
