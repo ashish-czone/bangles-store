@@ -1,5 +1,5 @@
 let mix = require('laravel-mix');
-
+let CopyWebpackPlugin = require('copy-webpack-plugin');
 /*
  |--------------------------------------------------------------------------
  | Mix Asset Management
@@ -14,10 +14,20 @@ mix.setResourceRoot('../../');
 
 
 
-let themes = ['bs3', 'bs3-admin'], paths = ['node_modules'];
+let themes = ['bs3', 'bs3-admin'], paths = ['node_modules'], copyPaths = [];
+copyPaths.push([{
+    from: '**/web/*',
+    to: '[path][name].[ext]',
+    context: "packages/czone"
+}]);
 
 for(let i in themes){
     paths.push(path.resolve(__dirname, "resources/views/"+themes[i]+"/packages/czone"));
+    copyPaths.push([{
+        from: '**/web/*',
+        to: themes[i]+'[path][name].[ext]',
+        context: "resources/views/"+themes[i]+"/packages/czone"
+    }]);
 }
 paths.push(path.resolve(__dirname, "packages/czone"));
 
@@ -52,7 +62,10 @@ mix.webpackConfig({
                 loader: "theme-loader"
             }
         ]
-    }
+    },
+    plugins:[
+        new CopyWebpackPlugin(copyPaths, {})
+    ]
 });
 
 for(let i in themes){
