@@ -38,6 +38,7 @@
     "react-prop-types": "^0.4.0",
     "react-tinymce": "^0.7.0",
     "slick-carousel": "^1.8.1",
+    "vue-piczoom": "^1.0.4",
     "vue-typeahead": "^2.3.2"
   }
 }
