@@ -16,6 +16,7 @@
             {{--<li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>--}}
             <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
             <li><a href="{{url('/admin/attributes/attributes/index')}}">Attributes</a></li>
+            <li><a href="{{url('/admin/tags/tags/index')}}">Tags</a></li>
         </ul>
     </li>
     <li>

@@ -3,6 +3,10 @@
     <title>{{config('app.name')}} - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset(theme_url('css/main.css')) }}" rel="stylesheet"/>
+    <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
+    @foreach($cssIncludes  as $key   =>  $value)
+        <link href="{{$value}}" rel="stylesheet" />
+    @endforeach
     @stack('style')
 </head>
 <body>
@@ -24,12 +28,20 @@
     </div>
 
 </div>
-<script src="{{asset('js/tinymce/tinymce.min.js')}}"></script>
+
+
 <script type="application/javascript" src="{{ asset(theme_url('js/main.js')) }}"></script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<?php $jsIncludes = view()->shared('jsIncludes', []); ?>
+@foreach($jsIncludes  as $key   =>  $value)
+    <script src="{{$value}}"></script>
+@endforeach
+
 <script src="{{asset('js/includes.js')}}">
 
 </script>
+
+
 @stack('script')
 </body>
 </html>
