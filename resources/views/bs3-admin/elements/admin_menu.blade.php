@@ -88,6 +88,7 @@
             <li><a href="{{url('/admin/settings/settings/edit')}}">Config</a></li>
             <li><a href="{{url('/admin/tax/tax_classes/index')}}">Tax Classes</a></li>
             <li><a href="{{url('/admin/tax/tax_rules/index')}}">Tax Rules</a></li>
+            <li><a href="{{url('/admin/sales/payment_methods/index')}}">Payment Providers</a></li>
             <li><a href="{{url('/admin/notifications/notification_templates/index')}}">Notification Templates</a></li>
         </ul>
     </li>
