@@ -5,6 +5,12 @@
     opacity: 1 !important;
     display: block;
   }
+  .hover-popup-trigger:hover .hover-popup-trigger-heading.with-shadow{
+    -webkit-box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    -moz-box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  }
+
   .hover-popup {
     min-width: 200px;
     position: absolute;
@@ -23,11 +29,9 @@
     -moz-transition: all .2s ease-in-out;
     -ms-transition: all .2s ease-in-out;
     -o-transition: all .2s ease-in-out;
-    -webkit-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-    -moz-box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-    box-shadow: 0px 9px 27px 0px rgba(0,0,0,0.23);
-    border-top: none !important;
-    border: 1px solid #e8e8e8;
+    -webkit-box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    -moz-box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
   }
 
   .hover-popup-bottom-right{

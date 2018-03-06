@@ -1,6 +1,7 @@
 @import "utils.scss";
 @import "slick.scss";
 @import "menu.scss";
+
 *{
   margin: 0;
   padding: 0;
@@ -10,6 +11,12 @@
 
 ul{
   list-style: none;
+}
+
+img {
+  border: 0;
+  vertical-align: top;
+  max-width: 100%;
 }
 
 .no-border{
@@ -26,13 +33,7 @@ button.transparent {
   background: transparent;
 }
 
-.header-notification-count{
-  background-color: #0d3625;
-  position: absolute;
-  top:0;
-  right: -15px;
-  font-size: 10px;
-}
+
 
 .background-image{
   -webkit-background-size:cover;
@@ -167,4 +168,18 @@ button.transparent {
 
 .ui-menu .ui-menu-item:hover {
   background-color: #ececec;
+}
+
+//Search text field
+.search-control{
+  position: relative;
+}
+
+.search-control-search-icon{
+  position: absolute;
+  top:50%;
+  transform: translateY(-50%);
+  right: 10px;
+  z-index: 100;
+  cursor:pointer;
 }

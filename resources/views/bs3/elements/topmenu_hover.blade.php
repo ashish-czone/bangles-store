@@ -39,11 +39,11 @@
                 </li>
 
             </ul>
-            <form class="navbar-form navbar-right">
-                <div class="form-group">
-                    <input type="text" class="form-control" placeholder="Search">
+            <form id="search-form" action="{{route('product.search')}}" class="navbar-form navbar-right">
+                <div class="form-group search-control">
+                    <input type="text" name="term" class="form-control" placeholder="Search">
+                    <div class="search-control-search-icon" onclick="getElementById('search-form').submit();"><i class="fa fa-search"></i></div>
                 </div>
-                <button type="submit" class="btn btn-default">Submit</button>
             </form>
         </div><!-- /.navbar-collapse -->
     </div><!-- /.container-fluid -->

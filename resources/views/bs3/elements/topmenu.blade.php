@@ -40,10 +40,10 @@
 
             </ul>
             <form class="navbar-form navbar-right">
-                <div class="form-group">
+                <div class="form-group search-control">
                     <input type="text" class="form-control" placeholder="Search">
+                    <div class="search-control-search-icon" onclick="this.form.submit();"><i class="fa fa-search"></i></div>
                 </div>
-                <button type="submit" class="btn btn-default">Submit</button>
             </form>
         </div><!-- /.navbar-collapse -->
     </div><!-- /.container-fluid -->
