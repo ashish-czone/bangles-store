@@ -10,6 +10,17 @@
 <FlashMessage data-react="FlashMessage"></FlashMessage>
 @include('elements.topmenu_hover')
 <div class="container">
+    <div class="promo-strip">
+        <div class="promo-strip-item">
+            Amazing styles
+        </div>
+        <div class="promo-strip-item">
+            Cash on Delivery
+        </div>
+        <div class="promo-strip-item">
+            Amazing styles
+        </div>
+    </div>
     @yield('breadcrumbs')
 </div>
 <div class="container">
