@@ -32,15 +32,11 @@
 
 <script type="application/javascript" src="{{ asset(theme_url('js/main.js')) }}"></script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="{{asset('js/includes.js')}}"></script>
 <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
 @foreach($jsIncludes  as $key   =>  $value)
     <script src="{{$value}}"></script>
 @endforeach
-
-<script src="{{asset('js/includes.js')}}">
-
-</script>
-
 
 @stack('script')
 </body>

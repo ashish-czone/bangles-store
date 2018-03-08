@@ -35,6 +35,7 @@
 @component('elements.back_to_top')
     @endcomponent
 <script type="application/javascript" src="{{ asset( theme_url('js/main.js')) }}"></script>
+<script src="{{asset('js/includes.js')}}"></script>
 @stack('script')
 </body>
 </html>
