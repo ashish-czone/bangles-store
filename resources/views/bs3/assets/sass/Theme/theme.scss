@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro');
+
 @import "utils.scss";
 @import "slick.scss";
 @import "menu.scss";
@@ -8,6 +10,9 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: "Source Sans Pro";
+}
 
 ul{
   list-style: none;
@@ -182,4 +187,9 @@ button.transparent {
   right: 10px;
   z-index: 100;
   cursor:pointer;
+}
+
+//Breadcrumbs
+.breadcrumb{
+  background-color: transparent;
 }
