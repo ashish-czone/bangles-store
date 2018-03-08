@@ -193,3 +193,20 @@ button.transparent {
 .breadcrumb{
   background-color: transparent;
 }
+
+//Promo strip
+.promo-strip{
+  display: flex;
+  height: 40px;
+  color: white;
+  font-size: 15px;
+  font-weight: 400;
+  background-color: #ec2125;
+
+  .promo-strip-item{
+    flex: 1 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+}
