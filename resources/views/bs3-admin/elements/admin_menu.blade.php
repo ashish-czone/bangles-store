@@ -1,102 +1,205 @@
+<?php
+
+$menuItems = collect([
+        [
+                'title' => 'Home',
+                'glyphiconClass'    =>  'glyphicon-home',
+                'url' => url('/admin/catalog/products/index')
+        ],
+        [
+                'title' => 'Products',
+                'glyphiconClass'    =>  'glyphicon-duplicate',
+                'children' => collect([
+                        [
+                                'title' => 'Products',
+                                'url' => url('/admin/catalog/products/index'),
+                                'match' =>  'admin/catalog/products/*'
+                        ],
+                        [
+                                'title' => 'Categories',
+                                'url' => url('/admin/catalog/product_categories/index'),
+                                'match' =>  'admin/catalog/product_categories/*'
+                        ],
+                        [
+                                'title' => 'Attributes',
+                                'url' => url('/admin/attributes/attributes/index'),
+                                'match' =>  'admin/attributes/attributes/*'
+                        ],
+                        [
+                                'title' => 'Tags',
+                                'url' => url('/admin/tags/tags/index'),
+                                'match' =>  'admin/tags/tags/*'
+                        ],
+                ])
+        ],
+        [
+                'title' =>  'Orders',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/sales/orders/index')
+        ],
+        [
+                'title' =>  'Customers',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/users/customers/index')
+        ],
+        [
+                'title' =>  'Marketing',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'children' => collect([
+                        [
+                                'title' => 'Newsletter Templates',
+                                'url' => url('/admin/newsletters/newsletter_templates/index'),
+                                'match' =>  'admin/newsletters/newsletter_templates/*'
+                        ],
+                        [
+                                'title' => 'Newsletter Subscribers',
+                                'url' => url('/admin/newsletters/newsletter_subscribers/index'),
+                                'match' =>  'admin/newsletters/newsletter_subscribers/*'
+                        ],
+                        [
+                                'title' => 'Newsletter Queues',
+                                'url' => url('/admin/newsletters/newsletter_queues/index'),
+                                'match' =>  'admin/newsletters/newsletter_queues/*'
+                        ]
+                ])
+        ]
+    ,
+        [
+                'title' =>  'CMS',
+                'glyphiconClass'    =>  'glyphicon-duplicate',
+                'children'  =>  collect([
+                        [
+                                'title' =>  'Pages',
+                                'url'   =>  url('/admin/cms/pages/index'),
+                                'match' =>  'admin/cms/pages/*'
+                        ]
+                ])
+        ],
+        [
+                'title' =>  'Themes',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'children'  =>  collect([
+                        [
+                                'title' =>  'Widgets',
+                                'url'   =>  url('/admin/widgets/widgets/index'),
+                                'match' =>  'admin/widgets/widgets/*'
+                        ],
+                        /*[
+                                'title' =>  'Menus',
+                                'url'   =>  url('/admin/menus/menus/index')
+                        ],*/
+                        [
+                                'title' =>  'Banners',
+                                'url'   =>  url('/admin/banners/theme_banners/index'),
+                                'match' =>  'admin/banners/theme_banners/*'
+                        ]
+                ])
+        ],
+
+        [
+                'title' =>  'Users',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/users/users/index')
+        ],
+        [
+                'title' =>  'My Profile',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/users/users/userprofile')
+        ],
+        [
+                'title' =>  'Tasks',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/tasks/tasks/index')
+        ],
+
+        [
+                'title' =>  'Settings',
+                'glyphiconClass'    =>  'glyphicon-cog',
+                'children'  =>  collect([
+                        [
+                                'title' =>  'Config',
+                                'url'   =>  url('/admin/settings/settings/edit')
+                        ],
+                        [
+                                'title' =>  'Tax Classes',
+                                'url'   =>  url('/admin/tax/tax_classes/index'),
+                                'match' =>  'admin/tax/tax_classes/*'
+                        ],
+                        [
+                                'title' =>  'Tax Rules',
+                                'url'   =>  url('/admin/tax/tax_rules/index'),
+                                'match' =>  'admin/tax/tax_rules/*'
+                        ],
+                        [
+                                'title' =>  'Payment Providers',
+                                'url'   =>  url('/admin/sales/payment_methods/index'),
+                                'match' =>  'admin/sales/payment_methods/*'
+                        ]
+                    ,
+                        [
+                                'title' =>  'Notification Templates',
+                                'url'   =>  url('/admin/notifications/notification_templates/index'),
+                                'match' =>  'admin/notifications/notification_templates/*'
+                        ]
+                ])
+        ],
+        [
+                'title' =>  'Logout',
+                'glyphiconClass'    =>  'glyphicon-log-out',
+                'url'   =>  route('admin.getLogout')
+        ],
+
+]);
+?>
 <!-- Sidebar Links -->
 <ul class="list-unstyled components">
-    <li class="">
-        <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-home"></i>
-            Home
-        </a>
-    </li>
-    <li class="{{Request::is('admin/catalog/products/index')?'active':''}}">
-        <a class="{{Request::is('admin/catalog/products/index')?'':'collapsed'}}" href="#products-submenu" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-duplicate"></i>
-            Products
-        </a>
-        <ul class="{{Request::is('admin/catalog/products/index')?'in':''}} collapse list-unstyled" id="products-submenu">
-            <li><a href="{{url('/admin/catalog/products/index')}}">Products</a></li>
-            {{--<li><a href="{{url('/admin/catalog/product_variants/index')}}">Variants</a></li>--}}
-            <li><a href="{{url('/admin/catalog/product_categories/index')}}">Categories</a></li>
-            <li><a href="{{url('/admin/attributes/attributes/index')}}">Attributes</a></li>
-            <li><a href="{{url('/admin/tags/tags/index')}}">Tags</a></li>
-        </ul>
-    </li>
-    <li>
-        <a href="{{url('/admin/sales/orders/index')}}">
-            <i class="glyphicon glyphicon-link"></i>
-            Orders
-        </a>
-    </li>
-    <li>
-        <a href="{{url('/admin/users/customers/index')}}">
-            <i class="glyphicon glyphicon-link"></i>
-            Customers
-        </a>
-    </li>
-    <li>
-        <a href="#newsletters-submenu" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-duplicate"></i>
-            Marketing
-        </a>
-        <ul class="collapse list-unstyled" id="newsletters-submenu">
-            <li><a href="{{url('/admin/newsletters/newsletter_templates/index')}}">Newsletter Templates</a></li>
-            <li><a href="{{url('/admin/newsletters/newsletter_subscribers/index')}}">Newsletter Subscribers</a></li>
-            <li><a href="{{url('/admin/newsletters/newsletter_queues/index')}}">Newsletter Queues</a></li>
-        </ul>
-    </li>
-    <li>
-        <a href="#cms-submenu" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-duplicate"></i>
-            CMS
-        </a>
-        <ul class="collapse list-unstyled" id="cms-submenu">
-            <li><a href="{{url('/admin/cms/pages/index')}}">Pages</a></li>
-        </ul>
-    </li>
-    <li>
-        <a href="#themes-submenu" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-duplicate"></i>
-            Themes
-        </a>
-        <ul class="collapse list-unstyled" id="themes-submenu">
-            <li><a href="{{url('/admin/widgets/widgets/index')}}">Widgets</a></li>
-            <li><a href="{{url('/admin/menus/menus/index')}}">Menus</a></li>
-            <li><a href="{{url('/admin/banners/theme_banners/index')}}">Banners</a></li>
-        </ul>
-    </li>
-    <li>
-        <a href="{{url('/admin/users/users/index')}}">
-            <i class="glyphicon glyphicon-link"></i>
-            Users
-        </a>
-    </li>
-    <li>
-        <a href="{{url('/admin/users/users/userprofile')}}">
-            <i class="glyphicon glyphicon-link"></i>
-            My Profile
-        </a>
-    </li>
-    <li>
-        <a href="{{url('/admin/tasks/tasks/index')}}">
-            <i class="glyphicon glyphicon-link"></i>
-            Tasks
-        </a>
-    </li>
-    <li>
-        <a href="#settings" data-toggle="collapse" aria-expanded="false">
-            <i class="glyphicon glyphicon-send"></i>
-            Settings
-        </a>
-        <ul class="collapse list-unstyled" id="settings">
-            <li><a href="{{url('/admin/settings/settings/edit')}}">Config</a></li>
-            <li><a href="{{url('/admin/tax/tax_classes/index')}}">Tax Classes</a></li>
-            <li><a href="{{url('/admin/tax/tax_rules/index')}}">Tax Rules</a></li>
-            <li><a href="{{url('/admin/sales/payment_methods/index')}}">Payment Providers</a></li>
-            <li><a href="{{url('/admin/notifications/notification_templates/index')}}">Notification Templates</a></li>
-        </ul>
-    </li>
-    <li>
-        <a href="{{route('admin.getLogout')}}">
-            <i class="glyphicon glyphicon-send"></i>
-            Logout
-        </a>
-    </li>
+    @foreach($menuItems as $menuItem)
+        @if(!isset($menuItem['children']))
+            <li>
+                <a href="{{$menuItem['url']}}">
+                    <i class="glyphicon {{isset($menuItem['glyphiconClass'])?$menuItem['glyphiconClass']:''}}"></i>
+                    {{$menuItem['title']}}
+                </a>
+            </li>
+
+        @else
+            @php
+            $urls = $menuItem['children']->pluck('url');
+            $matches    =   $menuItem['children']->pluck('match');
+
+            $matched    =   false;
+
+            foreach ($matches as $match)
+            {
+                if(is_string($match) && \Request::is($match))
+                {
+                     $matched   =   true;
+                     break;
+                }
+            }
+
+            $active = $urls->contains(url()->current());
+
+            @endphp
+        <li class="{{$active    ||  $matched?'active':''}}">
+            <a class="{{$active    ||  $matched?'':'collapsed'}}" href="#{{str_slug($menuItem['title'])}}Submenu" data-toggle="collapse" aria-expanded="false">
+                <i class="glyphicon {{isset($menuItem['glyphiconClass'])?$menuItem['glyphiconClass']:''}}"></i>
+                {{$menuItem['title']}}
+            </a>
+            <ul class="{{$active    ||  $matched?'in':''}} collapse list-unstyled" id="{{str_slug($menuItem['title'])}}Submenu">
+                @foreach($menuItem['children'] as $child)
+                    <li class="{{$child['url'] == url()->current() || (isset($child['match']) && is_string($child['match']) && \Request::is($child['match']))?'active':''}}">
+                        <a href="{{$child['url']}}">
+                @if($child['url'] == url()->current() || (isset($child['match']) && is_string($child['match']) && \Request::is($child['match'])))
+                            <b>{{$child['title']}}</b>
+                    @else
+                        {{$child['title']}}
+                    @endif
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </li>
+        @endif
+    @endforeach
 </ul>
