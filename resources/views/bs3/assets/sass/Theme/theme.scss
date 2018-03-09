@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro');
-@import url('https://fonts.googleapis.com/css?family=Overlock');
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600|Overlock:400,400italic');
 
 @import "utils.scss";
 @import "slick.scss";
@@ -11,12 +10,20 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Source Sans Pro";
-}
-
 ul{
   list-style: none;
+}
+
+table{
+  font-size: 15px;
+}
+
+.col-numeric{
+  text-align: right;
+}
+
+.col-center{
+  text-align: center;
 }
 
 img {
@@ -225,4 +232,47 @@ button.transparent {
     align-items: center;
     justify-content: center
   }
+}
+
+//Page titles
+.page-title{
+  margin-bottom: 20px;
+
+  h1, h2{
+    font-family: $font-family-headings;
+    font-style: italic;
+    font-weight: 400;
+    min-height: 1.3125em;
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 1.25em;
+    color: #000;
+  }
+}
+
+//Inputs
+input.input-text, select, textarea {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #888;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-border-radius: 0;
+  border-radius: 0;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  transition: color 300ms ease-in-out,background-color 300ms ease-in-out,border-color 300ms ease-in-out;
+
+  &:hover, &:focus{
+      border-color: #aaa;
+      color: #333;
+      outline: none;
+  }
+}
+
+input.input-text {
+  height: 36px;
 }
