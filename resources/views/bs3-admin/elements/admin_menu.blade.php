@@ -142,7 +142,7 @@ $menuItems = collect([
     @foreach($menuItems as $menuItem)
         @if(!isset($menuItem['children']))
             <li>
-                <a href="{{url('/admin/sales/orders/index')}}">
+                <a href="{{$menuItem['url']}}">
                     <i class="glyphicon {{isset($menuItem['glyphiconClass'])?$menuItem['glyphiconClass']:''}}"></i>
                     {{$menuItem['title']}}
                 </a>
