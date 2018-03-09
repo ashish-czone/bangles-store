@@ -7,7 +7,6 @@
     @stack('style')
 </head>
 <body>
-<FlashMessage data-react="FlashMessage"></FlashMessage>
 @include('elements.topmenu_hover')
 <div class="container">
     <div class="promo-strip">
@@ -27,6 +26,9 @@
     @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::pull('success') }}</div>
     @endif
+        @if (Session::has('failure'))
+            <div class="alert alert-danger">{{ Session::pull('failure') }}</div>
+        @endif
     @yield('content')
 </div>
 
