@@ -48,15 +48,18 @@ $menuItems = collect([
                 'children' => collect([
                         [
                                 'title' => 'Newsletter Templates',
-                                'url' => url('/admin/newsletters/newsletter_templates/index')
+                                'url' => url('/admin/newsletters/newsletter_templates/index'),
+                                'match' =>  'admin/newsletters/newsletter_templates/*'
                         ],
                         [
                                 'title' => 'Newsletter Subscribers',
-                                'url' => url('/admin/newsletters/newsletter_subscribers/index')
+                                'url' => url('/admin/newsletters/newsletter_subscribers/index'),
+                                'match' =>  'admin/newsletters/newsletter_subscribers/*'
                         ],
                         [
                                 'title' => 'Newsletter Queues',
-                                'url' => url('/admin/newsletters/newsletter_queues/index')
+                                'url' => url('/admin/newsletters/newsletter_queues/index'),
+                                'match' =>  'admin/newsletters/newsletter_queues/*'
                         ]
                 ])
         ]
@@ -67,7 +70,8 @@ $menuItems = collect([
                 'children'  =>  collect([
                         [
                                 'title' =>  'Pages',
-                                'url'   =>  url('/admin/cms/pages/index')
+                                'url'   =>  url('/admin/cms/pages/index'),
+                                'match' =>  'admin/cms/pages/*'
                         ]
                 ])
         ],
@@ -77,7 +81,8 @@ $menuItems = collect([
                 'children'  =>  collect([
                         [
                                 'title' =>  'Widgets',
-                                'url'   =>  url('/admin/widgets/widgets/index')
+                                'url'   =>  url('/admin/widgets/widgets/index'),
+                                'match' =>  'admin/widgets/widgets/*'
                         ],
                         /*[
                                 'title' =>  'Menus',
@@ -85,7 +90,8 @@ $menuItems = collect([
                         ],*/
                         [
                                 'title' =>  'Banners',
-                                'url'   =>  url('/admin/banners/theme_banners/index')
+                                'url'   =>  url('/admin/banners/theme_banners/index'),
+                                'match' =>  'admin/banners/theme_banners/*'
                         ]
                 ])
         ],
@@ -116,20 +122,24 @@ $menuItems = collect([
                         ],
                         [
                                 'title' =>  'Tax Classes',
-                                'url'   =>  url('/admin/tax/tax_classes/index')
+                                'url'   =>  url('/admin/tax/tax_classes/index'),
+                                'match' =>  'admin/tax/tax_classes/*'
                         ],
                         [
                                 'title' =>  'Tax Rules',
-                                'url'   =>  url('/admin/tax/tax_rules/index')
+                                'url'   =>  url('/admin/tax/tax_rules/index'),
+                                'match' =>  'admin/tax/tax_rules/*'
                         ],
                         [
                                 'title' =>  'Payment Providers',
-                                'url'   =>  url('/admin/sales/payment_methods/index')
+                                'url'   =>  url('/admin/sales/payment_methods/index'),
+                                'match' =>  'admin/sales/payment_methods/*'
                         ]
                     ,
                         [
                                 'title' =>  'Notification Templates',
-                                'url'   =>  url('/admin/notifications/notification_templates/index')
+                                'url'   =>  url('/admin/notifications/notification_templates/index'),
+                                'match' =>  'admin/notifications/notification_templates/*'
                         ]
                 ])
         ],
@@ -178,16 +188,15 @@ $menuItems = collect([
             </a>
             <ul class="{{$active    ||  $matched?'in':''}} collapse list-unstyled" id="{{str_slug($menuItem['title'])}}Submenu">
                 @foreach($menuItem['children'] as $child)
-                    <li>
+                    <li class="{{$child['url'] == url()->current() || (isset($child['match']) && is_string($child['match']) && \Request::is($child['match']))?'active':''}}">
                         <a href="{{$child['url']}}">
                 @if($child['url'] == url()->current() || (isset($child['match']) && is_string($child['match']) && \Request::is($child['match'])))
-                            <span style="color: #333333;padding: 10px;font-size:1.1em"><b>{{$child['title']}}</b></span>
+                            <b>{{$child['title']}}</b>
                     @else
                         {{$child['title']}}
                     @endif
                         </a>
                     </li>
-                    @php $matched=false @endphp
                 @endforeach
             </ul>
         </li>
