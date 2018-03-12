@@ -1,10 +1,25 @@
+.product-thumbnail{
+
+  img{
+    transition:.3s;
+    transform: scale(1);
+  }
+
+  &:hover{
+    img{
+      transform: scale(1.15);
+    }
+  }
+
+}
+
 .block2-overlay {
   position: absolute;
   width: 100%;
   height: 100%;
   top: 0;
   left: 0;
-  background-color: rgba(0,0,0,0.3);
+  background-color: rgba(0,0,0,0.1);
   opacity: 0;
 }
 
@@ -26,6 +41,15 @@
   -o-transform: translateX(-50%);
   transform: translateX(-50%);
   bottom: -45px;
+
+  a{
+    color: white;
+    text-decoration: none;
+
+    &:hover{
+      color: white;
+    }
+  }
 }
 
 //Wishlist button
@@ -37,7 +61,7 @@
   transform: scale(1);
 }
 
-.block2-btn-towishlist, .block2-btn-addwishlist {
+a.block2-btn-towishlist, a.block2-btn-addwishlist {
   display: block;
   position: absolute;
   top: 26px;
@@ -50,6 +74,11 @@
   -ms-transform: scale(0);
   -o-transform: scale(0);
   transform: scale(0);
+
+  &:hover{
+    color: $color-primary;
+  }
+
 }
 
 //New tag css
@@ -60,7 +89,6 @@
 
 .block2-labelsale::before, .block2-labelnew::before {
   z-index: 100;
-  font-family: Montserrat-Regular;
   font-size: 12px;
   color: white;
   display: -webkit-box;
@@ -86,7 +114,6 @@
 
 .block2-labelsale::before, .block2-labelnew::before {
   z-index: 100;
-  font-family: Montserrat-Regular;
   font-size: 12px;
   color: white;
   display: -webkit-box;
@@ -102,4 +129,34 @@
   position: absolute;
   top: 12px;
   left: 12px;
+}
+
+.product-info{
+
+  margin-top: 15px;
+  text-rendering:optimizeLegibility;
+
+  .product-name{
+    min-height: 20px;
+    font-weight: normal;
+    font-size: 15px;
+    font-family: $font-family-headings;
+    color: #000000;
+    display: block;
+    transition: color 30ms linear, color 0.2s linear;
+    text-decoration: none;
+
+    &:hover{
+      color: $color-primary;
+    }
+  }
+
+  .product-price {
+    text-align: center;
+    margin-top: 5px;
+    display: inline-block;
+    font-size: 15px;
+    color: #000000;
+    font-weight: normal;
+  }
 }
