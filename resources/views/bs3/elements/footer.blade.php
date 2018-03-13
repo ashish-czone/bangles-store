@@ -128,7 +128,7 @@
 
     <div class="t-center p-l-15 p-r-15">
         <div class="t-center s-text8 p-t-20">
-            Copyright © 2017 E-Store. All rights reserved.
+            Copyright &copy; {{ date('Y') }} {{ config('app.name') }}, All rights reserved.
         </div>
     </div>
     </div>
