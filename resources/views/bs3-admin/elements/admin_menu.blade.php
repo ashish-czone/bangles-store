@@ -4,7 +4,7 @@ $menuItems = collect([
         [
                 'title' => 'Home',
                 'glyphiconClass'    =>  'glyphicon-home',
-                'url' => url('/admin/catalog/products/index')
+                'url' => url('/admin')
         ],
         [
                 'title' => 'Products',
