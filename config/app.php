@@ -187,8 +187,7 @@ return [
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class,
 	    \Czone\Shipments\ShipmentsServiceProvider::class,
-        \Czone\Sms\SmsServiceProvider::class,
-	    \Czone\Core\Customers\CustomerServiceProvider::class
+        \Czone\Sms\SmsServiceProvider::class
 
     ],
 
