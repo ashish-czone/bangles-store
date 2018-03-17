@@ -40,7 +40,7 @@ $menuItems = collect([
         [
                 'title' =>  'Customers',
                 'glyphiconClass'    =>  'glyphicon-link',
-                'url'   =>  url('/admin/users/customers/index')
+                'url'   =>  url('/admin/customers/customers/index')
         ],
         [
                 'title' =>  'Marketing',
