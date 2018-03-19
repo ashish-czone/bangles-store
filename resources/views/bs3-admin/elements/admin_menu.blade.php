@@ -146,7 +146,7 @@ $menuItems = collect([
         [
                 'title' =>  'Logout',
                 'glyphiconClass'    =>  'glyphicon-log-out',
-                'url'   =>  route('admin.getLogout')
+                'url'   =>  route('user.logout')
         ],
 
 ]);
