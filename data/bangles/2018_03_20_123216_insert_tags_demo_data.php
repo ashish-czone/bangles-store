@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class BanglesMigration extends Migration
+class InsertTagsDemoData extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,9 @@ class BanglesMigration extends Migration
      */
     public function up()
     {
-        //
+        DB::table('tags')->insert(array(
+	        array('id' => '1','title' => 'featured','slug' => 'featured','type' => NULL)
+        ));
     }
 
     /**
@@ -23,6 +25,6 @@ class BanglesMigration extends Migration
      */
     public function down()
     {
-        //
+        DB::table('tags')->truncate();
     }
 }
