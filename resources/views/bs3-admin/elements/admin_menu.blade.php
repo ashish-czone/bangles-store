@@ -111,6 +111,11 @@ $menuItems = collect([
                 'glyphiconClass'    =>  'glyphicon-link',
                 'url'   =>  url('/admin/tasks/tasks/index')
         ],
+        [
+                'title' =>  'Roles',
+                'glyphiconClass'    =>  'glyphicon-link',
+                'url'   =>  url('/admin/roles/roles/index')
+        ],
 
         [
                 'title' =>  'Settings',
