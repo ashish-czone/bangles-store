@@ -112,9 +112,9 @@ $menuItems = collect([
                 'url'   =>  url('/admin/tasks/tasks/index')
         ],
         [
-                'title' =>  'Roles',
+                'title' =>  'User Roles',
                 'glyphiconClass'    =>  'glyphicon-link',
-                'url'   =>  url('/admin/roles/roles/index')
+                'url'   =>  url('/admin/roles/roles/index?type='.\Czone\Core\Users\Models\User::ROLE_TYPE)
         ],
 
         [
