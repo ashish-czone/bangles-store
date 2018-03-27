@@ -98,8 +98,19 @@ $menuItems = collect([
 
         [
                 'title' =>  'Users',
-                'glyphiconClass'    =>  'glyphicon-link',
-                'url'   =>  url('/admin/users/users/index')
+                'glyphiconClass'    =>  'glyphicon-user',
+                'children'  =>  collect([
+                        [
+                                'title' =>  'Users',
+                                'url'   =>  url('/admin/users/users/index')
+                        ],
+                        [
+                                'title' =>  'User Roles',
+                                'url'   =>  url('/admin/roles/roles/index?type='.\Czone\Core\Users\Models\User::ROLE_TYPE)
+                        ],
+                ]),
+
+
         ],
         [
                 'title' =>  'My Profile',
@@ -111,11 +122,7 @@ $menuItems = collect([
                 'glyphiconClass'    =>  'glyphicon-link',
                 'url'   =>  url('/admin/tasks/tasks/index')
         ],
-        [
-                'title' =>  'User Roles',
-                'glyphiconClass'    =>  'glyphicon-link',
-                'url'   =>  url('/admin/roles/roles/index?type='.\Czone\Core\Users\Models\User::ROLE_TYPE)
-        ],
+
 
         [
                 'title' =>  'Settings',
