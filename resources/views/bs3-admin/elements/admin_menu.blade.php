@@ -106,7 +106,8 @@ $menuItems = collect([
                         ],
                         [
                                 'title' =>  'User Roles',
-                                'url'   =>  url('/admin/roles/roles/index?type='.\Czone\Core\Users\Models\User::ROLE_TYPE)
+                                'url'   =>  url('/admin/roles/roles/index?type='.\Czone\Core\Users\Models\User::ROLE_TYPE),
+                                'match' =>  'admin/roles/roles/*'
                         ],
                 ]),
 
