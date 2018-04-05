@@ -163,8 +163,13 @@ $menuItems = collect([
         ],
 
 ]);
+
 ?>
+
+{!! \Czone\Theme\Menus\Menus::render() !!}
+
 <!-- Sidebar Links -->
+{{--
 <ul class="list-unstyled components">
     @foreach($menuItems as $menuItem)
         @if(!isset($menuItem['children']))
@@ -215,4 +220,4 @@ $menuItems = collect([
         </li>
         @endif
     @endforeach
-</ul>
+</ul>--}}
