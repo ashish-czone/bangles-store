@@ -166,7 +166,7 @@ $menuItems = collect([
 
 ?>
 
-{!! \Czone\Theme\Menus\Menus::render() !!}
+{!! Auth::check()?\Czone\Theme\Menus\Menus::render():'' !!}
 
 <!-- Sidebar Links -->
 {{--
