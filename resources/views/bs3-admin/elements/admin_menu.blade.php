@@ -1,5 +1,7 @@
 <?php
-
+/***
+    NOT IN USE NOW, MENU IS GETTING DISPLAY DYNAMICALLY, MENUS CLASS
+ **/
 $menuItems = collect([
         [
                 'title' => 'Home',
