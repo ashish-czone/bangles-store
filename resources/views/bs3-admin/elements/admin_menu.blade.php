@@ -1,8 +1,11 @@
+{!! Auth::check()?\Czone\Theme\Menus\Menus::render():'' !!}
 <?php
+
+
 /***
     NOT IN USE NOW, MENU IS GETTING DISPLAY DYNAMICALLY, MENUS CLASS
  **/
-$menuItems = collect([
+/*$menuItems = collect([
         [
                 'title' => 'Home',
                 'glyphiconClass'    =>  'glyphicon-home',
@@ -86,10 +89,7 @@ $menuItems = collect([
                                 'url'   =>  url('/admin/widgets/widgets/index'),
                                 'match' =>  'admin/widgets/widgets/*'
                         ],
-                        /*[
-                                'title' =>  'Menus',
-                                'url'   =>  url('/admin/menus/menus/index')
-                        ],*/
+
                         [
                                 'title' =>  'Banners',
                                 'url'   =>  url('/admin/banners/theme_banners/index'),
@@ -164,11 +164,10 @@ $menuItems = collect([
                 'url'   =>  route('user.logout')
         ],
 
-]);
+]);*/
 
 ?>
 
-{!! Auth::check()?\Czone\Theme\Menus\Menus::render():'' !!}
 
 <!-- Sidebar Links -->
 {{--
