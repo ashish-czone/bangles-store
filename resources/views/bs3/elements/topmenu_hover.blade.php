@@ -35,7 +35,7 @@
 
                     @component('cart::blocks.cart')
                         @endcomponent
-                       
+
                 </li>
 
             </ul>

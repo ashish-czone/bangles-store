@@ -1,6 +1,7 @@
 <html>
 <head>
     <title>{{config('app.name')}} - @yield('title')</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset(theme_url('css/main.css')) }}" rel="stylesheet"/>
     <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
