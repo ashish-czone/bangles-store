@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Apr 11, 2018 at 04:08 PM
+-- Generation Time: Apr 11, 2018 at 04:35 PM
 -- Server version: 5.7.20
 -- PHP Version: 7.1.11-1+ubuntu14.04.1+deb.sury.org+1
 
@@ -907,7 +907,7 @@ CREATE TABLE `registrations` (
   `id` int(10) UNSIGNED NOT NULL,
   `userable_id` int(11) NOT NULL,
   `userable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email_verified_at` datetime DEFAULT NULL,
   `last_logged_in` datetime DEFAULT NULL,
@@ -921,7 +921,7 @@ CREATE TABLE `registrations` (
 --
 
 INSERT INTO `registrations` (`id`, `userable_id`, `userable_type`, `email`, `password`, `email_verified_at`, `last_logged_in`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 1, 'users', 'admin@admin.com', '$2y$10$Q8SqcUm26BHlvBIB7e3J2OFyaBdmBG9PCHetOYJTw0w31BgeJKNTK', NULL, NULL, NULL, '2018-04-11 10:38:07', '2018-04-11 10:38:07');
+(1, 1, 'users', 'admin@admin.com', '$2y$10$EncuKG/tmmdpUquzcUYkSuvnrHXfOBw4yRJvyRGfDpkucpvGH/fjG', NULL, NULL, NULL, '2018-04-11 11:05:12', '2018-04-11 11:05:12');
 
 -- --------------------------------------------------------
 
@@ -1164,7 +1164,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `is_super_admin`, `created_at`, `updated_at`, `status`, `date_of_birth`, `mobile`) VALUES
-(1, 'Admin', 1, '2018-04-11 10:38:07', '2018-04-11 10:38:07', 'active', NULL, NULL);
+(1, 'Admin', 1, '2018-04-11 11:05:12', '2018-04-11 11:05:12', 'active', NULL, NULL);
 
 -- --------------------------------------------------------
 
