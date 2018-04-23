@@ -79,7 +79,7 @@ for(let i in themes){
 
 }
 
-mix.copy('resources/assets/js/includes.js', 'public/js')
+mix.copy('resources/assets/js/*', 'public/js')
     .copy('resources/assets/js/tinymce/js', 'public/js')
 
 ;

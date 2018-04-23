@@ -1,135 +1,115 @@
-<footer class="bg6 p-t-45 p-b-43 p-l-45 p-r-45">
-    <div class="container">
-    <div class="flex-w p-b-90">
-        <div class="w-size6 p-t-30 p-l-15 p-r-15 respon3">
-            <h4 class="s-text12 p-b-30">
-                GET IN TOUCH
-            </h4>
-
-            <div>
-                <p class="s-text7 w-size27">
-                    Any questions? Let us know in store at 8th floor, 379 Hudson St, New York, NY 10018 or call us on (+1) 96 716 6879
-                </p>
-
-                <div class="flex-m p-t-30">
-                    <a href="#" class="fs-18 color1 p-r-20 fa fa-facebook"></a>
-                    <a href="#" class="fs-18 color1 p-r-20 fa fa-instagram"></a>
-                    <a href="#" class="fs-18 color1 p-r-20 fa fa-pinterest-p"></a>
-                    <a href="#" class="fs-18 color1 p-r-20 fa fa-snapchat-ghost"></a>
-                    <a href="#" class="fs-18 color1 p-r-20 fa fa-youtube-play"></a>
+<footer id="footer">
+    <div id="footer-content">
+        <h6 class="general-title contact-footer-title">Newsletter</h6>
+        <div id="widget-newsletter">
+            <div class="container">
+                <div class="newsletter col-md-24">
+                    <form action="http://codespot.us5.list-manage.com/subscribe/post?u=ed73bc2d2f8ae97778246702e&amp;id=c63b4d644d" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" target="_blank">
+                        <span class="news-desc">We promise only send the good things</span>
+                        <div class="group_input">
+                            <input class="form-control" type="email" placeholder="Your Email Address" name="Email" id="email-input">
+                            <div class="unpadding-top"><button class="btn btn-1" type="submit"><i class="fa fa-paper-plane"></i></button></div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
 
-        <div class="w-size7 p-t-30 p-l-15 p-r-15 respon4">
-            <h4 class="s-text12 p-b-30">
-                Categories
-            </h4>
-
-            <ul>
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Men
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Women
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Dresses
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Sunglasses
-                    </a>
-                </li>
-            </ul>
+        <div class="footer-content footer-content-top clearfix">
+            <div class="container">
+                <div class="footer-link-list col-md-6">
+                    <div class="group">
+                        <h5 class="general-title">About Us</h5>
+                        <ul class="list-unstyled list-styled">
+                            <li class="list-unstyled">
+                                <a href="./account.html">Store Locations</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Whosesalers</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Map Site</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Contact Us</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-link-list col-md-6">
+                    <div class="group">
+                        <h5 class="general-title">Information</h5>
+                        <ul class="list-unstyled list-styled">
+                            <li class="list-unstyled">
+                                <a href="./account.html">Help &amp; FAQs</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Advance Search</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Gift Cards</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Shop By Brands</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-link-list col-md-6">
+                    <div class="group">
+                        <h5 class="general-title">Account</h5>
+                        <ul class="list-unstyled list-styled">
+                            <li class="list-unstyled">
+                                <a href="./account.html">Preferences</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Order History</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Cart Page</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="./account.html">Sign In</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-link-list col-md-6">
+                    <div class="group">
+                        <h5 class="general-title">Customer</h5>
+                        <ul class="list-unstyled list-styled">
+                            <li class="list-unstyled">
+                                <a href="./search.html">Search Advanced</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="#">Return Policy</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="#">Privacy Policy</a>
+                            </li>
+                            <li class="list-unstyled">
+                                <a href="#">Help &amp; Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="w-size7 p-t-30 p-l-15 p-r-15 respon4">
-            <h4 class="s-text12 p-b-30">
-                Links
-            </h4>
-
-            <ul>
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Search
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        About Us
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="{{route('contactUsForm.view')}}" class="s-text7">
-                        Contact Us
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Returns
-                    </a>
-                </li>
-            </ul>
+        <div class="footer-content footer-content-bottom clearfix">
+            <div class="container">
+                <div class="copyright col-md-12">
+                    © 2015 <a href="./about-us.html">Jewelry - HTML template</a>. All Rights Reserved.
+                </div>
+                <div id="widget-payment" class="col-md-12">
+                    <ul id="payments" class="list-inline animated">
+                        <li class="btooltip tada" data-toggle="tooltip" data-placement="top" title="" data-original-title="Visa"><a href="#" class="icons visa"></a></li>
+                        <li class="btooltip tada" data-toggle="tooltip" data-placement="top" title="" data-original-title="Mastercard"><a href="#" class="icons mastercard"></a></li>
+                        <li class="btooltip tada" data-toggle="tooltip" data-placement="top" title="" data-original-title="American Express"><a href="#" class="icons amex"></a></li>
+                        <li class="btooltip tada" data-toggle="tooltip" data-placement="top" title="" data-original-title="Paypal"><a href="#" class="icons paypal"></a></li>
+                        <li class="btooltip tada" data-toggle="tooltip" data-placement="top" title="" data-original-title="Moneybookers"><a href="#;" class="icons moneybookers"></a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
-
-        <div class="w-size7 p-t-30 p-l-15 p-r-15 respon4">
-            <h4 class="s-text12 p-b-30">
-                Help
-            </h4>
-
-            <ul>
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Track Order
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Returns
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        Shipping
-                    </a>
-                </li>
-
-                <li class="p-b-9">
-                    <a href="#" class="s-text7">
-                        FAQs
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="w-size8 p-t-30 p-l-15 p-r-15 respon3">
-            <h4 class="s-text12 p-b-30">
-                Newsletter
-            </h4>
-
-            @component('newsletters::elements.subscription_form')@endcomponent
-        </div>
-    </div>
-
-    <div class="t-center p-l-15 p-r-15">
-        <div class="t-center s-text8 p-t-20">
-            Copyright &copy; {{ date('Y') }} {{ config('app.name') }}, All rights reserved.
-        </div>
-    </div>
     </div>
 </footer>
