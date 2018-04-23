@@ -1,7 +1,7 @@
-@extends('layouts.app', ['show_promo_strip' => 1])
+@extends('layouts.app', ['bodyClasses' => 'templateIndex notouch'])
 @section('content')
 
-    <div class="templateIndex notouch">
+    <div>
         <div id="content-wrapper-parent">
             <div id="content-wrapper">
             {!! \Czone\Theme\Themes\ThemeHelper::themePosition('content') !!}

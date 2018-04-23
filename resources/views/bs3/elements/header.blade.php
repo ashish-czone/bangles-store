@@ -67,7 +67,7 @@
             <ul class="list-inline">
                 <li class="top-logo">
                     <a id="site-title" href="./index.html" title="Jewelry - HTML Template theme">
-                        <img class="img-responsive" src="assets/images/logo.png" alt="Jewelry - HTML Template theme">
+                        <img class="img-responsive" src="{{asset(theme_url('images/logo.png'))}}" alt="Jewelry - HTML Template theme">
                     </a>
                 </li>
                 <li class="navigation">

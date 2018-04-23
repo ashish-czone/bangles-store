@@ -1,10 +1,9 @@
 <html>
 <head>
     <title>{{config('app.name')}} - @yield('title')</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
     <meta name="description" content="{{isset($meta_description)?$meta_description:''}}"/>
-    <link href="{{ asset( theme_url('css/main.css')) }}" rel="stylesheet"/>
     <link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
 
     <link href="{{ asset( theme_url('css/font-awesome.min.css')) }}" rel="stylesheet" type="text/css" media="all">
@@ -22,15 +21,9 @@
     <link href="{{ asset( theme_url('css/cs.media.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
     @stack('style')
 </head>
-<body>
-@include('elements.topmenu_hover')
+<body class="{{isset($bodyClasses)?$bodyClasses:''}}">
+@include('elements.header')
 
-<div class="container">
-    @if(isset($show_promo_strip))
-        @include('elements.promo_strip')
-    @endif
-    @yield('breadcrumbs')
-</div>
 <div>
     @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::pull('success') }}</div>
