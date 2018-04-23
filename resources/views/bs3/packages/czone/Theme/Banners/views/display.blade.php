@@ -9,7 +9,7 @@
                 {{$banner->center_text}}
             </div>
             <div class="camera_caption camera_image-caption_1 moveFromLeft">
-                <img src="./assets/images/demo_734x90.png" alt="image_caption">
+                <img src="{{asset(theme_url('images/demo_734x90.png'))}}" alt="image_caption">
             </div>
             <div class="camera_cta_1">
                 <a href="{{url($banner->link?$banner->link:'/#')}}" class="btn">{{$banner->link_text}}</a>
