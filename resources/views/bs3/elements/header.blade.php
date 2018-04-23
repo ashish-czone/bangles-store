@@ -347,7 +347,7 @@
                                         <div class="row items-wrapper">
                                             <a class="cart-close" title="Remove" href="javascript:void(0);"><i class="fa fa-times"></i></a>
                                             <div class="col-md-8 cart-left">
-                                                <a class="cart-image" href="./product.html"><img src="./assets/images/demo_77x77.png" alt="" title=""></a>
+                                                <a class="cart-image" href="./product.html"><img src="{{asset(theme_url('images/demo_77x77.png'))}}" alt="" title=""></a>
                                             </div>
                                             <div class="col-md-16 cart-right">
                                                 <div class="cart-title">
