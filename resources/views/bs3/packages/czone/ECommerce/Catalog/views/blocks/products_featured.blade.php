@@ -11,7 +11,7 @@
                                 <ul class="row-container list-unstyled clearfix">
                                     <li class="row-left">
                                         <a href="./product.html" class="container_item">
-                                            <img src="./assets/images/demo_277x277.png" class="img-responsive" alt="Curabitur cursus dignis">
+                                            <img src="{{asset(theme_url('images/demo_277x277.png'))}}" class="img-responsive" alt="Curabitur cursus dignis">
                                             <span class="sale_banner">
 															<span class="sale_text">Sale</span>
 															</span>

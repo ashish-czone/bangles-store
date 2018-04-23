@@ -1,7 +1,7 @@
 <div class="home-banner-wrapper">
     <div class="container">
         <div id="home-banner" class="text-center clearfix">
-            <img class="pulse img-banner-caption" src="./assets/images/demo_230x235.png" alt="">
+            <img class="pulse img-banner-caption" src="{{asset(theme_url('images/demo_230x235.png'))}}" alt="">
             <div class="home-banner-caption">
                 <p>
                     Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<br>

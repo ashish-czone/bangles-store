@@ -4,7 +4,7 @@
             <h6 class="general-title">Latest News</h6>
             <div class="home-bottom_banner_wrapper col-md-12">
                 <div id="home-bottom_banner" class="home-bottom_banner">
-                    <a href="./collection.html"><img src="./assets/images/demo_570x415.png" alt=""></a>
+                    <a href="./collection.html"><img src="{{asset(theme_url('images/demo_570x415.png'))}}" alt=""></a>
                 </div>
             </div>
             <div class="home-blog-wrapper col-md-12">

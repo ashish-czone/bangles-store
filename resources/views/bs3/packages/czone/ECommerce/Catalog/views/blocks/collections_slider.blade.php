@@ -11,7 +11,7 @@
                                 <div class="home_collections_item_inner">
                                     <div class="collection-details">
                                         <a href="./collection.html" title="Browse our Bracelets">
-                                            <img src="./assets/images/demo_270x270.png" alt="Bracelets">
+                                            <img src="{{asset(theme_url('images/demo_270x270.png'))}}" alt="Bracelets">
                                         </a>
                                     </div>
                                     <div class="hover-overlay">
