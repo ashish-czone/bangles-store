@@ -5,21 +5,21 @@
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
     <meta name="description" content="{{isset($meta_description)?$meta_description:''}}"/>
     <link href="{{ asset( theme_url('css/main.css')) }}" rel="stylesheet"/>
-    <link href="./assets/stylesheets/font.css" rel='stylesheet' type='text/css'>
+    <link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
 
-    <link href="./assets/stylesheets/font-awesome.min.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/jquery.camera.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/jquery.fancybox-buttons.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/cs.animate.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/application.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/swatch.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/jquery.owl.carousel.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/jquery.bxslider.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/bootstrap.min.3x.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/cs.bootstrap.3x.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/cs.global.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/cs.style.css" rel="stylesheet" type="text/css" media="all">
-    <link href="./assets/stylesheets/cs.media.3x.css" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/font-awesome.min.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/jquery.camera.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/jquery.fancybox-buttons.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/cs.animate.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/application.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/swatch.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/jquery.owl.carousel.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/jquery.bxslider.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/bootstrap.min.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/cs.bootstrap.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/cs.global.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/cs.style.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset( theme_url('css/cs.media.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
     @stack('style')
 </head>
 <body>
@@ -31,7 +31,7 @@
     @endif
     @yield('breadcrumbs')
 </div>
-<div class="container">
+<div>
     @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::pull('success') }}</div>
     @endif
@@ -46,21 +46,21 @@
 @component('elements.back_to_top')
 @endcomponent
 <script type="application/javascript" src="{{ asset( theme_url('js/main.js')) }}"></script>
-<script src="./assets/javascripts/jquery-1.9.1.min.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.imagesloaded.min.js" type="text/javascript"></script>
-<script src="./assets/javascripts/bootstrap.min.3x.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.easing.1.3.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.camera.min.js" type="text/javascript"></script>
-<script src="./assets/javascripts/cookies.js" type="text/javascript"></script>
-<script src="./assets/javascripts/modernizr.js" type="text/javascript"></script>
-<script src="./assets/javascripts/application.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.owl.carousel.min.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.bxslider.js" type="text/javascript"></script>
-<script src="./assets/javascripts/skrollr.min.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.fancybox-buttons.js" type="text/javascript"></script>
-<script src="./assets/javascripts/jquery.zoom.js" type="text/javascript"></script>
-<script src="./assets/javascripts/cs.script.js" type="text/javascript"></script>
-<script src="./assets/javascripts/cs.global.js" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.camera.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cookies.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/modernizr.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/application.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.bxslider.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/skrollr.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.fancybox-buttons.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
 <script src="{{asset('js/includes.js')}}"></script>
 @stack('script')
 </body>
