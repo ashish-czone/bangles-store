@@ -1,6 +1,5 @@
 @extends('layouts.app', ['bodyClasses' => 'templateIndex notouch'])
 @section('content')
-
     <div>
         <div id="content-wrapper-parent">
             <div id="content-wrapper">
