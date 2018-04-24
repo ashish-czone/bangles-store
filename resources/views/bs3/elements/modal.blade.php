@@ -12,14 +12,14 @@
                 <div class="row">
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
-                            <a class="main-image"><img class="img-zoom img-responsive image-fly" src="./assets/images/demo_354x354.png" data-zoom-image="./assets/images/demo_354x354.png" alt=""/></a>
+                            <a class="main-image"><img class="img-zoom img-responsive image-fly" src="{{asset(theme_url('images/demo_354x354'))}}" data-zoom-image="{{asset(theme_url('images/demo_354x354'))}}" alt=""/></a>
                             <div id="gallery_main_qs" class="product-image-thumb">
-                                <a class="image-thumb active" href="./assets/1images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
-                                <a class="image-thumb" href="./assets/images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
-                                <a class="image-thumb" href="./assets/images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
-                                <a class="image-thumb" href="./assets/images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
-                                <a class="image-thumb" href="./assets/images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
-                                <a class="image-thumb" href="./assets/images/demo_79x79.png" data-image="./assets/images/demo_79x79.png" data-zoom-image="./assets/images/demo_79x79.png"><img src="./assets/images/demo_79x79.png" alt=""/></a>
+                                <a class="image-thumb active" href="{{asset(theme_url('1images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
+                                <a class="image-thumb" href="{{asset(theme_url('images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
+                                <a class="image-thumb" href="{{asset(theme_url('images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
+                                <a class="image-thumb" href="{{asset(theme_url('images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
+                                <a class="image-thumb" href="{{asset(theme_url('images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
+                                <a class="image-thumb" href="{{asset(theme_url('images/demo_79x79'))}}" data-image="{{asset(theme_url('images/demo_79x79'))}}" data-zoom-image="{{asset(theme_url('images/demo_79x79'))}}"><img src="{{asset(theme_url('images/demo_79x79'))}}" alt=""/></a>
                             </div>
                         </div>
                     </div>

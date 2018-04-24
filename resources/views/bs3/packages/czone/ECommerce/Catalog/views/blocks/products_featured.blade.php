@@ -11,7 +11,7 @@
                                 <ul class="row-container list-unstyled clearfix">
                                     <li class="row-left">
                                         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
-                                            <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG])}}" class="img-responsive" alt="{{$product->title}}">
+                                            <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" class="img-responsive" alt="{{$product->title}}">
                                             <span class="sale_banner">
 															<span class="sale_text">Sale</span>
 															</span>
@@ -46,7 +46,7 @@
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">
-                                                <div data-href="{{route('product.view', [$product->slug])}}">{{$product->title}}" data-target="#quick-shop-modal" class="quick_shop" data-toggle="modal">
+                                                <div data-href="{{route('product.view', [$product->slug])}}" data-target="#quick-shop-modal" class="quick_shop" data-toggle="modal">
                                                     <i class="fa fa-eye" title="Quick view"></i><span class="list-mode">Quick View</span>
                                                 </div>
                                             </div>
