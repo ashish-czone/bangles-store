@@ -178,7 +178,7 @@ return [
         App\Providers\RouteServiceProvider::class,
 
 
-        Collective\Html\HtmlServiceProvider::class,
+        /*Collective\Html\HtmlServiceProvider::class,
 
         \Czone\Core\CoreServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
@@ -187,8 +187,7 @@ return [
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class,
 	    \Czone\Shipments\ShipmentsServiceProvider::class,
-        \Czone\Sms\SmsServiceProvider::class,
-	    \Czone\ProductImport\ProductImportServiceProvider::class
+        \Czone\Sms\SmsServiceProvider::class*/
 
     ],
 
