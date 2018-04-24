@@ -4,7 +4,7 @@
     <div>
         <div id="content-wrapper-parent">
             <div id="content-wrapper">
-            {!! \Czone\Theme\Themes\ThemeHelper::themePosition('content') !!}
+            {!! block(\Czone\Theme\Banners\Widgets\ThemeBannerWidget::class, 'display') !!}
             <!-- Content -->
                 <div id="content" class="clearfix">
                     <section class="content">
