@@ -10,8 +10,8 @@
                             <div class="element no_full_width not-animated" data-animate="fadeInUp" data-delay="0">
                                 <ul class="row-container list-unstyled clearfix">
                                     <li class="row-left">
-                                        <a href="./product.html" class="container_item">
-                                            <img src="{{asset(theme_url('images/demo_277x277.png'))}}" class="img-responsive" alt="Curabitur cursus dignis">
+                                        <a href="{{route('product.view', [$product->slug])}}" class="container_item">
+                                            <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG])}}" class="img-responsive" alt="{{$product->title}}">
                                             <span class="sale_banner">
 															<span class="sale_text">Sale</span>
 															</span>
@@ -22,7 +22,7 @@
                                     </li>
                                     <li class="row-right parent-fly animMix">
                                         <div class="product-content-left">
-                                            <a class="title-5" href="./product.html">Curabitur cursus dignis</a>
+                                            <a class="title-5" href="{{route('product.view', [$product->slug])}}">{{$product->title}}</a>
                                             <span class="spr-badge" id="spr_badge_1293238211" data-rating="0.0">
 																<span class="spr-starrating spr-badge-starrating"><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i></span>
 																<span class="spr-badge-caption">
@@ -31,26 +31,26 @@
                                         </div>
                                         <div class="product-content-right">
                                             <div class="product-price">
-                                                <span class="price_sale">$259.00</span>
-                                                <del class="price_compare"> $300.00</del>
+                                                <span class="price_sale">{{config('catalog.currency_symbol')}} {!! $product->price !!}</span>
+                                                <del class="price_compare"> {{config('catalog.currency_symbol')}} {!! $product->compare_at_price !!}</del>
                                             </div>
                                         </div>
                                         <div class="list-mode-description">
-                                            Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis amet voluptas assumenda est, omnis dolor repellendus quis nostrum. Temporibus autem quibusdam et aut officiis debitis aut rerum dolorem necessitatibus saepe eveniet ut et neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed...
+                                           {!! $product->description !!} description
                                         </div>
                                         <div class="hover-appear">
-                                            <form action="./product.html" method="post">
+                                            <form action="{{route('cart.add', ['product_id' => $product->id])}}" method="post">
                                                 <div class="effect-ajax-cart">
                                                     <input type="hidden" name="quantity" value="1">
-                                                    <button class="select-option" type="button" onclick="window.location.href='product.html'"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Option</span></button>
+                                                    <button class="select-option" type="submit" {{--onclick="window.location.href='product.html'"--}}><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Add to cart</span></button>
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">
-                                                <div data-href="./ajax/_product-qs.html" data-target="#quick-shop-modal" class="quick_shop" data-toggle="modal">
+                                                <div data-href="{{route('product.view', [$product->slug])}}">{{$product->title}}" data-target="#quick-shop-modal" class="quick_shop" data-toggle="modal">
                                                     <i class="fa fa-eye" title="Quick view"></i><span class="list-mode">Quick View</span>
                                                 </div>
                                             </div>
-                                            <a class="wish-list" href="./account.html" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
+                                            <a class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
                                         </div>
                                     </li>
                                 </ul>
