@@ -188,12 +188,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech/packages.git",
-                "reference": "31bc36c26c01bc4298681b7cccb337d6f6509399"
+                "reference": "a40d3b20aa2680a090c5813fbe612694833124b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v3/projects/czone-tech%2Fpackages/repository/archive.zip?sha=31bc36c26c01bc4298681b7cccb337d6f6509399",
-                "reference": "31bc36c26c01bc4298681b7cccb337d6f6509399",
+                "url": "https://gitlab.com/api/v3/projects/czone-tech%2Fpackages/repository/archive.zip?sha=a40d3b20aa2680a090c5813fbe612694833124b8",
+                "reference": "a40d3b20aa2680a090c5813fbe612694833124b8",
                 "shasum": ""
             },
             "require": {
@@ -213,13 +213,29 @@
             },
             "type": "laravel-library",
             "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\Core\\CoreServiceProvider",
+                        "Czone\\Theme\\ThemeServiceProvider",
+                        "Czone\\ECommerce\\ECommerceServiceProvider",
+                        "Czone\\Cms\\CmsServiceProvider",
+                        "Czone\\Attributes\\AttributesServiceProvider",
+                        "Czone\\Core\\Countries\\CountriesServiceProvider",
+                        "Czone\\Shipments\\ShipmentsServiceProvider",
+                        "Czone\\Sms\\SmsServiceProvider"
+                    ],
+                    "aliases": {
+                        "Eloquent": "Czone\\Core\\Api\\BaseModel",
+                        "BsForm": "Czone\\Core\\Api\\Facades\\BootstrapForm"
+                    }
+                },
                 "branch-alias": {
                     "dev-master": "1.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Czone\\": "libraries/packages/"
+                    "Czone\\": ""
                 }
             },
             "license": [
@@ -233,7 +249,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-04-24 10:10:10"
+            "time": "2018-04-24 11:58:48"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
