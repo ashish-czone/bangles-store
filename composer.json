@@ -1,8 +1,8 @@
 {
-    "name": "czone-tech/packages",
-    "description": "The platform to make it easier to write complex bespoke applications",
+    "name": "czone-tech/mystery",
+    "description": "Mystery platform",
     "license": "proprietary",
-    "type": "platform",
+    "type": "project",
     "homepage": "http://www.czonetechnologies.com",
     "authors": [
         {
