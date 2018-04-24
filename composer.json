@@ -46,6 +46,9 @@
         "laravel": {
             "dont-discover": [
             ]
+        },
+        "installer-paths": {
+            "{$vendor}/{$name}": ["czone-tech/packages"]
         }
     },
     "scripts": {
