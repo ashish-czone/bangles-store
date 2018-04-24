@@ -53,6 +53,13 @@
 
 @component('elements.footer')
 @endcomponent
+
+@component('elements.popup')
+@endcomponent
+
+@component('elements.modal')
+@endcomponent
+
 @component('elements.back_to_top')
 @endcomponent
 
