@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "content-hash": "be670ed7eb4db7a056fb5e4df0f389ab",
+    "content-hash": "89e803b87c994eebe89a9c5a796c62ec",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -184,16 +184,16 @@
         },
         {
             "name": "czone-tech/packages",
-            "version": "1.0.0",
+            "version": "dev-1.0-dev",
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech/packages.git",
-                "reference": "a88176e1af27d3bffa12605d8241862a66628f71"
+                "reference": "31bc36c26c01bc4298681b7cccb337d6f6509399"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v3/projects/czone-tech%2Fpackages/repository/archive.zip?sha=a88176e1af27d3bffa12605d8241862a66628f71",
-                "reference": "a88176e1af27d3bffa12605d8241862a66628f71",
+                "url": "https://gitlab.com/api/v3/projects/czone-tech%2Fpackages/repository/archive.zip?sha=31bc36c26c01bc4298681b7cccb337d6f6509399",
+                "reference": "31bc36c26c01bc4298681b7cccb337d6f6509399",
                 "shasum": ""
             },
             "require": {
@@ -214,17 +214,12 @@
             "type": "laravel-library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "store-dev"
-                },
-                "installer-paths": {
-                    "libs/{$name}": [
-                        "czone-tech/packages"
-                    ]
+                    "dev-master": "1.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Czone\\": "/"
+                    "Czone\\": "libraries/packages/"
                 }
             },
             "license": [
@@ -238,7 +233,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-04-24T09:01:03+00:00"
+            "time": "2018-04-24 10:10:10"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -5622,7 +5617,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "czone-tech/packages": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

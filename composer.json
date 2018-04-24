@@ -18,7 +18,7 @@
     ],
     "require": {
         "php": ">=7.0.0",
-        "czone-tech/packages": "^1.0",
+        "czone-tech/packages": "dev-1.0-dev",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
         "laravel/tinker": "~1.0"
