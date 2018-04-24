@@ -1,9 +1,15 @@
 {
-    "name": "laravel/laravel",
-    "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
-    "license": "MIT",
-    "type": "project",
+    "name": "czone-tech/packages",
+    "description": "The platform to make it easier to write complex bespoke applications",
+    "license": "proprietary",
+    "type": "platform",
+    "homepage": "http://www.czonetechnologies.com",
+    "authors": [
+        {
+            "name": "Ashish Goel",
+            "email": "ashish@czonetechnologies.com"
+        }
+    ],
     "repositories": [
         {
             "type": "vcs",
