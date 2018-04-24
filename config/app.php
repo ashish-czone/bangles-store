@@ -180,14 +180,14 @@ return [
 
         Collective\Html\HtmlServiceProvider::class,
 
-        \Czone\Core\CoreServiceProvider::class,
+        /*\Czone\Core\CoreServiceProvider::class,
         \Czone\Theme\ThemeServiceProvider::class,
         \Czone\ECommerce\ECommerceServiceProvider::class,
         \Czone\Cms\CmsServiceProvider::class,
         \Czone\Attributes\AttributesServiceProvider::class,
 	    \Czone\Core\Countries\CountriesServiceProvider::class,
 	    \Czone\Shipments\ShipmentsServiceProvider::class,
-        \Czone\Sms\SmsServiceProvider::class
+        \Czone\Sms\SmsServiceProvider::class*/
 
     ],
 

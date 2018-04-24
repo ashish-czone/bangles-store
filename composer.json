@@ -34,8 +34,7 @@
             "database/factories"
         ],
         "psr-4": {
-            "App\\": "app/",
-            "Czone\\": "packages/czone"
+            "App\\": "app/"
         }
     },
     "autoload-dev": {
