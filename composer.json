@@ -1,9 +1,15 @@
 {
-    "name": "laravel/laravel",
-    "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
-    "license": "MIT",
+    "name": "czone-tech/mystery",
+    "description": "Mystery platform",
+    "license": "proprietary",
     "type": "project",
+    "homepage": "http://www.czonetechnologies.com",
+    "authors": [
+        {
+            "name": "Ashish Goel",
+            "email": "ashish@czonetechnologies.com"
+        }
+    ],
     "repositories": [
         {
             "type": "vcs",
