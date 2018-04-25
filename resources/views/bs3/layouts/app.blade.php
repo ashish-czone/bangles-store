@@ -39,6 +39,12 @@
     <script src="{{asset('js/includes.js')}}"></script>
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
+
+@php
+    if(!config('APP_DEBUG'))
+    \Debugbar::disable();
+@endphp
+
 @include('elements.header')
 
 <div>

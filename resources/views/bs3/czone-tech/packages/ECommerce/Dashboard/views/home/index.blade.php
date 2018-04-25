@@ -9,10 +9,14 @@
                     <section class="content">
                         <div id="col-main" class="clearfix">
                             {!! view('catalog::blocks.collections_slider') !!}
-                            {!! block(\Czone\ECommerce\Catalog\Widgets\FeaturedProductsWidget::class, 'display', ['options' => ['limit' => 10]]) !!}
+
                             {!! block(\Czone\ECommerce\Catalog\Widgets\LatestProductsWidget::class, 'display', ['options' => ['limit' => 6]]) !!}
                             {!! view('theme::home_banner') !!}
+
                             {!! view('theme::home_blog') !!}
+
+                            {!! block(\Czone\ECommerce\Catalog\Widgets\FeaturedProductsWidget::class, 'display', ['options' => ['limit' => 10]]) !!}
+
                             {!! view('theme::home_partners') !!}
                         </div>
                     </section>
