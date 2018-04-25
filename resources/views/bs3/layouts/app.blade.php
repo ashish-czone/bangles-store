@@ -1,4 +1,6 @@
-<html>
+<!doctype html>
+<!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
 <head>
     <title>{{config('app.name')}} - @yield('title')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
@@ -65,4 +67,3 @@
 
 @stack('script')
 </body>
-</html>

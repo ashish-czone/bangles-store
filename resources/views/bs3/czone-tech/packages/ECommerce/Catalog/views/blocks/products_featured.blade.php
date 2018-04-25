@@ -65,4 +65,4 @@
 </div>
 @push('script')
 
-    @endpush
+@endpush
