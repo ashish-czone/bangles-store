@@ -20,22 +20,22 @@
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                    <form method="post" action="#" id="customer_login" accept-charset="UTF-8"><input type="hidden" value="customer_login" name="form_type"><input type="hidden" name="utf8" value="✓">
+                                    <form method="post" action="{{route('customer.login')}}" id="customer_login" accept-charset="UTF-8"><input type="hidden" value="customer_login" name="form_type"><input type="hidden" name="utf8" value="✓">
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li class="clearfix">
                                                     <label for="customer_email_box" class="control-label">Email Address <span class="req">*</span></label>
-                                                    <input type="email" value="" name="customer[email]" id="customer_email_box" class="form-control">
+                                                    <input type="email" value="" name="email" id="customer_email_box" class="form-control">
                                                 </li>
                                                 <li class="clearfix">
                                                     <label for="customer_password_box" class="control-label">Password <span class="req">*</span></label>
-                                                    <input type="password" value="" name="customer[password]" id="customer_password_box" class="form-control password">
+                                                    <input type="password" value="" name="password" id="customer_password_box" class="form-control password">
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" href="./login.html">Login</a>
+                                                    <a class="action btn btn-1" href="{{route('customer.login')}}">Login</a>
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" href="./register.html">Create an account</a>
+                                                    <a class="action btn btn-1" href="{{route('customer.register')}}">Create an account</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -44,7 +44,7 @@
                             </li>
                             <li>/</li>
                             <li class="register">
-                                <a href="./register.html" id="customer_register_link">Create an account</a>
+                                <a href="{{route('customer.register')}}" id="customer_register_link">Create an account</a>
                             </li>
                         </ul>
                     </li>

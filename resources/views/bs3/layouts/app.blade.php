@@ -23,6 +23,7 @@
     <link href="{{ asset( theme_url('css/cs.media.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
     @stack('style')
 
+    <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
@@ -63,9 +64,6 @@
 @endcomponent
 
 @component('elements.popup')
-@endcomponent
-
-@component('elements.modal')
 @endcomponent
 
 @component('elements.back_to_top')

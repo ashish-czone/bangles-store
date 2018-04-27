@@ -3,11 +3,11 @@
         <div class="group_featured_products row">
             <div class="col-md-24">
                 <div class="home_fp">
-                    <h6 class="general-title">Featured Products</h6>
+                    <h6 class="general-title">{{$title}}</h6>
                     <div class="home_fp_wrapper">
                         <div id="home_fp">
-                            @foreach($products as $product)
-                            <div class="element no_full_width not-animated" data-animate="fadeInUp" data-delay="0">
+                            @foreach($products as $key=>$product)
+                            <div class="element no_full_width not-animated" data-animate="fadeInUp" data-delay="{{$key*200}}">
                                 <ul class="row-container list-unstyled clearfix">
                                     <li class="row-left">
                                         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
@@ -63,6 +63,7 @@
         </div>
     </div>
 </div>
+{!! view('catalog::products.preview') !!}
 @push('script')
 
 @endpush

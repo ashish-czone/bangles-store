@@ -10,7 +10,7 @@
                             <div class="element no_full_width col-md-8 col-sm-8 not-animated" data-animate="fadeInUp" data-delay="0">
                                 <ul class="row-container list-unstyled clearfix">
                                     <li class="row-left">
-                                        <a href="./product.html" class="container_item">
+                                        <a href="{{route('product.view', $product->slug)}}" class="container_item">
                                             <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" class="img-responsive" alt="Curabitur cursus dignis">
                                             <span class="sale_banner">
 															<span class="sale_text">Sale</span>
@@ -36,17 +36,19 @@
                                             </div>
                                         </div>
                                         <div class="list-mode-description">
-                                           {{$product->	description}}
+                                          {!! $product->description !!}
                                         </div>
                                         <div class="hover-appear">
                                             <form action="{{route('cart.add')}}" method="post">
                                                 <div class="effect-ajax-cart">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                                    <input type="hidden" name="product_id" value="{{$product->getKey()}}">
                                                     <input type="hidden" name="quantity" value="1">
-                                                    <button class="select-option" type="submit"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Add to cart</span></button>
+                                                    <button class="select-option" type="submit"><i class="fa fa-th-list" title="Add to cart"></i><span class="list-mode">Add to cart</span></button>
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">
-                                                <div data-href="./ajax/_product-qs.html" data-target="#quick-shop-modal" class="quick_shop" data-toggle="modal">
+                                                <div data-href="{{route('product.view', ['product' => $product->slug])}}" data-target="#product-overview-modal" class="quick_shop" data-toggle="modal">
                                                     <i class="fa fa-eye" title="Quick view"></i><span class="list-mode">Quick View</span>
                                                 </div>
                                             </div>
@@ -63,6 +65,7 @@
         </div>
     </div>
 </div>
+{!! view('catalog::products.preview') !!}
 @push('script')
 
-    @endpush
+@endpush

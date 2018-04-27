@@ -116,7 +116,7 @@ function addToCart(e){
 
   $.ajax({
     type: 'POST',
-    url: '/cart/add.js',
+    url: form[0].action,
     async: false,
     data: form.serialize(),
     dataType: 'json',

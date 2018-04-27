@@ -18,18 +18,18 @@ let themes = ['bs3', 'bs3-admin'], paths = ['node_modules'], copyPaths = [];
 copyPaths.push({
     from: '**/web/**/*',
     to: '[path][name].[ext]',
-    context: "packages/czone"
+    context: "czone-tech/packages"
 });
 
 for(let i in themes){
-    paths.push(path.resolve(__dirname, "resources/views/"+themes[i]+"/packages/czone"));
+    paths.push(path.resolve(__dirname, "resources/views/"+themes[i]+"/czone-tech/packages"));
     copyPaths.push({
         from: '**/web/**/*',
         to: themes[i]+'/[path][name].[ext]',
-        context: "resources/views/"+themes[i]+"/packages/czone"
+        context: "resources/views/"+themes[i]+"/czone-tech/packages"
     });
 }
-paths.push(path.resolve(__dirname, "packages/czone"));
+paths.push(path.resolve(__dirname, "czone-tech/packages"));
 
 mix.webpackConfig({
     node: {
@@ -39,7 +39,7 @@ mix.webpackConfig({
         modules: paths
     },
     resolveLoader: {
-        modules: ['node_modules', path.resolve(__dirname, 'packages/czone/Theme/loaders')]
+        modules: ['node_modules', path.resolve(__dirname, 'czone-tech/packages/Theme/loaders')]
     },
     module :{
         rules:[
@@ -73,7 +73,7 @@ for(let i in themes){
     mix.js('resources/views/'+themes[i]+'/assets/js/main.js', 'public/'+themes[i]+'/js')
         .sourceMaps()
         .sass('resources/views/'+themes[i]+'/assets/sass/main.scss', 'public/'+themes[i]+'/css', {
-            includePaths: ["resources/views/"+themes[i]+"/packages/czone", "packages/czone"]
+            includePaths: ["resources/views/"+themes[i]+"/czone-tech/packages", "czone-tech/packages"]
         })
         .sourceMaps();
 
