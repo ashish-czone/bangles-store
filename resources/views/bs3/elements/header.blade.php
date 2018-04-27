@@ -363,7 +363,7 @@
                                                         <a :href="item.cartable.product_url">@{{ item.cartable.title }}</a>
                                                     </div>
                                                     <div class="cart-price">
-                                                        {{config('catalog.currency_symbol')}}@{{ item.cartable.price }}<span class="x"> x </span>@{{ item.quantity }}
+                                                        {{config('catalog.currency_symbol')}} @{{ item.cartable.price }}<span class="x"> x </span>@{{ item.quantity }}
                                                     </div>
                                                 </div>
                                             </div>
