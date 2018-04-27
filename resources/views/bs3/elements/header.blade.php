@@ -9,10 +9,12 @@
                 <ul class="text-right">
                     <li class="customer-links hidden-xs">
                         <ul id="accounts" class="list-inline">
-                            <li class="my-account">
-                                <a href="./account.html">My Account</a>
-                            </li>
-                            <li class="login">
+                            @if(Auth::check())
+                                <li class="my-account">
+                                    <a href="{{route('customer.edit')}}">My Account</a>
+                                </li>
+                            @else
+                                <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
 								<a href="./login.html">Login</a>
 								<i class="sub-dropdown1"></i>
@@ -42,10 +44,12 @@
                                     </form>
                                 </div>
                             </li>
-                            <li>/</li>
-                            <li class="register">
-                                <a href="{{route('customer.register')}}" id="customer_register_link">Create an account</a>
-                            </li>
+
+                                <li>/</li>
+                                <li class="register">
+                                    <a href="{{route('customer.register')}}" id="customer_register_link">Create an account</a>
+                                </li>
+                            @endif
                         </ul>
                     </li>
                     <li id="widget-social">
@@ -328,48 +332,60 @@
                         </form>
                     </div>
                 </li>
-                <li class="umbrella hidden-xs">
+                <!-------CART--------->
+                <li id="cart-overlay" class="umbrella hidden-xs">
                     <div id="umbrella" class="list-inline unmargin">
                         <div class="cart-link">
-                            <a href="./cart.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
+                            <a href="{{route('cart.checkout')}}" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
                                 <i class="sub-dropdown1"></i>
                                 <i class="sub-dropdown"></i>
                                 <div class="num-items-in-cart">
 										<span class="icon">
 										  Cart
-										  <span class="number">1</span>
+										  <span class="number">@{{ cart.cartItems?getTotalQuantity():0 }}</span>
 										</span>
                                 </div>
                             </a>
                             <div id="cart-info" class="dropdown-menu" style="display: none;">
-                                <div id="cart-content">
-                                    <div class="items control-container">
-                                        <div class="row items-wrapper">
-                                            <a class="cart-close" title="Remove" href="javascript:void(0);"><i class="fa fa-times"></i></a>
-                                            <div class="col-md-8 cart-left">
-                                                <a class="cart-image" href="./product.html"><img src="{{asset(theme_url('images/demo_77x77.png'))}}" alt="" title=""></a>
-                                            </div>
-                                            <div class="col-md-16 cart-right">
-                                                <div class="cart-title">
-                                                    <a href="./product.html">Product with left sidebar - black / small</a>
+                                <template v-if="cart.cartItems && cart.cartItems.length > 0">
+                                    <div id="cart-content">
+                                        <div class="items control-container">
+
+                                            <div v-for="(item, index) in cart.cartItems" class="row items-wrapper">
+                                                <a class="cart-close" :href="deleteUrl+'/'+item.id" title="Remove This Item" onclick="return confirm('Are you sure you would like to remove this item from the shopping Bag?');"><i class="fa fa-times"></i></a>
+                                                <div class="col-md-8 cart-left">
+                                                    <a class="cart-image" :href="item.cartable.product_url" :title="item.cartable.title" >
+                                                        <img :src="item.cartable.image && item.cartable.image.file_thumbnails.{{\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL}}" :alt="item.cartable.title" />
+                                                    </a>
                                                 </div>
-                                                <div class="cart-price">
-                                                    $200.00<span class="x"> x </span>1
+                                                <div class="col-md-16 cart-right">
+                                                    <div class="cart-title">
+                                                        <a :href="item.cartable.product_url">@{{ item.cartable.title }}</a>
+                                                    </div>
+                                                    <div class="cart-price">
+                                                        {{config('catalog.currency_symbol')}}@{{ item.cartable.price }}<span class="x"> x </span>@{{ item.quantity }}
+                                                    </div>
                                                 </div>
                                             </div>
+
+                                        </div>
+                                        <div class="subtotal">
+                                            <span>Subtotal:</span><span class="cart-total-right">{{config('catalog.currency_symbol')}}@{{ cart.amount }}</span>
+                                        </div>
+                                        <div class="action">
+                                            <button class="btn" onclick="window.location='{{route('checkout.init')}}'">CHECKOUT</button>
+                                            <a class="btn btn-1" href="{{route('cart.checkout')}}">View Cart</a>
                                         </div>
                                     </div>
-                                    <div class="subtotal">
-                                        <span>Subtotal:</span><span class="cart-total-right">$200.00</span>
-                                    </div>
-                                    <div class="action">
-                                        <button class="btn" onclick="window.location='./cart.html'">CHECKOUT</button><a class="btn btn-1" href="./cart.html">View Cart</a>
-                                    </div>
-                                </div>
+                                </template>
+                                <template v-if="!cart.cartItems || cart.cartItems.length === 0">
+                                    <div>There are no items in your cart!</div>
+                                </template>
                             </div>
                         </div>
                     </div>
                 </li>
+                <!-------CART--------->
                 <li class="mobile-search visible-xs">
                     <form id="mobile-search" class="search-form" action="search.html" method="get">
                         <input type="hidden" name="type" value="product">
@@ -381,6 +397,29 @@
         </div>
         <!--End Navigation-->
         <script>
+            new Vue({
+                el:'#cart-overlay',
+                data:{
+                    cart: {!! json_encode(app(\Czone\ECommerce\Cart\Controllers\CartController::class)->blockCart()) !!},
+                    deleteUrl: "{{url('/cart/remove/')}}"
+
+                },
+                mounted: function () {
+                    Vue.EventBus.$on('cart_changed', this.update);
+                },
+                methods:{
+                    update: function (cart) {
+                        this.cart = cart;
+                    },
+                    getTotalQuantity(){
+                        return _.reduce(this.cart.cartItems, function (sum, item) {
+                            return sum + item.quantity;
+                        }, 0);
+                    }
+                }
+            })
+
+            // below lines are by default theme provided
             function addaffix(scr){
                 if($(window).innerWidth() >= 1024){
                     if(scr > $('#top').innerHeight()){
@@ -405,6 +444,8 @@
                 var scrollTop = $(this).scrollTop();
                 addaffix(scrollTop);
             });
+
+            //# sourceURL   =   popupCart.js
         </script>
     </div>
 </header>
