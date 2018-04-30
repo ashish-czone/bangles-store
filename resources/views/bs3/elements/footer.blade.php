@@ -86,7 +86,7 @@
         <div class="footer-content footer-content-bottom clearfix">
             <div class="container">
                 <div class="copyright col-md-12">
-                    © 2015 <a href="./about-us.html">Jewelry - HTML template</a>. All Rights Reserved.
+                    © {{date('Y')}} <a href="{{route('home')}}">{{config('app.name')}}</a>. All Rights Reserved.
                 </div>
                 <div id="widget-payment" class="col-md-12">
                     <ul id="payments" class="list-inline animated">

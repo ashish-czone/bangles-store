@@ -13,7 +13,7 @@
                             {!! block(\Czone\ECommerce\Catalog\Widgets\LatestProductsWidget::class, 'display', ['options' => ['limit' => 6]]) !!}
                             {!! view('theme::home_banner') !!}
 
-                            {!! view('theme::home_blog') !!}
+                            {{--{!! view('theme::home_blog') !!}--}}
 
                             {!! block(\Czone\ECommerce\Catalog\Widgets\FeaturedProductsWidget::class, 'display', ['options' => ['limit' => 10]]) !!}
 

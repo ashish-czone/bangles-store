@@ -1,4 +1,4 @@
-<div class="home-banner-wrapper">
+<div class="home-banner-wrapper" style="background: url('{{''}}')">
     <div class="container">
         <div id="home-banner" class="text-center clearfix">
             <img class="pulse img-banner-caption" src="{{asset(theme_url('images/demo_230x235.png'))}}" alt="">
