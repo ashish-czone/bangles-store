@@ -1,5 +1,6 @@
 <footer id="footer">
     <div id="footer-content">
+
        @include('newsletters::elements.subscription_form')
 
         <div class="footer-content footer-content-top clearfix">
