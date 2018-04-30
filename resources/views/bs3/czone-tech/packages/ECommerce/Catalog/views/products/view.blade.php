@@ -107,7 +107,7 @@
                                                     <meta itemprop="priceCurrency" content="USD">
                                                     <link itemprop="availability" href="http://schema.org/InStock">
                                                     {!! BsForm::open() !!}
-                                                        <div id="product-actions-1293235843" class="options clearfix">
+                                                        <div id="product-actions-{{$product->id}}" class="options clearfix">
 
 
                                                             @if(!$product->variants->isEmpty())

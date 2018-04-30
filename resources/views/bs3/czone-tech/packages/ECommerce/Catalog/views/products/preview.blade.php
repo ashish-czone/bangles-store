@@ -1,51 +1,40 @@
-<div id="product-overview-modal" class="modal in" role="dialog" aria-hidden="false" tabindex="-1" data-width="800">
-    <div class="modal-backdrop in" style="height: 742px;">
-    </div>
-    <div class="modal-dialog rotateInDownLeft animated">
-        <div class="modal-content">
-            <div class="modal-header">
-                <i class="close fa fa-times btooltip" data-toggle="tooltip" data-placement="top" title="" data-dismiss="modal" aria-hidden="true" data-original-title="Close"></i>
-            </div>
-            <div class="modal-body">
+
                 <div class="quick-shop-modal-bg" style="display: none;">
                 </div>
-                <div class="row">
+                <div class="row" id="product-overview-modal-{{$product->id}}">
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
                             <a v-if="product.image" class="main-image">
-                                <img class="img-zoom img-responsive image-fly" :src="product.image.file" data-zoom-image="{{asset(theme_url('images/demo_354x354'))}}" alt=""/>
+                                <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt=""/>
                             </a>
 
                             <div id="gallery_main_qs" class="product-image-thumb">
-                                <a v-for="image in product.images" class="image-thumb active" :href="image.file" :data-image="image.file" :data-zoom-image="image.file">
-                                    <img v-if="image.file_thumbnails" :src="image.file_thumbnails[thumb_small]" alt=""/>
+                                @foreach($product->images as $image)
+                                <a class="image-thumb active" href="{{$image->file}}" data-image="{{$image->file}}" data-zoom-image="{{$image->file}}">
+                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$product->title}}"/>
                                 </a>
-
+                                @endforeach
                             </div>
                         </div>
                     </div>
                     <div class="col-md-12 product-information">
-                        <h1 id="quick-shop-title"><span> <a href="/products/curabitur-cursus-dignis">@{{product.title}}</a></span></h1>
+                        <h1 id="quick-shop-title"><span> <a href="{{route('product.view', [$product->slug])}}">{{$product->title}}</a></span></h1>
                         <div id="quick-shop-infomation" class="description">
                             <div id="quick-shop-description" class="text-left">
-                                @{{ product.description }}
+                                {!! $product->description !!}
                             </div>
                         </div>
                         <div id="quick-shop-container">
                             <div id="quick-shop-relative" class="relative text-left">
                                 <ul class="list-unstyled">
                                     <li class="control-group vendor">
-                                        <span class="control-label">Vendor :</span><a href="/collections/vendors?q=Vendor+1"> @{{product.vendor}}</a>
+                                        <span class="control-label">Vendor :</span><a href="#"> {{$product->vendor}}</a>
                                     </li>
                                     <li class="control-group type">
-                                        <span class="control-label">Type :</span><a href="/collections/types?q=Sweaters+Wear"> @{{product.product_type}}</a>
+                                        <span class="control-label">Type :</span><a href="#"> {{$product->product_type}}</a>
                                     </li>
                                 </ul>
                             </div>
-                            <form action="{{route('cart.add')}}" method="post" class="variants" id="quick-shop-product-actions">
-                                <input type="hidden" name="has_variants" :value="product.variants?1:0">
-                                <input type="hidden" name="product_id" :value="product.id">
-                                <input type="hidden" name="_token" value="{{csrf_token()}}">
 
                                 <div id="quick-shop-price-container" class="detail-price">
                                     <span class="price_sale">{{config('catalog.currency_symbol')}} @{{ product.price }}</span><span class="dash">/</span><del class="price_compare">{{config('catalog.currency_symbol')}} @{{product.compare_at_price}} </del>
@@ -68,46 +57,159 @@
                                 </div>
                                 <div id="quick-shop-variants-container" class="variants-wrapper">
 
-                                    <div v-for="attr in product.attrs" class="selector-wrapper">
-                                        <label :for="'#quick-shop-variants-option-'+attr.id">@{{ attr.title }}</label>
-                                        <div class="wrapper">
-                                            <select name="attribute_values[]" class="single-option-selector" data-option="option1" :id="'#quick-shop-variants-option-'+attr.id" style="z-index: 1000; position: absolute; opacity: 0; font-size: 15px;">
-                                                <option v-for="(attributeValue, inx) in attr.attributeValues" :value="attributeValue.id">@{{attributeValue.title}}</option>
-                                            </select>
-                                            <button type="button" class="custom-style-select-box" style="display: block; overflow: hidden;"><span class="custom-style-select-box-inner" style="width: 264px; display: inline-block;">select</span></button><i class="fa fa-caret-down"></i>
+                                    {!! BsForm::open() !!}
+                                    <div id="product-actions-{{$product->id}}" class="options clearfix">
+
+
+                                        @if(!$product->variants->isEmpty())
+                                            <input type="hidden" name="has_variants" value="1"/>
+                                        @endif
+
+                                        <input type="hidden" name="product_id" :value="product.id">
+
+                                        <div>
+                                            <div id="variant-options">
+                                                @foreach($product->attrs as $attr)
+                                                    <div class="swatch color clearfix" data-option-index="{{$attr->id}}">
+                                                        <div class="header">
+                                                            {{$attr->title}}
+                                                        </div>
+
+                                                        <div data-identifier="variant-option">
+                                                            <div data-id="error-message" class="text-danger m-b-5 hidden">Please select {{$attr->title}}</div>
+                                                            @foreach($attr->attributeValues as $index => $attributeValue)
+                                                                <div data-value="green" class="swatch-element {{$attr->title}} {{$attributeValue->title}} available">
+                                                                    {{--<div class="tooltip">
+                                                                        {{$attributeValue->title}}
+                                                                    </div>--}}
+                                                                    <input id="swatch-{{$index}}-{{$attributeValue->title}}-{{$index}}" name="attribute_values[{{$attr->id}}]" data-variants="@json($attributeValue->variants->pluck('id'))" value="{{$attributeValue->id}}" onchange="updateVariant(this)" type="radio">
+                                                                    <label for="swatch-{{$index}}-{{$attributeValue->title}}-{{$index}}" data-attribute="{{$attr->id}}" data-variants="@json($attributeValue->variants->pluck('id'))" onclick="activateOptions(this, {{$attributeValue->id}})">
+                                                                        {{$attributeValue->title}}<img class="crossed-out" src="{{ asset( theme_url('images/soldout.png'))}}" alt="">
+                                                                    </label>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+
+                                                    </div>
+                                                @endforeach
+                                            </div>
                                         </div>
+
                                     </div>
+                                    <div class="others-bottom">
+                                        <input onClick="addToCart(event, this, '{{route('cart.add')}}')" data-parent=".product-information" data-attribute-count="{{$product->attrs->count()}}" id="quick-shop-add" class="btn small add-to-cart" type="button" name="add" value="Add to Cart" style="opacity: 1;">
+
+                                        <p id="success" class="hidden text-success">Item added successfully</p>
+                                        <p id="failed" class="hidden text-danger">Error occured</p>
+                                    </div>
+                                    {!! BsForm::close() !!}
                                 </div>
-                                <div class="others-bottom">
-                                    <input id="quick-shop-add" class="btn small add-to-cart" type="submit" name="add" value="Add to Cart" style="opacity: 1;">
-                                </div>
-                            </form>
+
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
+                <script>
 
-@push('script')
-<script>
+                    var vm = new Vue({
+                        el: '#product-overview-modal-{{$product->id}}',
 
-    var vm = new Vue({
-        el:'#product-overview-modal',
-        data:{
-            thumb_small:'{{\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL}}',
-            product: {}
-        }
-    });
+                        data:{
+                            product: @json(count($product->variants) > 0?$product->variants[0]:$product),
+                            variants: @json(count($product->variants) > 0?$product->variants:[]),
+                        },
 
-    // Fill modal with content from link href
-    $("#product-overview-modal").on("show.bs.modal", function(e) {
-        var link = $(e.relatedTarget);
-        $.get(link.data("href"))
-                .done(function (data) {
-                    vm.product = data;
-                });
-    });
-</script>
-@endpush
+                        methods:{
+
+                            setVariantById(variantId){
+                                this.product = _.find(this.variants, function (variant) {
+                                    return variant.id === variantId;
+                                })
+
+                            }
+                        }
+                    });
+
+                    function validate() {
+                        let passed = true;
+                        $.each($("*[data-identifier=variant-option]"), function () {
+                            if(!$(this).find('input[type=radio]:checked').length){
+                                $(this).find('[data-id=error-message]').removeClass('hidden');
+                                passed = false;
+                                return false;
+                            }else{
+                                $(this).find('[data-id=error-message]').addClass('hidden');
+                            }
+                        })
+                        return passed;
+                    }
+
+                    function addToCart(evt, ele, url) {
+                        //Check validation
+                        $('#success, #failed').addClass('hidden')
+                        if(validate()){
+                            $(ele).find('fa-spinner').removeClass('hidden');
+                            $.post(url, $(ele).closest('form').serialize(), function (data) {
+                                $(ele).find('fa-spinner').addClass('hidden');
+                                Vue.EventBus.$emit('cart_changed', data);
+                                $('#success').removeClass('hidden')
+                            }).fail(function(error){
+                                $('#failed').removeClass('hidden')
+                            })
+                            evt.preventDefault();
+                        }
+
+                    }
+
+                    function updateVariant(radio) {
+                        $(radio).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
+                        let attrCount = {{count($product->attrs)}};
+                        let checkedAttrs = $("input[type=radio]:checked");
+                        if(checkedAttrs.length === attrCount){
+                            let variants = _.reduce(checkedAttrs, function (variants, ele) {
+                                if(!variants){
+                                    return $(ele).data('variants');
+                                }else{
+                                    return _.intersection(variants, $(ele).data('variants'));
+                                }
+
+                            }, null);
+                            vm.setVariantById(variants[0]);
+                        }
+                    }
+
+                    function activateOptions(ele) {
+                        var variants = $(ele).data('variants');
+                        $('*[data-attribute='+$(ele).data('attribute')+']').removeClass('active');
+                        $('*[data-attribute!='+$(ele).data('attribute')+'][data-variants]').each(function () {
+                            if(_.intersection($(this).data('variants'), variants).length > 0){
+                                $(this).removeClass('disabled');
+                            }else{
+                                $(this).removeClass('active').addClass('disabled');
+                            }
+                        })
+                        $(ele).removeClass('disabled').addClass('active');
+                        if($('#add_to_cart_btn').data('attributeCount') === $('.active.btn-attribute-value').length){
+                            //$('#add_to_cart_btn').removeAttr('disabled');
+                        }else{
+                            //$('#add_to_cart_btn').attr('disabled', true);
+                        }
+
+
+                    }
+
+
+                    function updateBigImage(e) {
+                        $('#big-image').attr('src', $(e).attr('data-big-image'));
+                        $('#big-image').attr('data-zoom-image', $(e).attr('data-big-image'));
+                        let currentIndex = $(e).closest('.slick-slide').data('slickIndex');
+                        let gallery = $('#image-gallery');
+                        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex + 1) + '][aria-hidden=\'true\']').length) {
+                            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') + 1);
+                        }
+                        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex - 1) + '][aria-hidden=\'true\']').length) {
+                            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') - 1);
+                        }
+                    }
+// below code is from theme provided js function to handle slider
+                    handleCarousel();
+                </script>

@@ -48,7 +48,7 @@
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">
-                                                <div data-href="{{route('product.view', ['product' => $product->slug])}}" data-target="#product-overview-modal" class="quick_shop" data-toggle="modal">
+                                                <div data-href="{{route('product.shortview', [$product->slug])}}" data-target="#latest-quick-shop-modal" class="quick_shop" data-toggle="modal">
                                                     <i class="fa fa-eye" title="Quick view"></i><span class="list-mode">Quick View</span>
                                                 </div>
                                             </div>
@@ -65,7 +65,30 @@
         </div>
     </div>
 </div>
-{!! view('catalog::products.preview') !!}
-@push('script')
+<div id="latest-quick-shop-modal" class="modal in" role="dialog" aria-hidden="false" tabindex="-1" data-width="800">
+    <div class="modal-backdrop in" style="height: 742px;">
+    </div>
+    <div class="modal-dialog rotateInDownLeft animated">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="close fa fa-times btooltip" data-toggle="tooltip" data-placement="top" title="" data-dismiss="modal" aria-hidden="true" data-original-title="Close"></i>
+            </div>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
 
+@push('script')
+<script>
+
+
+
+    // Fill modal with content from link href
+    $("#latest-quick-shop-modal").on("show.bs.modal", function(e) {
+        var link = $(e.relatedTarget);
+        $("#latest-quick-shop-modal .modal-body").html('')
+        $("#latest-quick-shop-modal .modal-body").load(link.data("href"));
+    });
+</script>
 @endpush
