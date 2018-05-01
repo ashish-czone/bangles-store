@@ -18,6 +18,7 @@
                     </div>
                 </div>
             </div>
+
             <section class="content">
                 <div class="container">
                     <div class="row">
@@ -31,10 +32,12 @@
                                     <div id="customer-login">
                                         <div class="checkout-title">
                                             <span class="general-title">Customer Login</span>
+
+                                            <span>{{session('message')}}</span>
                                         </div>
-                                        <form method="post" action="./login.html" id="customer_login" accept-charset="UTF-8">
-                                            <input type="hidden" value="customer_login" name="form_type"><input type="hidden" name="utf8" value="✓">
-                                            <div class="col-md-21 login-alert">
+                                            {!! \BsForm::open(['route' => 'customer.postLogin', 'id' =>"customer_login"]) !!}
+
+                                            <div class="col-md-21 login-alert hidden">
                                                 <div class="alert alert-danger">
                                                     <button type="button" class="close btooltip" data-toggle="tooltip" data-placement="top" title="" data-dismiss="alert" data-original-title="Close">×</button>
                                                     <div class="errors">
@@ -44,16 +47,23 @@
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <ul id="login-form" class="list-unstyled">
                                                 <li class="clearfix"></li>
                                                 <li id="login_email" class="col-md-21">
                                                     <label class="control-label" for="customer_email">Email Address <span class="req">*</span></label>
-                                                    <input type="email" value="" name="customer[email]" id="customer_email" class="form-control">
+                                                    <input type="email" value="" name="email" id="customer_email" class="form-control">
+                                                    @if($errors->has('email'))
+                                                        <span class="help-block danger">{{$errors->first('email')}}</span>
+                                                    @endif
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li id="login_password" class="col-md-21">
                                                     <label class="control-label" for="customer_password">Password <span class="req">*</span></label>
-                                                    <input type="password" value="" name="customer[password]" id="customer_password" class="form-control password">
+                                                    <input type="password" value="" name="password" id="customer_password" class="form-control password">
+                                                    @if($errors->has('password'))
+                                                        <span class="help-block danger">{{$errors->first('password')}}</span>
+                                                    @endif
                                                 </li>
                                                 <li class="col-md-21 unpadding-top">
                                                     <ul class="login-wrapper list-unstyled">
@@ -61,16 +71,17 @@
                                                             <button class="btn" type="submit">Login</button>
                                                         </li>
                                                         <li>
-                                                            <a class="action" href="javascript:;" onclick="showRecoverPasswordForm()">Forgot your password?</a>
+                                                            <a class="action" href="{{route('customer.forgotPasswordForm')}}" {{--onclick="showRecoverPasswordForm()"--}}>Forgot your password?</a>
                                                         </li>
                                                         <li>
-                                                            or <a class="return" href="./index.html">Return to store</a>
+                                                            or <a class="return" href="{{route('home')}}">Return to store</a>
                                                         </li>
                                                     </ul>
                                                 </li>
                                             </ul>
-                                        </form>
+                                        {{BsForm::close()}}
                                     </div>
+
                                     <!-- Password Recovery -->
                                     <div id="recover-password" style="display: none;">
                                         <div class="checkout-title">
@@ -102,6 +113,7 @@
                                             </ul>
                                         </form>
                                     </div>
+
                                 </div>
                             </div>
                         </div>

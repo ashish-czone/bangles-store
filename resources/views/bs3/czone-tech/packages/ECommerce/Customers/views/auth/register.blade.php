@@ -37,19 +37,19 @@
                                             @endif
                                         </li>
                                         <li class="clearfix"></li>
-                                        <li id="email" class="">
+                                        <li id="emailf" class="">
                                             <label class="control-label" for="email">Your Email <span class="req">*</span></label>
                                             <input name="registration[email]" id="email" class="form-control " type="email">
-                                            @if($errors->has('registration.email'))
-                                                <span class="help-block danger">{{$errors->first('registration.email')}}</span>
+                                            @if($errors->has('email'))
+                                                <span class="help-block danger">{{$errors->first('email')}}</span>
                                             @endif
                                         </li>
                                         <li class="clearfix"></li>
-                                        <li id="passwordf" class="">
+                                        <li id="passwordfc" class="">
                                             <label class="control-label" for="passwordf">Your Password <span class="req">*</span></label>
-                                            <input value="" name="registration[password]" id="password" class="form-control password" type="password">
-                                            @if($errors->has('registration.password'))
-                                                <span class="help-block danger">{{$errors->first('registration.password')}}</span>
+                                            <input value="" name="registration[password]" id="passwordf" class="form-control password" type="password">
+                                            @if($errors->has('password'))
+                                                <span class="help-block danger">{{$errors->first('password')}}</span>
                                             @endif
                                         </li>
                                         <li class="clearfix"></li>
