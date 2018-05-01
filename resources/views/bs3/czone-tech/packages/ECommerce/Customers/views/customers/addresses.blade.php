@@ -141,7 +141,7 @@
                                                         </ul>
                                                         <div class="last clearfix">
                                                             <button class="btn btn-2 mright-7" type="submit">Update Address</button>
-                                                            <button class="btn btn-4" type="button" onclick="HTML.CustomerAddress.toggleForm(226447297);return false">Cancel</button>
+                                                            <button class="btn btn-4" type="button" onclick="HTML.CustomerAddress.toggleForm({{$address->id}});return false">Cancel</button>
                                                         </div>
                                                         <br>
                                                     </form>
@@ -174,7 +174,7 @@
                                                     <div id="tool_address_{{$address->id}}" class="address_actions col-md-10">
                                                         <a href="#" onclick="HTML.CustomerAddress.toggleForm({{$address->id}});return false"><i class="fa fa-edit"></i><span>Edit</span></a>
                                                         <span class="action_delete">
-													<a href="#" onclick="HTML.CustomerAddress.destroy({{$address->id}});return false" title="remove"><i class="fa fa-times"></i><span>Delete</span></a>
+													<a href="{{route('customers.deleteAddress', ['address_id'=> $address->id])}}" onclick="return HTML.CustomerAddress.destroy({{$address->id}})" title="remove"><i class="fa fa-times"></i><span>Delete</span></a>
 													</span>
                                                     </div>
                                                 </div>
@@ -187,6 +187,7 @@
                             </div>
                             <div class="clearfix col-md-24">
                                 <button id="new-address" class="btn" onclick="HTML.CustomerAddress.toggleNewForm();return false">Add New Address</button>
+                                <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
                             </div>
                             <script type="text/javascript">
                                 var HTML = new Object();
@@ -207,7 +208,9 @@
 
                                     destroy: function(id, confirm_msg) {
                                         if (confirm(confirm_msg || "Are you sure you wish to delete this address?")) {
+                                            return true;
                                         }
+                                        return false;
                                     }
                                 }
 
