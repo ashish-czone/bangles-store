@@ -13,6 +13,9 @@
                                 <li class="my-account">
                                     <a href="{{route('customer.edit')}}">My Account</a>
                                 </li>
+                                <li class="my-account">
+                                    <a href="{{route('customer.logout')}}">Logout</a>
+                                </li>
                             @else
                                 <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
@@ -22,9 +25,12 @@
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                    <form method="post" action="{{route('customer.login')}}" id="customer_login" accept-charset="UTF-8"><input type="hidden" value="customer_login" name="form_type"><input type="hidden" name="utf8" value="✓">
+                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login"]) !!}
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
+                                                <li id="errors-pane" class="clearfix text-danger">
+                                                    Error
+                                                </li>
                                                 <li class="clearfix">
                                                     <label for="customer_email_box" class="control-label">Email Address <span class="req">*</span></label>
                                                     <input type="email" value="" name="email" id="customer_email_box" class="form-control">
@@ -34,14 +40,14 @@
                                                     <input type="password" value="" name="password" id="customer_password_box" class="form-control password">
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" href="{{route('customer.login')}}">Login</a>
+                                                    <a class="action btn btn-1" onclick="login();return false" href="{{route('customer.login')}}">Login</a>
                                                 </li>
                                                 <li class="clearfix">
                                                     <a class="action btn btn-1" href="{{route('customer.register')}}">Create an account</a>
                                                 </li>
                                             </ul>
                                         </div>
-                                    </form>
+                                    {!! BsForm::close() !!}
                                 </div>
                             </li>
 
@@ -445,7 +451,33 @@
                 addaffix(scrollTop);
             });
 
-            //# sourceURL   =   popupCart.js
+            function login()
+            {
+                var form = $('#customer_login')
+
+                $.post(form[0].action, form.serialize())
+                        .done(function(data){
+                            //console.log('success', data)
+                            window.location='{{route('customer.edit')}}'
+                        })
+                        .fail(function(error){
+                            if(error.status==422)
+                            {
+                                var str = ''
+                                var err = JSON.parse(error.responseText)
+                                err = err.errors
+                                for (var key in err) {
+                                    if (err.hasOwnProperty(key)) {
+                                        str+='<span>'+err[key]+'</sapn>';
+                                    }
+                                }
+                            }
+                            $('#errors-pane').html(str)
+                            console.log('fail', error)
+                        })
+            }
+
+            //# sourceURL=popupCart.js
         </script>
     </div>
 </header>
