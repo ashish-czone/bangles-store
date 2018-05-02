@@ -732,9 +732,10 @@ function handleSortBy(){
       var box = $('#sortBox');
       
       $('#sortButton .name').html($(this).html());
-      
       button.removeClass('active');
       box.hide().parent().removeClass('open');
+
+      window.location = $(this).data('url')
     });
   }
 }
