@@ -19,7 +19,7 @@
                                 <a href="./account.html">Map Site</a>
                             </li>
                             <li class="list-unstyled">
-                                <a href="./account.html">Contact Us</a>
+                                <a href="{{route('contactUsForm.view')}}">Contact Us</a>
                             </li>
                         </ul>
                     </div>

@@ -270,7 +270,7 @@
                                                             <a href="./collection.html">New product introduction </a>
                                                         </li>
                                                         <li class="list-unstyled li-sub-mega last">
-                                                            <a href="./contact.html"> Contact </a>
+                                                            <a href="{{route('contactUsForm.view')}}"> Contact </a>
                                                         </li>
                                                     </ul>
                                                 </li>
@@ -314,7 +314,7 @@
                                         </ul>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="./contact.html">
+                                        <a href="{{route('contactUsForm.view')}}">
                                             <span>Contact</span>
                                         </a>
                                     </li>
@@ -332,9 +332,9 @@
 							<i class="sub-dropdown"></i>
 							</span>
                         </a>
-                        <form id="header-search" class="search-form dropdown-menu" action="search.html" method="get">
-                            <input type="hidden" name="type" value="product">
-                            <input type="text" name="q" value="" accesskey="4" autocomplete="off" placeholder="Search something...">
+                        <form id="header-search" class="search-form dropdown-menu" action="{{route('product.search')}}" method="get">
+
+                            <input type="text" name="term" value="" placeholder="Search something...">
                             <button type="submit" class="btn">Search</button>
                         </form>
                     </div>
