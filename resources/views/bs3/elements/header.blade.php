@@ -9,17 +9,18 @@
                 <ul class="text-right">
                     <li class="customer-links hidden-xs">
                         <ul id="accounts" class="list-inline">
-                            @if(Auth::check())
+                            @auth
                                 <li class="my-account">
                                     <a href="{{route('customer.edit')}}">My Account</a>
                                 </li>
                                 <li class="my-account">
                                     <a href="{{route('customer.logout')}}">Logout</a>
                                 </li>
-                            @else
+                            @endauth
+                            @guest
                                 <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
-								<a href="./login.html">Login</a>
+								<a href="{{route('customer.login')}}">Login</a>
 								<i class="sub-dropdown1"></i>
 								<i class="sub-dropdown"></i>
 							</span>
@@ -55,7 +56,7 @@
                                 <li class="register">
                                     <a href="{{route('customer.register')}}" id="customer_register_link">Create an account</a>
                                 </li>
-                            @endif
+                            @endguest
                         </ul>
                     </li>
                     <li id="widget-social">
@@ -76,7 +77,7 @@
         <div class="top-navigation">
             <ul class="list-inline">
                 <li class="top-logo">
-                    <a id="site-title" href="./index.html" title="Jewelry - HTML Template theme">
+                    <a id="site-title" href="{{route('home')}}" title="Jewelry - HTML Template theme">
                         <img class="img-responsive" src="{{asset(theme_url('images/logo.png'))}}" alt="Jewelry - HTML Template theme">
                     </a>
                 </li>
@@ -109,10 +110,10 @@
                                             </div>
                                             <ul class="customer dropdown-menu">
                                                 <li class="logout">
-                                                    <a href="#">Login</a>
+                                                    <a href="{{route('customer.login')}}">Login</a>
                                                 </li>
                                                 <li class="account last">
-                                                    <a href="register.html">Register</a>
+                                                    <a href="{{route('customer.register')}}">Register</a>
                                                 </li>
                                             </ul>
                                         </div>

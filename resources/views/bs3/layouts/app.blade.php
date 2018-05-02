@@ -57,6 +57,7 @@
     @if (Session::has('failure'))
         <div class="alert alert-danger">{{ Session::pull('failure') }}</div>
     @endif
+
     @yield('content')
 </div>
 

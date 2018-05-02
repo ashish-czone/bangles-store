@@ -12,7 +12,7 @@
                     <div itemprop="breadcrumb" class="container">
                         <div class="row">
                             <div class="col-md-24">
-                                <a href="./index.html" class="homepage-link" title="Back to the frontpage">Home</a>
+                                <a href="{{route('home')}}" class="homepage-link" title="Back to the frontpage">Home</a>
                                 <span>/</span>
                                 <span class="page-title">Create Account</span>
                             </div>
@@ -32,25 +32,19 @@
                                         <li id="first_namef">
                                             <label class="control-label" for="first_name">Name <span class="req">*</span></label>
                                             <input name="name" id="first_name" class="form-control" type="text">
-                                            @if($errors->has('name'))
-                                                <span class="help-block danger">{{$errors->first('name')}}</span>
-                                            @endif
+                                            @include('elements.form_element_error', ['attribute' => 'name'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="emailf" class="">
                                             <label class="control-label" for="email">Your Email <span class="req">*</span></label>
                                             <input name="registration[email]" id="email" class="form-control " type="email">
-                                            @if($errors->has('email'))
-                                                <span class="help-block danger">{{$errors->first('email')}}</span>
-                                            @endif
+                                            @include('elements.form_element_error', ['attribute' => 'email'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="passwordfc" class="">
                                             <label class="control-label" for="passwordf">Your Password <span class="req">*</span></label>
                                             <input value="" name="registration[password]" id="passwordf" class="form-control password" type="password">
-                                            @if($errors->has('password'))
-                                                <span class="help-block danger">{{$errors->first('password')}}</span>
-                                            @endif
+                                            @include('elements.form_element_error', ['attribute' => 'password'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="password" class="">
