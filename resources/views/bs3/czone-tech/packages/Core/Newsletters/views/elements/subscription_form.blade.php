@@ -20,6 +20,8 @@
 <script>
     function submitSubscribeForm(evt, form) {
         $('#failure-message').text('')
+        $('#success-message').addClass('hidden')
+
         $.post($(form).attr('action'), $(form).serialize(), function (data) {
             $(form).find('#success-message').removeClass('hidden');
         }).fail(function(error){
