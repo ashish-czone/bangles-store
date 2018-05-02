@@ -41,7 +41,7 @@
                                         <div class="hover-appear">
                                             <form action="" method="post">
                                                 <div class="effect-ajax-cart">
-                                                    <button class="select-option" type="submit" onclick="window.location.href='{{route('product.view', [$product->slug])}}'"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Add to cart</span></button>
+                                                    <button class="select-option" type="button" onclick="window.location.href='{{route('product.view', [$product->slug])}}'"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Options</span></button>
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">

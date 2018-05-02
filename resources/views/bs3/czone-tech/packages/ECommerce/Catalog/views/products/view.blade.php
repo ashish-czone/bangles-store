@@ -128,9 +128,7 @@
                                                                                 <div data-id="error-message" class="text-danger m-b-5 hidden">Please select {{$attr->title}}</div>
                                                                                 @foreach($attr->attributeValues as $index => $attributeValue)
                                                                                     <div data-value="green" class="swatch-element {{$attr->title}} {{$attributeValue->title}} available">
-                                                                                        {{--<div class="tooltip">
-                                                                                            {{$attributeValue->title}}
-                                                                                        </div>--}}
+
                                                                                         <input id="swatch-{{$index}}-{{$attributeValue->title}}" name="attribute_values[{{$attr->id}}]" data-variants="@json($attributeValue->variants->pluck('id'))" value="{{$attributeValue->id}}" onchange="updateVariant(this)" type="radio">
                                                                                         <label for="swatch-{{$index}}-{{$attributeValue->title}}" data-attribute="{{$attr->id}}" data-variants="@json($attributeValue->variants->pluck('id'))" onclick="activateOptions(this, {{$attributeValue->id}})">
                                                                                             {{$attributeValue->title}}<img class="crossed-out" src="{{ asset( theme_url('images/soldout.png'))}}" alt="">
@@ -176,7 +174,7 @@
                                                         </div>
                                                     {!! BsForm::close() !!}
                                                     <div class="wls">
-                                                       {{-- <a class="wish-list" href="./login.html"><i class="fa fa-heart"></i> Wish list</a>--}}
+
                                                         @component('watches::elements.add_button', ['watchable' => $product, 'icon_class' => 'fa fa-heart'])
                                                         @endcomponent
                                                         <span>|</span>
