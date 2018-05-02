@@ -40,21 +40,25 @@
                                                     <li class="col-md-24">
                                                         <label class="control-label" for="address_address1_new">Address1</label>
                                                         <input type="text" id="address_address1_new" class="form-control" name="address[address1]" value="{{old('address.address1')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.address1'])
                                                     </li>
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-24">
                                                         <label class="control-label" for="address_address2_new">Address2</label>
                                                         <input type="text" id="address_address2_new" class="form-control" name="address[address2]" value="{{old('address.address2')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.address2'])
                                                     </li>
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-12">
                                                         <label class="control-label" for="address_city_new">City</label>
                                                         <input type="text" id="address_city_new" class="form-control" name="address[city]" value="{{old('address.city')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.city'])
                                                     </li>
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-12">
                                                         <label class="control-label" for="address_city_state">State</label>
                                                         <input type="text" id="address_city_state" class="form-control" name="address[state]" value="{{old('address.state')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.state'])
                                                     </li>
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-12">
@@ -65,12 +69,14 @@
                                                                 <option @if($key==old('address.country_code')) selected @endif value="{{$key}}">{{$country}}</option>
                                                             @endforeach
                                                         </select>
+                                                        @include('elements.form_element_error', ['attribute' => 'address.country_code'])
                                                     </li>
 
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-12">
                                                         <label class="control-label" for="address_zip_new">Zip</label>
                                                         <input type="text" id="address_zip_new" class="form-control" name="address[zip]" value="{{old('address.zip')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.zip'])
                                                     </li>
                                                     <li class="clearfix"></li>
                                                     <li class="col-md-12 set_default">
