@@ -39,12 +39,9 @@
                                           {!! $product->description !!}
                                         </div>
                                         <div class="hover-appear">
-                                            <form action="{{route('cart.add')}}" method="post">
+                                            <form action="" method="post">
                                                 <div class="effect-ajax-cart">
-                                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                                    <input type="hidden" name="product_id" value="{{$product->getKey()}}">
-                                                    <input type="hidden" name="quantity" value="1">
-                                                    <button class="select-option" type="submit"><i class="fa fa-th-list" title="Add to cart"></i><span class="list-mode">Add to cart</span></button>
+                                                    <button onclick="window.location.href='{{route('product.view', [$product->slug])}}'" class="select-option" type="submit"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Add to cart</span></button>
                                                 </div>
                                             </form>
                                             <div class="product-ajax-qs hidden-xs hidden-sm">
@@ -81,9 +78,6 @@
 
 @push('script')
 <script>
-
-
-
     // Fill modal with content from link href
     $("#latest-quick-shop-modal").on("show.bs.modal", function(e) {
         var link = $(e.relatedTarget);
