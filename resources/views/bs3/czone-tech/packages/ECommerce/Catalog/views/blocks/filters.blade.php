@@ -5,16 +5,31 @@
     <!-- tags groupd 1 -->
     @foreach($attributes as $attribute)
         @if(!$attribute->attributeValues->isEmpty())
-            <div class="tag-group" id="coll-filter-1">
+            <div class="tag-group filter-{{strtolower($attribute->title)}}" id="coll-filter-1">
         <p class="title">
             {{$attribute->title}}
         </p>
         <ul>
             <li>
-                {!! BsForm::checkboxes2($attribute->title.'[]', null, $attribute->attributeValues->pluck('title', 'title'), Request::input($attribute),
-            false,
-            ['onChange' => 'this.form.submit()']
-            ) !!}
+
+
+                @foreach($attribute->attributeValues->pluck('title', 'title') as $attributeValue)
+                    <div class="checkbox">
+                        <input name="{{$attribute->title}}[]" value="{{$attributeValue}}" type="checkbox" id="{{$attribute->title.'-'.$attributeValue}}" onchange="this.form.submit()"
+                        @if(in_array($attributeValue, Request::input($attribute->title, [])))
+                            checked="checked"
+                        @endif
+                        >
+                        @if(strtolower($attribute->title) == 'color')
+                        <label for="{{$attribute->title.'-'.$attributeValue}}" class="btooltip" style="background-color: {{str_slug($attributeValue)}}" data-toggle="tooltip" title="{{$attributeValue}}">
+                        </label>
+                            @else
+                            <label for="{{$attribute->title.'-'.$attributeValue}}">
+                                {{$attributeValue}}
+                            </label>
+                        @endif
+                    </div>
+                @endforeach
             </li>
         </ul>
     </div>
@@ -88,3 +103,66 @@
 </div>
 @endif
 {!! BsForm::close() !!}
+@push('style')
+<style>
+    .filter-size input[type=checkbox]{
+        display: none;
+    }
+    .filter-size .checkbox{
+        display: inline-block;
+        margin: 0 15px 0 0;
+    }
+
+    .filter-size .checkbox label{
+        display: inline-block;
+        background: transparent;
+        border: 1px solid #eaeaea;
+        height: 30px;
+        width: 30px;
+        text-align: center;
+        line-height: 28px;
+        padding: 0;
+        margin: 0;
+        text-transform: capitalize;
+        transition: all 0.4s ease-out;
+        overflow: hidden;
+    }
+
+    .filter-size  .checkbox label:hover, .filter-size  .checkbox input:checked + label{
+        color: #fff;
+        background: #a07936;
+    }
+
+    /**Color filter*/
+    .filter-color input[type=checkbox]{
+        display: none;
+    }
+    .filter-color .checkbox{
+        display: inline-block;
+        margin: 0 15px 0 0;
+    }
+
+    .filter-color .checkbox label{
+        padding:0;
+        margin:0;
+        display: inline-block;
+        background: transparent;
+        border: 2px solid #eaeaea;
+        height: 30px;
+        width: 30px;
+        text-align: center;
+        line-height: 28px;
+        text-transform: capitalize;
+        transition: all 0.4s ease-out;
+    }
+    .filter-color .checkbox label span{
+        display: none;
+    }
+
+    .filter-color  .checkbox label:hover, .filter-color  .checkbox input:checked + label {
+        border-color: #1e1e1e;
+    }
+
+
+</style>
+@endpush
