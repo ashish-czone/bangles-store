@@ -129,7 +129,7 @@
                             <div class="collapse navbar-collapse">
                                 <ul class="nav navbar-nav hoverMenuWrapper">
                                     <li class="nav-item active">
-                                        <a href="#">
+                                        <a href="{{route('home')}}">
                                             <span>Home</span>
                                         </a>
                                     </li>
@@ -333,8 +333,7 @@
 							</span>
                         </a>
                         <form id="header-search" class="search-form dropdown-menu" action="{{route('product.search')}}" method="get">
-
-                            <input type="text" name="term" value="" placeholder="Search something...">
+                            <input type="text" name="term"  autocomplete="off" value="" placeholder="Search something...">
                             <button type="submit" class="btn">Search</button>
                         </form>
                     </div>
@@ -394,9 +393,9 @@
                 </li>
                 <!-------CART--------->
                 <li class="mobile-search visible-xs">
-                    <form id="mobile-search" class="search-form" action="search.html" method="get">
+                    <form id="mobile-search" class="search-form" action="{{route('product.search')}}" method="get">
                         <input type="hidden" name="type" value="product">
-                        <input type="text" class="" name="q" value="" accesskey="4" autocomplete="off" placeholder="Search something...">
+                        <input type="text" class="" name="term" value="" autocomplete="off" placeholder="Search something...">
                         <button type="submit" class="search-submit" title="search"><i class="fa fa-search"></i></button>
                     </form>
                 </li>

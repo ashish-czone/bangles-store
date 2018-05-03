@@ -54,6 +54,8 @@
                                         </li>
                                         <li>
                                             <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">Manager Address ({{$user->addresses_count}})</button>
+
+                                            <button class="btn btn-1" onclick="window.location='{{route('watches.index')}}'">My Wishlist</button>
                                         </li>
                                     </ul>
                                 </div>
