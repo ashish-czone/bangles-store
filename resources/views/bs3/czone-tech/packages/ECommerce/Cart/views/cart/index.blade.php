@@ -1,4 +1,4 @@
-@extends('layouts.app', ['bodyClasses' => 'templateIndex notouch'])
+@extends('layouts.app', ['bodyClasses' => 'templateCart notouch'])
 @section('content')
     <div id="content-wrapper-parent">
         <div id="content-wrapper">
