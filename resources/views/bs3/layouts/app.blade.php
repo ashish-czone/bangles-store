@@ -1,3 +1,4 @@
+@include('elements.back_to_top')
 <!doctype html>
 <!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
@@ -67,8 +68,7 @@
 @component('elements.popup')
 @endcomponent
 
-@component('elements.back_to_top')
-@endcomponent
+@yield('back_to_top')
 
 @stack('script')
 </body>
