@@ -1,4 +1,4 @@
-@extends('layouts.app', ['bodyClasses' => 'templateIndex notouch', 'meta_description' =>  $product->metafields_description, 'show_promo_strip' => 1])
+@extends('layouts.app', ['bodyClasses' => 'templateProduct notouch', 'meta_description' =>  $product->metafields_description])
 @section('title')
     {{!empty($product->metafields_title)?$product->metafields_title:$product->title}}
 @endsection

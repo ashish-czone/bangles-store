@@ -1,4 +1,4 @@
-@extends('layouts.app', [['bodyClasses' => 'templateIndex notouch']])
+@extends('layouts.app', [['bodyClasses' => 'templatePage notouch']])
 @section('title')
     {{'Contact Us'}}
 @endsection
@@ -33,8 +33,7 @@
                                 <div class="row">
                                     <div class="left-block col-md-12">
 
-                                            {!! BsForm::open(['route' => 'contactUsForm.post',
-                        'method'=> 'POST', 'class'  =>  'contact-form'
+                                            {!! BsForm::open(['route' => 'contactUsForm.post', 'method'=> 'POST', 'class'  =>  'contact-form'
                         ]) !!}
                                             <ul id="contact-form" class="row list-unstyled">
                                                 <li class="">
@@ -104,23 +103,6 @@
                             </div>
                             <div id="contact_map_wrapper">
                                 <div id="contact_map" class="map"></div>
-                                <script>
-                                    if(jQuery().gMap){
-                                        if($('#contact_map').length){
-                                            $('#contact_map').gMap({
-                                                zoom: 17,
-                                                scrollwheel: false,
-                                                maptype: 'ROADMAP',
-                                                markers:[
-                                                    {
-                                                        address: '249 Ung Văn Khiêm, phường 25, Ho Chi Minh City, Vietnam',
-                                                        html: '_address'
-                                                    }
-                                                ]
-                                            });
-                                        }
-                                    }
-                                </script>
                             </div>
                         </div>
                     </div>
@@ -129,3 +111,24 @@
         </div>
     </div>
 @endsection
+@push('script')
+<script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=true"></script>
+<script type="application/javascript" src="{{asset(theme_url('js/jquery.gmap.min.js'))}}"></script>
+<script>
+    if(jQuery().gMap){
+        if($('#contact_map').length){
+            $('#contact_map').gMap({
+                zoom: 17,
+                scrollwheel: false,
+                maptype: 'ROADMAP',
+                markers:[
+                    {
+                        address: '249 Ung Văn Khiêm, phường 25, Ho Chi Minh City, Vietnam',
+                        html: '_address'
+                    }
+                ]
+            });
+        }
+    }
+</script>
+@endpush
