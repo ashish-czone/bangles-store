@@ -1,9 +1,4 @@
-/**
- * Enable bootstrap tooltip and popovers
- */
-$('[data-toggle=tooltip]').bstooltip();
 
-$("[data-toggle=popover]").popover();
 
 function confirmationPromise() {
     return new Promise(function(resolve, reject) {
@@ -40,22 +35,34 @@ function confirmationPromise() {
     });
 }
 
-$('a.delete-link').click(function () {
-    
-    var ele = $(this);
-    var href = $(this).attr('href');
-    confirmationPromise().then(function () {
-        ele.addClass('loader');
-        $.post(href)
-            .done(function (data) {
-                window.location.reload();
-            })
-            .fail(function () {
-                //show error
-            })
-            .always(function () {
-                ele.removeClass('loader');
-            })
-    });
-    return false;
+
+
+$(function () {
+
+    /**
+     * Enable bootstrap tooltip and popovers
+     */
+    $('[data-toggle=tooltip]').bstooltip();
+
+    $("[data-toggle=popover]").popover();
+
+    $('a.delete-link').click(function () {
+
+        var ele = $(this);
+        var href = $(this).attr('href');
+        confirmationPromise().then(function () {
+            ele.addClass('loader');
+            $.post(href)
+                .done(function (data) {
+                    window.location.reload();
+                })
+                .fail(function () {
+                    //show error
+                })
+                .always(function () {
+                    ele.removeClass('loader');
+                })
+        });
+        return false;
+    })
 })
