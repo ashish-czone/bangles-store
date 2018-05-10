@@ -1,0 +1,37 @@
+.address-fields{
+
+  div.form-group{
+    margin-bottom: 15px;
+  }
+
+  .help-block{
+    margin-bottom: 10px;
+  }
+  fieldset{
+    border: 1px groove #eee !important;
+    padding: 0 1.4em 1.4em 1.4em;
+  }
+
+  legend{
+    width:inherit; /* Or auto */
+    padding:0 10px; /* To give a bit of padding on the left and right */
+    border-bottom:none;
+    font-size: 1.1rem;
+  }
+}
+
+.address-sub-wrapper{
+  input{
+    display: inline-block;
+    margin-right: 20px;
+  }
+
+}
+
+.has-error .invalid-feedback{
+  display: block;
+}
+
+.has-error input{
+  border-color: $form-feedback-invalid-color;
+}

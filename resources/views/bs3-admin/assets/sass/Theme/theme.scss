@@ -3,10 +3,18 @@
 @import "utils.scss";
 @import "slick.scss";
 @import "menu.scss";
+@import "form.scss";
+
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+.panel{
+  border: 1px solid rgba(0,0,0,.0625)!important;
+  background-color: white;
+  padding: 20px;
 }
 
 ul{
@@ -64,7 +72,6 @@ button.transparent {
   max-height: calc(100% - (2rem + 5.6rem));
   max-width: calc(100% - 2rem);
   width: 640px;
-  margin-top: 5.6rem;
   display: flex;
   flex-direction: column;
   align-self: center;
@@ -161,4 +168,32 @@ button.transparent {
 
 .ui-menu .ui-menu-item:hover {
   background-color: #ececec;
+}
+
+/**
+Grid css
+ */
+
+.grid-results{
+
+  .card-header{
+    display: flex;
+  }
+
+  .pager{
+    flex: 1;
+  }
+}
+
+/**
+Simple loading message
+ */
+
+.loader::after {
+  content: "\f110";
+  margin-left: 5px;
+  color: black;
+  display: inline-block;
+  animation: fa-spin 2s infinite linear;
+  font: normal normal normal 14px/1 FontAwesome;
 }
