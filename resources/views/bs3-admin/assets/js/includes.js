@@ -41,6 +41,7 @@ function confirmationPromise() {
 }
 
 $('a.delete-link').click(function () {
+    
     var ele = $(this);
     var href = $(this).attr('href');
     confirmationPromise().then(function () {
