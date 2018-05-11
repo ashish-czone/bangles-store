@@ -45,7 +45,7 @@
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
 
 @php
-    if(!config('APP_DEBUG'))
+    if(!config('app.debug'))
     \Debugbar::disable();
 @endphp
 
