@@ -1,4 +1,4 @@
-@extends('layouts.app', ['bodyClasses' => 'templateIndex notouch', 'meta_description' =>  $page->metafields_description])
+@extends('layouts.app', ['bodyClasses' => 'templatePage notouch', 'meta_description' =>  $page->metafields_description])
 @section('title')
     {{!empty($page->metafields_title)?$page->metafields_title:$page->title}}
 @endsection
@@ -7,17 +7,17 @@
         <div id="content-wrapper">
             <!-- Content -->
             <div id="content" class="clearfix">
-                <div id="breadcrumb" class="breadcrumb">
-                    <div itemprop="breadcrumb" class="container">
-                        <div class="row">
-                            <div class="col-md-24">
-                                <a href="#" class="homepage-link" title="Back to the frontpage">Home</a>
-                                <span>/</span>
-                                <span class="page-title">About Us</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+                {!! \Czone\Theme\ThemeHelper::breadcrumbs([
+                        [
+                            'title' =>  'Home',
+                            'href'  =>  route('home')
+                        ],
+                        [
+                            'title' =>$page->title,
+                            'href'  =>  '#'
+                        ]
+                ]) !!}
 
                 <section class="content">
                     <div class="container">
