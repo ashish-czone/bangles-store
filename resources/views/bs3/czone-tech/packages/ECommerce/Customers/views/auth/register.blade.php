@@ -8,17 +8,16 @@
             <!-- Content -->
             <div id="content" class="clearfix">
 
-                <div id="breadcrumb" class="breadcrumb">
-                    <div itemprop="breadcrumb" class="container">
-                        <div class="row">
-                            <div class="col-md-24">
-                                <a href="{{route('home')}}" class="homepage-link" title="Back to the frontpage">Home</a>
-                                <span>/</span>
-                                <span class="page-title">Create Account</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {!! \Czone\Theme\ThemeHelper::breadcrumbs([
+                       [
+                           'title' =>  'Home',
+                           'href'  =>  route('home')
+                       ],
+                       [
+                           'title' => 'Create Account',
+                           'href'  =>  '#'
+                       ]
+               ]) !!}
 
                 <section class="content">
                     <div class="container">
@@ -58,6 +57,9 @@
                                         <li class="clearfix"></li>
                                         <li class="unpadding-top action-last">
                                             <button class="btn" type="submit">Create an Account</button>
+                                        </li>
+                                        <li>
+                                            <a class="action" href="{{route('customer.login')}}">Return to login?</a>
                                         </li>
                                     </ul>
                                 {!! BsForm::close() !!}

@@ -7,17 +7,16 @@
     <div id="content-wrapper">
         <!-- Content -->
         <div id="content" class="clearfix">
-            <div id="breadcrumb" class="breadcrumb">
-                <div itemprop="breadcrumb" class="container">
-                    <div class="row">
-                        <div class="col-md-24">
-                            <a href="./index.html" class="homepage-link" title="Back to the frontpage">Home</a>
-                            <span>/</span>
-                            <span class="page-title">My Account</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {!! \Czone\Theme\ThemeHelper::breadcrumbs([
+                       [
+                           'title' =>  'Home',
+                           'href'  =>  route('home')
+                       ],
+                       [
+                           'title' => 'My Account',
+                           'href'  =>  '#'
+                       ]
+               ]) !!}
 
             <section class="content">
                 <div class="container">

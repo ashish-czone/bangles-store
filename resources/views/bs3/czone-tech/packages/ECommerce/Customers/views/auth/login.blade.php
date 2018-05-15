@@ -7,17 +7,16 @@
     <div id="content-wrapper">
         <!-- Content -->
         <div id="content" class="clearfix">
-            <div id="breadcrumb" class="breadcrumb">
-                <div itemprop="breadcrumb" class="container">
-                    <div class="row">
-                        <div class="col-md-24">
-                            <a href="./index.html" class="homepage-link" title="Back to the frontpage">Home</a>
-                            <span>/</span>
-                            <span class="page-title">Login</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {!! \Czone\Theme\ThemeHelper::breadcrumbs([
+                      [
+                          'title' =>  'Home',
+                          'href'  =>  route('home')
+                      ],
+                      [
+                          'title' => 'Login',
+                          'href'  =>  '#'
+                      ]
+              ]) !!}
 
             <section class="content">
                 <div class="container">
@@ -71,47 +70,15 @@
                                                             <button class="btn" type="submit">Login</button>
                                                         </li>
                                                         <li>
-                                                            <a class="action" href="{{route('customer.forgotPasswordForm')}}" {{--onclick="showRecoverPasswordForm()"--}}>Forgot your password?</a>
+                                                            <a class="action" href="{{route('customer.forgotPasswordForm')}}">Forgot your password?</a>
                                                         </li>
                                                         <li>
-                                                            or <a class="return" href="{{route('home')}}">Return to store</a>
+                                                            or <a class="return" href="{{route('customer.register')}}">Create Account</a>
                                                         </li>
                                                     </ul>
                                                 </li>
                                             </ul>
                                         {{BsForm::close()}}
-                                    </div>
-
-                                    <!-- Password Recovery -->
-                                    <div id="recover-password" style="display: none;">
-                                        <div class="checkout-title">
-                                            <span class="general-title">Reset Password</span>
-                                            <span class="line"></span>
-                                        </div>
-                                        <p class="note">
-                                            We will send you an email to reset your password.
-                                        </p>
-                                        <form method="post" action="/account/recover" accept-charset="UTF-8">
-                                            <input type="hidden" value="recover_customer_password" name="form_type"><input type="hidden" name="utf8" value="✓">
-                                            <ul id="recover-form" class="list-unstyled clearfix">
-                                                <li class="clearfix"></li>
-                                                <li id="recover_email" class="col-md-21">
-                                                    <label class="control-label">Email Address <span class="req">*</span></label>
-                                                    <input type="email" value="" name="email" id="recover-email" class="form-control">
-                                                </li>
-                                                <li class="col-md-21 unpadding-top">
-                                                    <ul class="login-wrapper list-unstyled">
-                                                        <li>
-                                                            <a class="action" href="javascript:;" onclick="hideRecoverPasswordForm()">Return to login?</a>
-                                                            or <a class="return" href="./index.html">Return to store</a>
-                                                        </li>
-                                                        <li>
-                                                            <button class="btn btn-1" type="submit">Submit</button>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </form>
                                     </div>
 
                                 </div>

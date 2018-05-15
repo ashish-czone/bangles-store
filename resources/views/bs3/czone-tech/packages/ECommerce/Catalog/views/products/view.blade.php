@@ -8,19 +8,29 @@
         <!-- Content -->
         <div id="content" class="clearfix">
             <!-------BREADCRUMB------->
-            <div id="breadcrumb" class="breadcrumb">
-                <div itemprop="breadcrumb" class="container">
-                    <div class="row">
-                        <div class="col-md-24">
-                            <a href="./index.html" class="homepage-link" title="Back to the frontpage">Home</a>
-                            <span>/</span>
-                            <a href="./collection.html" title="">Bracelets</a>
-                            <span>/</span>
-                            <span class="page-title">Donec condime fermentum</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
+        {!! \Czone\Theme\ThemeHelper::breadcrumbs(!$product->categories->isEmpty()?[
+                   [
+                       'title' =>  'Home',
+                       'href'  =>  route('home')
+                   ],
+                   [
+                       'title' => 'Catalog',
+                       'href'  =>  route('category.view', ['category' => $product->categories[0]->slug])
+                   ],
+                   [
+                        'title' =>  $product->title,
+                        'href'  =>  '#'
+                   ]
+           ]:[
+                   [
+                       'title' =>  'Home',
+                       'href'  =>  route('home')
+                   ],
+                   [
+                        'title' =>  $product->title,
+                        'href'  =>  '#'
+                   ]]) !!}
             <!-------BREADCRUMB------->
 
             <section class="content">
@@ -181,7 +191,7 @@
                                                         <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                     </div>
                                                 </div>
-                                                <ul id="tabs_detail" class="tabs-panel-detail hidden-xs hidden-sm">
+                                                {{--<ul id="tabs_detail" class="tabs-panel-detail hidden-xs hidden-sm">
                                                     <li class="first">
                                                         <h5><a href="#pop-one" class="fancybox">Measurements &amp; Specs</a></h5>
                                                     </li>
@@ -208,7 +218,7 @@
                                                 </div>
                                                 <div id="pop-three" style="display: none;">
                                                     <img src="{{ asset( theme_url('images/demo_870x580.png'))}}" alt="">
-                                                </div>
+                                                </div>--}}
                                             </div>
                                         </div>
                                     </div>
