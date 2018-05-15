@@ -36,7 +36,8 @@
                             </div>
 
                                 <div id="quick-shop-price-container" class="detail-price">
-                                    <span class="price_sale">{{config('catalog.currency_symbol')}} @{{ product.price }}</span><span class="dash">/</span><del class="price_compare">{{config('catalog.currency_symbol')}} @{{product.compare_at_price}} </del>
+                                    <span class="price_sale">{{config('catalog.currency_symbol')}} @{{ product.price }}</span><span class="dash">/</span>
+                                    <del v-if="product.compare_at_price" class="price_compare">{{config('catalog.currency_symbol')}} @{{product.compare_at_price}} </del>
                                 </div>
                                 <div class="quantity-wrapper clearfix">
                                     <label class="wrapper-title">Quantity</label>
