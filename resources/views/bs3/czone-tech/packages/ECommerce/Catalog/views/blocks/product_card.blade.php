@@ -3,8 +3,10 @@
         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
             <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:null)}}" class="img-responsive" alt="Curabitur cursus dignis">
             <span class="sale_banner">
-														<span class="sale_text">Sale</span>
-														</span>
+                @if($product->compare_at_price)
+				    <span class="sale_text">Sale</span>
+                @endif
+			</span>
         </a>
         <div class="hbw">
             <span class="hoverBorderWrapper"></span>

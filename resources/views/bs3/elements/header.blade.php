@@ -134,92 +134,17 @@
                                         </a>
                                     </li>
                                     <li class="dropdown mega-menu">
-                                        <a href="./collection.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
+                                        <a href="#" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
                                             <span>Collections</span>
                                             <i class="fa fa-caret-down"></i>
                                             <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
                                             <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
                                         </a>
                                         <div class="megamenu-container megamenu-container-1 dropdown-menu banner-bottom mega-col-4" style="">
-                                            <ul class="sub-mega-menu">
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Collection Links</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Dolorem Sed </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Proident Nulla </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Phasellus Leo <span class="megamenu-label hot-label">Hot</span>
-                                                            </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Tristique Amet <span class="megamenu-label feature-label">Featured</span>
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Collection Links</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Dolorem Sed </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Proident Nulla <span class="megamenu-label new-label">New</span>
-                                                            </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Phasellus Leo </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Tristique Amet </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Collection Links</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Dolorem Sed </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Proident Nulla </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Phasellus Leo <span class="megamenu-label sale-label">Sale</span>
-                                                            </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Tristique Amet </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Collection Links</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Dolorem Sed <span class="megamenu-label new-label">New</span>
-                                                            </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="#">Proident Nulla </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./product.html">Phasellus Leo </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega last">
-                                                            <a href="./product.html">Tristique Amet <span class="megamenu-label hot-label">Hot</span>
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
+                                            @include('elements.topmenu')
                                         </div>
                                     </li>
-                                    <li class="dropdown mega-menu">
+                                   {{-- <li class="dropdown mega-menu">
                                         <a href="./collection.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
                                             <span>Pages</span>
                                             <i class="fa fa-caret-down"></i>
@@ -312,7 +237,7 @@
                                             <li class=""><a tabindex="-1" href="./article-left.html"> Post - left sidebar</a></li>
                                             <li class="last"><a tabindex="-1" href="./article-right.html">Post - right sidebar</a></li>
                                         </ul>
-                                    </li>
+                                    </li>--}}
                                     <li class="nav-item">
                                         <a href="{{route('contactUsForm.view')}}">
                                             <span>Contact</span>

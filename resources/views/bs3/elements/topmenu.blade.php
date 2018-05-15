@@ -1,50 +1,20 @@
-<nav class="navbar navbar-default navbar-fixed-top">
-    <div class="container">
-        <!-- Brand and toggle get grouped for better mobile display -->
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="{{route('home')}}">E-STORE</a>
-        </div>
+@php
+    $_categories = \Czone\ECommerce\Catalog\Models\ProductCategory::where('level', 0)->with('children')->orderBy('title')->get();
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <div class="collapse navbar-collapse" id="navbar-collapse-1">
-            @component('catalog::blocks.categories_menu')
-            @endcomponent
-            <ul class="nav navbar-nav navbar-right">
-                @guest
-                <li><a href="{{route('customer.register')}}">Register</a></li>
-                <li><a href="{{route('customer.login')}}">Login</a></li>
-                @else
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Welcome {{Auth::user()->name}}<span class="caret"></span></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{route('customer.edit')}}">My Account</a></li>
-                        <li><a href="{{route('watches.index')}}">My Wishlist</a></li>
-                        <li><a href="#">My Orders</a></li>
-                        <li role="separator" class="divider"></li>
-                        <li><a href="{{route('customer.logout')}}">Logout</a></li>
-                    </ul>
-                </li>
-                @endguest
-                <li>
-
-                    @component('cart::blocks.cart')
-                        @endcomponent
-                       
-                </li>
-
-            </ul>
-            <form class="navbar-form navbar-right">
-                <div class="form-group search-control">
-                    <input type="text" class="form-control" placeholder="Search">
-                    <div class="search-control-search-icon" onclick="this.form.submit();"><i class="fa fa-search"></i></div>
-                </div>
-            </form>
-        </div><!-- /.navbar-collapse -->
-    </div><!-- /.container-fluid -->
-</nav>
+@endphp
+@if(!$_categories->isEmpty())
+        <ul class="sub-mega-menu">
+            @foreach($_categories as $category)
+            <li>
+                <ul>
+                    <li class="list-title"><a href="{{route('category.view', ['category' => $category->slug])}}">{{$category->title}}</a></li>
+                    @foreach($category->children as $child)
+                    <li class="list-unstyled li-sub-mega">
+                        <a href="{{route('category.view', ['category' => $child->slug])}}">{{$child->title}}</a>
+                    </li>
+                    @endforeach
+                </ul>
+            </li>
+            @endforeach
+        </ul>
+@endif

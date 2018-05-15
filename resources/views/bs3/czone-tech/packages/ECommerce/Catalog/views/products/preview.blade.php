@@ -1,5 +1,4 @@
-
-                <div class="quick-shop-modal-bg" style="display: none;">
+    <div class="quick-shop-modal-bg" style="display: none;">
                 </div>
                 <div class="row" id="product-overview-modal-{{$product->id}}">
                     <div class="col-md-12 product-image">
@@ -82,8 +81,8 @@
                                                                     {{--<div class="tooltip">
                                                                         {{$attributeValue->title}}
                                                                     </div>--}}
-                                                                    <input id="swatch-{{$index}}-{{$attributeValue->title}}-{{$index}}" name="attribute_values[{{$attr->id}}]" data-variants="@json($attributeValue->variants->pluck('id'))" value="{{$attributeValue->id}}" onchange="updateVariant(this)" type="radio">
-                                                                    <label for="swatch-{{$index}}-{{$attributeValue->title}}-{{$index}}" data-attribute="{{$attr->id}}" data-variants="@json($attributeValue->variants->pluck('id'))" onclick="activateOptions(this, {{$attributeValue->id}})">
+                                                                    <input id="swatch-{{$attributeValue->id}}-{{$attributeValue->title}}-{{$index}}" name="attribute_values[{{$attr->id}}]" data-variants="@json($attributeValue->variants->pluck('id'))" value="{{$attributeValue->id}}" onchange="updateVariant(this)" type="radio">
+                                                                    <label for="swatch-{{$attributeValue->id}}-{{$attributeValue->title}}-{{$index}}" data-attribute="{{$attr->id}}" data-variants="@json($attributeValue->variants->pluck('id'))" onclick="activateOptions(this, {{$attributeValue->id}})">
                                                                         {{$attributeValue->title}}<img class="crossed-out" src="{{ asset( theme_url('images/soldout.png'))}}" alt="">
                                                                     </label>
                                                                 </div>
