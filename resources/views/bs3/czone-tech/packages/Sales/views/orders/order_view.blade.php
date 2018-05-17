@@ -1,0 +1,101 @@
+@extends('layouts.app', [['bodyClasses' => 'templateIndex notouch']])
+@section('title')
+    {{'Order '.$model->id.' Details'}}
+@endsection
+@section('content')
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="row">
+                <h1>Order #{{$model->id}}</h1>
+                <div class="col-md-9">
+
+                    <p><button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button></p>
+                    <p><a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a></p>
+                    <p>{{$model->created_at}}</p>
+                    <table class="table table-bordered table-responsive">
+                        <thead>
+                        <tr>
+                            <th></th>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Price</th>
+                            <th class="text-right">Quantity</th>
+                            <th class="text-right">Sub Total</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @if($model->items)
+                            @php $totalTax = 0.0; @endphp
+                            @foreach($model->items as $item)
+                                @php
+                                $totalTax += $item->tax_amount;
+                                // shows total tax with total amount
+                                @endphp
+                                <tr>
+                                    <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]:null)}}" /></td>
+                                    <td>
+                                        <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->orderable->title}}</a>
+
+                                    </td>
+                                    <td>{{$item->orderable->sku}}</td>
+                                    <td><span class="money">{{config('catalog.currency_symbol')}} {{$item->price}}</span></td>
+                                    <td class="text-right">{{$item->quantity}}</td>
+                                    <td class="text-right"><span class="money">{{$item->price*$item->quantity}}</span></td>
+                                </tr>
+                            @endforeach
+                        @endif
+                        </tbody>
+
+                        <tfoot>
+                        {{--<tr>
+                            <td colspan="4">Subtotal</td>
+                            <td class="text-right"><span class="money">$963.20</span></td>
+                        </tr>
+
+
+
+
+                        <tr>
+                            <td colspan="4">Shipping (Free Shipping Above)</td>
+                            <td class="text-right"><span class="money">$0.00</span></td>
+                        </tr>
+
+
+
+                        <tr>
+                            <td colspan="4">Tax (CGST 12.5%)</td>
+                            <td class="text-right"><span class="money">$120.40</span></td>
+                        </tr>--}}
+
+                        <tr>
+                            <td colspan="5">Taxes</td>
+                            <td class="text-right">{{config('catalog.currency_symbol')}} {{$totalTax}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5"><strong>Total</strong></td>
+                            <td class="text-right"><strong><span class="money">{{config('catalog.currency_symbol')}} {{$model->total_amount+$totalTax}}</span> </strong></td>
+                        </tr>
+
+                        </tfoot>
+                    </table>
+                    @if($model->notes)<p>Special instructions for seller: {{$model->notes}}</p>@endif
+                    @if($model->status  !=  \Czone\Sales\Models\Order::STATUS_CANCELED)
+                        <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel</a>
+                    @endif
+                </div>
+                <div class="col-md-3">
+                    <h3>Billing Address</h3>
+                    <h4>{{$model->customer->name}}</h4>
+                    <p class="bold">Payment Status: {{$model->payment_status}}</p>
+                    <p>{!! $model->shippingAddress->formatted_address !!}</p>
+                    <br/>
+                    <h3>Shipping Address</h3>
+                    <h4>{{$model->customer->name}}</h4>
+                    <p class="bold">Fulfillment Status: {{$model->fulfillment_status}}</p>
+                    <p>{!! $model->billingAddress->formatted_address !!}</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+@endsection
