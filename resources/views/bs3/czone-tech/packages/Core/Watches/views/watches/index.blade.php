@@ -27,6 +27,7 @@
                         <div id="col-main" class="col-md-24 clearfix">
                             <div class="page page-wishlist">
                                 <div class="table-cart">
+                                    <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
                                     <div class="wrap-table">
                                         <table class="cart-items haft-border">
                                             <thead>

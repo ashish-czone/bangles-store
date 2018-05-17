@@ -9,7 +9,7 @@
                 <h1>Order #{{$model->id}}</h1>
                 <div class="col-md-9">
 
-                    <p><button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button></p>
+                    <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
                     <p><a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a></p>
                     <p>{{$model->created_at}}</p>
                     <table class="table table-bordered table-responsive">
@@ -79,8 +79,13 @@
                         </tfoot>
                     </table>
                     @if($model->notes)<p>Special instructions for seller: {{$model->notes}}</p>@endif
+
                     @if($model->status  !=  \Czone\Sales\Models\Order::STATUS_CANCELED)
                         <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel</a>
+                    @endif
+
+                    @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_CANCELED)
+                        <span>Canceled</span>
                     @endif
                 </div>
                 <div class="col-md-3">
