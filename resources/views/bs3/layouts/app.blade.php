@@ -26,9 +26,7 @@
 
     <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
-    <script>
-        jQuery.fn.bstooltip = jQuery.fn.tooltip;
-    </script>
+
     <script src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
