@@ -178,8 +178,11 @@
                                                             </div>
 
                                                             <div class="others-bottom clearfix">
-                                                                <button id="add-to-cart" class="btn btn-1" data-parent=".product-information" data-attribute-count="{{$product->attrs->count()}}" type="button" name="add" onClick="addToCart(event, this, '{{route('cart.add')}}')">Add to Cart<i class="fa fa-spinner hidden"></i></button>
+                                                                <button id="add-to-cart" class="btn btn-1" data-parent=".product-information" data-attribute-count="{{$product->attrs->count()}}" type="button" name="add" onClick="addToCart(event, this, '{{route('cart.add')}}')">Add to Cart<i class="fa fa-spin fa-spinner hidden"></i></button>
                                                             </div>
+
+                                                            <p id="add-to-cart-success" class="text-success hidden">Item added successfully</p>
+                                                            <p id="add-to-cart-failed" class="hidden text-danger">Error occured</p>
 
                                                         </div>
                                                     {!! BsForm::close() !!}
@@ -278,13 +281,19 @@
     }
 
     function addToCart(evt, ele, url) {
+        $('#add-to-cart-success').addClass('hidden')
+        $('#add-to-cart-failed').addClass('hidden')
         //Check validation
         if(validate()){
             $(ele).find('fa-spinner').removeClass('hidden');
             $.post(url, $(ele).closest('form').serialize(), function (data) {
                 $(ele).find('fa-spinner').addClass('hidden');
                 Vue.EventBus.$emit('cart_changed', data);
-            })
+                $('#add-to-cart-success').removeClass('hidden')
+            }).fail(error)
+            {
+                $('#add-to-cart-failed').removeClass('hidden')
+            }
             evt.preventDefault();
         }
 
