@@ -44,11 +44,6 @@
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
 
-@php
-    if(!config('app.debug'))
-    \Debugbar::disable();
-@endphp
-
 @include('elements.header')
 
 <div>
