@@ -55,7 +55,7 @@
                 </table>
                 <hr/>
                 <div id="tracking-details" class="row">
-                    <h4>TRACKING INFORMATION (OPTIONAL)123</h4>
+                    <h4>TRACKING INFORMATION (OPTIONAL)</h4>
                     <div class="col-md-6">
                         {!! BsForm::text('shipments[tracking_number]', 'Tracking number', null) !!}
 
