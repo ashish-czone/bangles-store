@@ -2,7 +2,8 @@
 <div id="widget-newsletter">
     <div class="container">
         <div class="newsletter col-md-24">
-            <form action="{{route('newsletters.subscribe')}}" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" target="_blank" onsubmit="submitSubscribeForm(event, this)">
+            <form action="{{route('newsletters.subscribe')}}" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" target="_blank" onsubmit="submitSubscribeForm(event, this, 'success-message', 'failure-message')">
+                {{-- on submit method is written in include.js which is globaly included --}}
                 <input type="hidden" name="_token" value="{{csrf_token()}}">
                 <div class="text-success hidden" id="success-message">Thank you for subscribing.</div>
                 <div class="text-danger hidden" id="failure-message"></div>
@@ -16,28 +17,3 @@
     </div>
 </div>
 
-@push('script')
-<script>
-    function submitSubscribeForm(evt, form) {
-        $('#failure-message').text('')
-        $('#success-message').addClass('hidden')
-
-        $.post($(form).attr('action'), $(form).serialize(), function (data) {
-            $(form).find('#success-message').removeClass('hidden');
-        }).fail(function(error){
-
-            //console.log(error)
-            if(error.status===422)
-            {
-                $('#failure-message')
-                        .removeClass('hidden')
-                        .text(JSON.parse(error.responseText).errors.email[0])
-            }
-
-        })
-        evt.preventDefault();
-    }
-
-    //# sourceURL=subscription_form.js
-</script>
-@endpush

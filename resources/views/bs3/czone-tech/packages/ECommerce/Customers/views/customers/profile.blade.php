@@ -74,6 +74,9 @@
                                             <th class="date">
                                                 Date
                                             </th>
+                                            <th class="status">
+                                                Order Status
+                                            </th>
                                             <th class="payment_status">
                                                 Payment Status
                                             </th>
@@ -89,10 +92,13 @@
                                         @foreach($user->orders as $order)
                                             <tr class="odd ">
                                             <td>
-                                                <a href="#" title="">#{{$order->id}}</a>
+                                                <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
                                             </td>
                                             <td>
                                                 <span class="note">{{$order->created_at}}</span>
+                                            </td>
+                                            <td>
+                                                <span class="note">{{$order->status}}</span>
                                             </td>
                                             <td>
                                                 <span class="status_authorized">{{$order->payment_status}}</span>

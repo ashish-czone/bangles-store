@@ -8,7 +8,7 @@
                 <div id="content" class="clearfix">
                     <section class="content">
                         <div id="col-main" class="clearfix">
-                            {!! view('catalog::blocks.collections_slider') !!}
+                            {{--{!! view('catalog::blocks.collections_slider') !!}--}}
 
                             {!! block(\Czone\ECommerce\Catalog\Widgets\LatestProductsWidget::class, 'display', ['options' => ['limit' => 6]]) !!}
                             {!! view('theme::home_banner') !!}

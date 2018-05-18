@@ -24,7 +24,9 @@
         <div class="product-content-right">
             <div class="product-price">
                 <span class="price_sale">{{config('catalog.currency_symbol')}} {!! $product->price !!}</span>
-                <del class="price_compare">{{config('catalog.currency_symbol')}} {!! $product->compare_at_price !!}</del>
+                @if($product->compare_at_price)
+                    <del class="price_compare">{{config('catalog.currency_symbol')}} {!! $product->compare_at_price !!}</del>
+                @endif
             </div>
         </div>
         <div class="list-mode-description">
