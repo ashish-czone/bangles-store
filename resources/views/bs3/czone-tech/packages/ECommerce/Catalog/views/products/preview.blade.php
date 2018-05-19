@@ -7,7 +7,7 @@
                                 <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt=""/>
                             </a>
 
-                            <div id="gallery_main_qs" class="product-image-thumb">
+                            <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">
                                 @foreach($product->images as $image)
                                 <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{$image->file}}" data-zoom-image="{{$image->file}}">
                                     <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$product->title}}"/>
@@ -109,118 +109,145 @@
                     </div>
                 </div>
                 <script>
+                        var vm = new Vue({
+                            el: '#product-overview-modal-{{$product->id}}',
 
-                    var vm = new Vue({
-                        el: '#product-overview-modal-{{$product->id}}',
+                            data:{
+                                product: @json(count($product->variants) > 0?$product->variants[0]:$product),
+                                variants: @json(count($product->variants) > 0?$product->variants:[]),
+                            },
 
-                        data:{
-                            product: @json(count($product->variants) > 0?$product->variants[0]:$product),
-                            variants: @json(count($product->variants) > 0?$product->variants:[]),
-                        },
+                            methods:{
 
-                        methods:{
+                                setVariantById(variantId){
+                                    this.product = _.find(this.variants, function (variant) {
+                                        return variant.id === variantId;
+                                    })
 
-                            setVariantById(variantId){
-                                this.product = _.find(this.variants, function (variant) {
-                                    return variant.id === variantId;
-                                })
-
-                            }
-                        }
-                    });
-
-                    function validate() {
-                        let passed = true;
-                        $.each($("*[data-identifier=variant-option]"), function () {
-                            if(!$(this).find('input[type=radio]:checked').length){
-                                $(this).find('[data-id=error-message]').removeClass('hidden');
-                                passed = false;
-                                return false;
-                            }else{
-                                $(this).find('[data-id=error-message]').addClass('hidden');
-                            }
-                        })
-                        return passed;
-                    }
-
-                    function addToCart(evt, ele, url) {
-                        //Check validation
-                        $('#success, #failed').addClass('hidden')
-                        if(validate()){
-                            $(ele).find('fa-spinner').removeClass('hidden');
-                            $.post(url, $(ele).closest('form').serialize(), function (data) {
-                                $(ele).find('fa-spinner').addClass('hidden');
-                                Vue.EventBus.$emit('cart_changed', data);
-                                $('#success').removeClass('hidden')
-                            }).fail(function(error){
-                                $('#failed').removeClass('hidden')
-                            })
-                            evt.preventDefault();
-                        }
-
-                    }
-
-                    function updateVariant(radio) {
-                        $(radio).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
-                        let attrCount = {{count($product->attrs)}};
-                        let checkedAttrs = $("input[type=radio]:checked");
-                        if(checkedAttrs.length === attrCount){
-                            let variants = _.reduce(checkedAttrs, function (variants, ele) {
-                                if(!variants){
-                                    return $(ele).data('variants');
-                                }else{
-                                    return _.intersection(variants, $(ele).data('variants'));
                                 }
-
-                            }, null);
-                            vm.setVariantById(variants[0]);
-                        }
-                    }
-
-                    function activateOptions(ele) {
-                        var variants = $(ele).data('variants');
-                        $('*[data-attribute='+$(ele).data('attribute')+']').removeClass('active');
-                        $('*[data-attribute!='+$(ele).data('attribute')+'][data-variants]').each(function () {
-                            if(_.intersection($(this).data('variants'), variants).length > 0){
-                                $(this).removeClass('disabled');
-                            }else{
-                                $(this).removeClass('active').addClass('disabled');
                             }
-                        })
-                        $(ele).removeClass('disabled').addClass('active');
-                        if($('#add_to_cart_btn').data('attributeCount') === $('.active.btn-attribute-value').length){
-                            //$('#add_to_cart_btn').removeAttr('disabled');
-                        }else{
-                            //$('#add_to_cart_btn').attr('disabled', true);
+                        });
+
+                        var context = $('#product-overview-modal-{{$product->id}}');
+
+                        function validate() {
+                            let passed = true;
+                            $.each(context.find("*[data-identifier=variant-option]"), function () {
+                                if(!$(this).find('input[type=radio]:checked').length){
+                                    $(this).find('[data-id=error-message]').removeClass('hidden');
+                                    passed = false;
+                                    return false;
+                                }else{
+                                    $(this).find('[data-id=error-message]').addClass('hidden');
+                                }
+                            })
+                            return passed;
+                        }
+
+                        function addToCart(evt, ele, url) {
+                            //Check validation
+                            context.find('#success, #failed').addClass('hidden');
+                            if(validate()){
+                                $(ele).find('fa-spinner').removeClass('hidden');
+                                $.post(url, $(ele).closest('form').serialize(), function (data) {
+                                    $(ele).find('fa-spinner').addClass('hidden');
+                                    Vue.EventBus.$emit('cart_changed', data);
+                                    context.find('#success').removeClass('hidden')
+                                }).fail(function(error){
+                                    context.find('#failed').removeClass('hidden')
+                                })
+                                evt.preventDefault();
+                            }
+
+                        }
+
+                        function updateVariant(radio) {
+                            $(radio).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
+                            let attrCount = {{count($product->attrs)}};
+                            let checkedAttrs = context.find("input[type=radio]:checked");
+                            if(checkedAttrs.length === attrCount){
+                                let variants = _.reduce(checkedAttrs, function (variants, ele) {
+                                    if(!variants){
+                                        return $(ele).data('variants');
+                                    }else{
+                                        return _.intersection(variants, $(ele).data('variants'));
+                                    }
+
+                                }, null);
+                                vm.setVariantById(variants[0]);
+                            }
+                        }
+
+                        function activateOptions(ele) {
+                            var variants = $(ele).data('variants');
+                            context.find('*[data-attribute='+$(ele).data('attribute')+']').removeClass('active');
+                            context.find('*[data-attribute!='+$(ele).data('attribute')+'][data-variants]').each(function () {
+                                if(_.intersection($(this).data('variants'), variants).length > 0){
+                                    $(this).removeClass('disabled');
+                                }else{
+                                    $(this).removeClass('active').addClass('disabled');
+                                }
+                            })
+                            $(ele).removeClass('disabled').addClass('active');
+                            if(context.find('#add_to_cart_btn').data('attributeCount') === context.find('.active.btn-attribute-value').length){
+                                //$('#add_to_cart_btn').removeAttr('disabled');
+                            }else{
+                                //$('#add_to_cart_btn').attr('disabled', true);
+                            }
+
+
                         }
 
 
-                    }
-
-
-                    function updateBigImage(e) {
-                        $('#big-image').attr('src', $(e).attr('data-big-image'));
-                        $('#big-image').attr('data-zoom-image', $(e).attr('data-big-image'));
-                        let currentIndex = $(e).closest('.slick-slide').data('slickIndex');
-                        let gallery = $('#image-gallery');
-                        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex + 1) + '][aria-hidden=\'true\']').length) {
-                            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') + 1);
+                        function updateBigImage(e) {
+                            context.find('#big-image').attr('src', $(e).attr('data-big-image'));
+                            context.find('#big-image').attr('data-zoom-image', $(e).attr('data-big-image'));
+                            let currentIndex = $(e).closest('.slick-slide').data('slickIndex');
+                            let gallery = context.find('#image-gallery');
+                            if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex + 1) + '][aria-hidden=\'true\']').length) {
+                                gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') + 1);
+                            }
+                            if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex - 1) + '][aria-hidden=\'true\']').length) {
+                                gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') - 1);
+                            }
                         }
-                        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex - 1) + '][aria-hidden=\'true\']').length) {
-                            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') - 1);
+
+                        function updateMainImage(ele)
+                        {
+                            var image = $(ele).data('image')
+                            context.find('.main-image img').attr('src', image)
+
+                            //console.log(ele)
                         }
-                    }
-
-                    function updateMainImage(ele)
-                    {
-                        var image = $(ele).data('image')
-                        $('.main-image img').attr('src', image)
-
-                        //console.log(ele)
-                    }
 
 // below code is from theme provided js function to handle slider
-                    handleCarousel();
+                        /* Handle Moreview in Quickview */
+                        var gallerySelector = '#gallery_main_qs_{{$product->id}}';
+
+                        if($(gallerySelector).length){
+                            imagesLoaded(gallerySelector, function() {
+                                $(gallerySelector).owlCarousel({
+                                    navigation : true,
+                                    pagination: false,
+                                    autoPlay: true,
+                                    stopOnHover: true,
+                                    items: 4,
+                                    itemsDesktop : [1199,4],
+                                    itemsDesktopSmall : [979,3],
+                                    itemsTablet: [768,3],
+                                    itemsTabletSmall: [540,2],
+                                    itemsMobile : [360,1],
+                                    scrollPerPage: true,
+                                    navigationText: ['<span class="btooltip" title="Previous"></span>', '<span class="btooltip" title="Next"></span>'],
+                                    afterInit: function(elem){
+                                        if(touch == false){
+                                            elem.find('.btooltip').tooltip();
+                                        }
+                                    }
+                                });
+                            });
+                        }
+
 
                     //# sourceURL=preview.js
                 </script>
