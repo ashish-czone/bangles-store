@@ -76,7 +76,7 @@
                                                         </div>
 
                                                         <div data-identifier="variant-option">
-                                                            <div data-id="error-message" class="text-danger m-b-5 hidden">Please select {{$attr->title}}</div>
+                                                            <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
                                                             @foreach($attr->attributeValues as $index => $attributeValue)
                                                                 <div data-value="green" class="swatch-element {{$attr->title}} {{$attributeValue->title}} available">
                                                                     {{--<div class="tooltip">
@@ -135,11 +135,11 @@
                             let passed = true;
                             $.each(context.find("*[data-identifier=variant-option]"), function () {
                                 if(!$(this).find('input[type=radio]:checked').length){
-                                    $(this).find('[data-id=error-message]').removeClass('hidden');
+                                    $(this).find('[data-id=error-message]').show();
                                     passed = false;
                                     return false;
                                 }else{
-                                    $(this).find('[data-id=error-message]').addClass('hidden');
+                                    $(this).find('[data-id=error-message]').hide();
                                 }
                             })
                             return passed;
@@ -187,6 +187,7 @@
                                     $(this).removeClass('disabled');
                                 }else{
                                     $(this).removeClass('active').addClass('disabled');
+                                    $(this).removeAttr('checked');
                                 }
                             })
                             $(ele).removeClass('disabled').addClass('active');
