@@ -152,8 +152,19 @@
                                             <span>Home</span>
                                         </a>
                                     </li>
-
                                     <li class="dropdown mega-menu">
+                                        <a href="#" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
+                                            <span>Collections</span>
+                                            <i class="fa fa-caret-down"></i>
+                                            <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
+                                            <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
+                                        </a>
+                                        <div class="megamenu-container megamenu-container-1 dropdown-menu banner-bottom mega-col-4" style="">
+                                            @include('elements.topmenu')
+                                        </div>
+                                    </li>
+
+                                    {{--<li class="dropdown mega-menu">
                                         <a href="./collection.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
                                             <span>Pages</span>
                                             <i class="fa fa-caret-down"></i>
@@ -246,7 +257,7 @@
                                             <li class=""><a tabindex="-1" href="./article-left.html"> Post - left sidebar</a></li>
                                             <li class="last"><a tabindex="-1" href="./article-right.html">Post - right sidebar</a></li>
                                         </ul>
-                                    </li>
+                                    </li>--}}
                                     <li class="nav-item">
                                         <a href="{{route('contactUsForm.view')}}">
                                             <span>Contact</span>
