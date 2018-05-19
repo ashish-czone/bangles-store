@@ -58,7 +58,7 @@
             }
     @endphp
     @if(count($stepsArray))
-        <div class="tag-group" id="coll-filter-3">
+        <div class="tag-group filter-price" id="coll-filter-3">
         <p class="title">
             Price
         </p>
@@ -76,7 +76,7 @@
 </div>
 </div>
 
-@if(!$vendors->isEmpty())
+{{--@if(!$vendors->isEmpty())
 <div class="sb-wrapper left-sample-block">
     <h6 class="sb-title">Product Vendors</h6>
     <ul class="list-unstyled sb-content list-styled">
@@ -101,7 +101,7 @@
         </li>
     </ul>
 </div>
-@endif
+@endif--}}
 {!! BsForm::close() !!}
 @push('style')
 <style>
@@ -163,6 +163,29 @@
         border-color: #1e1e1e;
     }
 
+    .filter-price .checkbox input[type=checkbox]{
+        display: none;
+    }
+
+    .filter-price .checkbox label{
+        display: flex;
+        align-items: center;
+    }
+
+    .filter-price .checkbox label:after {
+        display: inline-block;
+        position: absolute;
+        left: 0;
+        content: " ";
+        border: 2px solid #cccccc;
+        width: 16px;
+        height: 16px;
+        background-color: white;
+    }
+
+    .filter-price  .checkbox label:hover:after, .filter-price  .checkbox input:checked + label:after {
+        background-color: #666666;
+    }
 
 </style>
 @endpush
