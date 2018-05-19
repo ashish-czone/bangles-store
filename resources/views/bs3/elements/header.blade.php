@@ -26,7 +26,7 @@
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login"]) !!}
+                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login_form"]) !!}
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li id="errors-pane" class="clearfix text-danger">
@@ -378,7 +378,7 @@
 
             function login()
             {
-                var form = $('#customer_login')
+                var form = $('#customer_login_form')
 
                 $.post(form[0].action, form.serialize())
                         .done(function(data){

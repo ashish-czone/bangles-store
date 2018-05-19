@@ -7,7 +7,7 @@
             @foreach($_categories as $category)
             <li>
                 <ul>
-                    <li class="list-title"><a href="{{route('category.view', ['category' => $category->slug])}}">{{$category->title}}</a></li>
+                    <li style="cursor: pointer" onclick="window.location.href='{{route('category.view', ['category' => $category->slug])}}'" class="list-title">{{$category->title}}</li>
                     @foreach($category->children as $child)
                     <li class="list-unstyled li-sub-mega">
                         <a href="{{route('category.view', ['category' => $child->slug])}}">{{$child->title}}</a>

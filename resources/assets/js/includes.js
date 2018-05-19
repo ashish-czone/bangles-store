@@ -54,3 +54,25 @@ $(function ($) {
 function setLocation(url) {
     window.location.href = url;
 }
+
+
+// below code is getting used by subscribe form in popup and everywhere subscribe form is there
+function submitSubscribeForm(evt, form, successId, failureId) {
+    $('#'+failureId).text('')
+    $('#'+successId).addClass('hidden')
+
+    $.post($(form).attr('action'), $(form).serialize(), function (data) {
+        $(form).find('#'+successId).removeClass('hidden');
+    }).fail(function(error){
+
+        //console.log(error)
+        if(error.status===422)
+        {
+            $('#'+failureId)
+                .removeClass('hidden')
+                .text(JSON.parse(error.responseText).errors.email[0])
+        }
+
+    })
+    evt.preventDefault();
+}
