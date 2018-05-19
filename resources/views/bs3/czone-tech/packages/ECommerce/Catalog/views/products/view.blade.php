@@ -188,8 +188,7 @@
                                                     {!! BsForm::close() !!}
                                                     <div class="wls">
 
-                                                        @component('watches::elements.add_button', ['watchable' => $product, 'icon_class' => 'fa fa-heart'])
-                                                        @endcomponent
+                                                        <a class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
                                                         <span>|</span>
                                                         <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                     </div>

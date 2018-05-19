@@ -19,4 +19,5 @@
 .swatch.error p:first-child{margin-top:0;}
 .swatch.error p:last-child{margin-bottom:0;}
 .swatch.error code{font-family:monospace;}
+
 .swatch .swatch-element .disabled .crossed-out{display:block;}
