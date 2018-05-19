@@ -9,7 +9,7 @@
 
                             <div id="gallery_main_qs" class="product-image-thumb">
                                 @foreach($product->images as $image)
-                                <a class="image-thumb active" href="{{$image->file}}" data-image="{{$image->file}}" data-zoom-image="{{$image->file}}">
+                                <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{$image->file}}" data-zoom-image="{{$image->file}}">
                                     <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$product->title}}"/>
                                 </a>
                                 @endforeach
@@ -210,6 +210,17 @@
                             gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') - 1);
                         }
                     }
+
+                    function updateMainImage(ele)
+                    {
+                        var image = $(ele).data('image')
+                        $('.main-image img').attr('src', image)
+
+                        //console.log(ele)
+                    }
+
 // below code is from theme provided js function to handle slider
                     handleCarousel();
+
+                    //# sourceURL=preview.js
                 </script>
