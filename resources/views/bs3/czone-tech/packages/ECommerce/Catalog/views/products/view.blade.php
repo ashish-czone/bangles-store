@@ -351,7 +351,7 @@
     }
 
 
-    //# sourceURL=productDetials.js
+    //# sourceURL=productDetails.js
 </script>
 @endpush
 

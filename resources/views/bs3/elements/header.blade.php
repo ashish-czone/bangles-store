@@ -9,7 +9,7 @@
                 <ul class="text-right">
                     <li class="customer-links hidden-xs">
                         <ul id="accounts" class="list-inline">
-                            @auth
+                            @auth('customer')
                                 <li class="my-account">
                                     <a href="{{route('customer.edit')}}">My Account</a>
                                 </li>
@@ -17,7 +17,7 @@
                                     <a href="{{route('customer.logout')}}">Logout</a>
                                 </li>
                             @endauth
-                            @guest
+                            @guest('customer')
                                 <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
 								<a href="{{route('customer.login')}}">Login</a>
@@ -103,6 +103,24 @@
 											</span>
                                         </div>
                                     </li>
+                                    @auth('customer')
+                                    <li class="is-mobile-login">
+                                        <div class="btn-group">
+                                            <div class="dropdown-toggle" data-toggle="dropdown">
+                                                <i class="fa fa-user"></i>
+                                            </div>
+                                            <ul class="customer dropdown-menu">
+                                                <li class="my-account">
+                                                    <a href="{{route('customer.edit')}}">My Account</a>
+                                                </li>
+                                                <li class="my-account">
+                                                    <a href="{{route('customer.logout')}}">Logout</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    @endauth
+                                    @guest('customer')
                                     <li class="is-mobile-login">
                                         <div class="btn-group">
                                             <div class="dropdown-toggle" data-toggle="dropdown">
@@ -118,6 +136,7 @@
                                             </ul>
                                         </div>
                                     </li>
+                                    @endguest
                                     <li class="is-mobile-wl">
                                         <a href="#"><i class="fa fa-heart"></i></a>
                                     </li>
