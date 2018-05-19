@@ -133,12 +133,18 @@
 
                                     <div id="sandBox-wrapper" class="group-product-item row collection-full">
                                         <ul id="sandBox" class="list-unstyled">
-                                            @foreach($products as $product)
-                                            <li class="element first no_full_width" data-alpha="{{$product->title}}" data-price="{{$product->price}}">
-                                                @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#card-quick-shop-modal'])
-                                                @endcomponent
-                                            </li>
-                                            @endforeach
+                                            @if($products->isEmpty())
+                                                <li class="element first no_full_width">
+                                                    No Products Found
+                                                </li>
+                                            @else
+                                                @foreach($products as $product)
+                                                    <li class="element first no_full_width" data-alpha="{{$product->title}}" data-price="{{$product->price}}">
+                                                        @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#card-quick-shop-modal'])
+                                                        @endcomponent
+                                                    </li>
+                                                @endforeach
+                                            @endif
                                         </ul>
                                     </div>
                                 </div>
