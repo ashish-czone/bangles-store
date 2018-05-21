@@ -30,7 +30,7 @@
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li id="errors-pane" class="clearfix text-danger">
-                                                    Error
+
                                                 </li>
                                                 <li class="clearfix">
                                                     <label for="customer_email_box" class="control-label">Email Address <span class="req">*</span></label>
@@ -406,9 +406,9 @@
                             window.location='{{route('customer.edit')}}'
                         })
                         .fail(function(error){
+                            var str = ''
                             if(error.status==422)
                             {
-                                var str = ''
                                 var err = JSON.parse(error.responseText)
                                 err = err.errors
                                 for (var key in err) {
@@ -418,7 +418,7 @@
                                 }
                             }
                             $('#errors-pane').html(str)
-                            console.log('fail', error)
+                            //console.log('fail', error)
                         })
             }
 
