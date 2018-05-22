@@ -6,6 +6,8 @@
     <title>{{config('app.name')}} - @yield('title')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
+    <meta name="title" content="{{isset($meta_title)?$meta_title:''}}"/>
+    <meta name="keywords" content="{{isset($meta_keywords)?$meta_keywords:''}}"/>
     <meta name="description" content="{{isset($meta_description)?$meta_description:''}}"/>
     <link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
 
