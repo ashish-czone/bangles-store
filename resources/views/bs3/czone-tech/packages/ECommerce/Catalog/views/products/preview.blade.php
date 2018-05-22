@@ -10,7 +10,7 @@
                             <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">
                                 @foreach($product->images as $image)
                                 <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" data-zoom-image="{{$image->file}}">
-                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$product->title}}"/>
+                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$image->alt?$image->alt:$product->title}}"/>
                                 </a>
                                 @endforeach
                             </div>
