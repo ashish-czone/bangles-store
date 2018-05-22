@@ -25,6 +25,12 @@ window.Vue = require('vue');
 
 //Vue.component('example-component', require('./components/ExampleComponent.vue'));
 
+import Multiselect from 'vue-multiselect'
+
+// register globally
+Vue.component('multiselect', Multiselect);
+
+
 /*
 const app = new Vue({
     el: '#app'

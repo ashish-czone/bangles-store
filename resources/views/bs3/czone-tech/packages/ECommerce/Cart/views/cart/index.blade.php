@@ -65,7 +65,7 @@
                                                         <ul class="list-inline">
                                                             <li class="image">
                                                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]:NULL)}}" alt="Donec condime fermentum">
+                                                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]:NULL)}}" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
                                                                 </a>
                                                             </li>
                                                             <li class="link">

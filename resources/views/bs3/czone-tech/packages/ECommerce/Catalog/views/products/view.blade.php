@@ -1,4 +1,4 @@
-@extends('layouts.app', ['bodyClasses' => 'templateProduct notouch', 'meta_description' =>  $product->metafields_description])
+@extends('layouts.app', ['bodyClasses' => 'templateProduct notouch', 'meta_description' =>  $product->metafields_description, 'meta_title' => $product->metafields_title, 'meta_keywords' => $product->metafields_keywords])
 @section('title')
     {{!empty($product->metafields_title)?$product->metafields_title:$product->title}}
 @endsection
@@ -51,7 +51,7 @@
                                                     @foreach($product->images as $img)
                                                         <li class="image">
                                                         <a href="{{$img->file}}" class="cloud-zoom-gallery {{!$count?'active':''}}">
-                                                            <img src="{{$img->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]}}" alt="{{$product->title}}">
+                                                            <img src="{{$img->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]}}" alt="{{$img->alt?$img->alt:$product->title}}">
                                                         </a>
                                                     </li>
                                                         @php $count++ @endphp
@@ -61,7 +61,7 @@
                                         </div>
                                         @if($product->image)
                                         <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
-                                            <img src="{{$product->image->file}}" alt="{{$product->title}}">
+                                            <img src="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
                                         </div>
                                         @endif
 
@@ -70,7 +70,7 @@
                                                 @if($product->image)
                                                     <li class="image">
                                                     <a href="{{$product->title}}" class="cloud-zoom-gallery active">
-                                                        <img src="{{$product->image->file}}" alt="{{$product->title}}">
+                                                        <img src="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
                                                     </a>
                                                 </li>
                                                 @endif
