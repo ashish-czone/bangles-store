@@ -159,7 +159,7 @@
                                             <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
                                             <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
                                         </a>
-                                        <div class="megamenu-container megamenu-container-1 dropdown-menu banner-bottom mega-col-4" style="">
+                                        <div class="megamenu-container megamenu-container-1 dropdown-menu banner-bottom mega-col-1" style="">
                                             @include('elements.topmenu')
                                         </div>
                                     </li>
