@@ -1,12 +1,28 @@
 import React, { Component } from 'react';
-import { Container, Header, Title, Content, Footer, FooterTab, Button, Left, Right, Body, Icon, Text } from 'native-base';
-export default class AnatomyExample extends Component {
+import { Container, Header, Title, Content, Footer, FooterTab, Button, Left, Right, Body, Icon, Text, Drawer } from 'native-base';
+import SlideMenu from './SlideMenu'
+export default class App extends Component {
+
+    closeDrawer = () => {
+        this.drawer._root.close()
+    };
+    openDrawer = () => {
+        this.drawer._root.open()
+    };
+
     render() {
         return (
+            <Drawer
+                ref={(ref) => { this.drawer = ref; }}
+                content={<SlideMenu navigator={this.navigator} />}
+                onClose={() => this.closeDrawer()} >
             <Container>
+
+                    // Main View
+
                 <Header>
                     <Left>
-                        <Button transparent>
+                        <Button transparent onPress={this.openDrawer.bind(this)}>
                             <Icon name='menu' />
                         </Button>
                     </Left>
@@ -28,6 +44,7 @@ export default class AnatomyExample extends Component {
                     </FooterTab>
                 </Footer>
             </Container>
+            </Drawer>
         );
     }
 }
