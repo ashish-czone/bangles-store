@@ -5,7 +5,7 @@
     <!-- tags groupd 1 -->
     @foreach($attributes as $attribute)
         @if(!$attribute->attributeValues->isEmpty())
-            <div class="tag-group filter-{{strtolower($attribute->title)}}" id="coll-filter-1">
+            <div class="tag-group filter-option filter-{{strtolower($attribute->title)}}" id="coll-filter-1">
         <p class="title">
             {{$attribute->title}}
         </p>
@@ -58,7 +58,7 @@
             }
     @endphp
     @if(count($stepsArray))
-        <div class="tag-group filter-price" id="coll-filter-3">
+        <div class="tag-group filter-option filter-price" id="coll-filter-3">
         <p class="title">
             Price
         </p>
@@ -105,7 +105,35 @@
 {!! BsForm::close() !!}
 @push('style')
 <style>
+    .filter-option .checkbox input[type=checkbox]{
+        display: none;
+    }
+
+    .filter-option .checkbox label{
+        display: flex;
+        align-items: center;
+    }
+
+    .filter-option .checkbox label:after {
+        display: inline-block;
+        position: absolute;
+        left: 0;
+        content: " ";
+        border: 2px solid #cccccc;
+        width: 16px;
+        height: 16px;
+        background-color: white;
+    }
+
+    .filter-option  .checkbox label:hover:after, .filter-option  .checkbox input:checked + label:after {
+        background-color: #666666;
+    }
+
     .filter-size input[type=checkbox]{
+        display: none;
+    }
+
+    .filter-option.filter-size .checkbox label:after {
         display: none;
     }
     .filter-size .checkbox{
@@ -134,6 +162,10 @@
     }
 
     /**Color filter*/
+    .filter-option.filter-color .checkbox label:after {
+        display: none;
+    }
+
     .filter-color input[type=checkbox]{
         display: none;
     }
@@ -163,29 +195,7 @@
         border-color: #1e1e1e;
     }
 
-    .filter-price .checkbox input[type=checkbox]{
-        display: none;
-    }
 
-    .filter-price .checkbox label{
-        display: flex;
-        align-items: center;
-    }
-
-    .filter-price .checkbox label:after {
-        display: inline-block;
-        position: absolute;
-        left: 0;
-        content: " ";
-        border: 2px solid #cccccc;
-        width: 16px;
-        height: 16px;
-        background-color: white;
-    }
-
-    .filter-price  .checkbox label:hover:after, .filter-price  .checkbox input:checked + label:after {
-        background-color: #666666;
-    }
 
 </style>
 @endpush
