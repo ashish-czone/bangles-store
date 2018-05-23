@@ -25,7 +25,7 @@
                         </label>
                             @else
                             <label for="{{$attribute->title.'-'.$attributeValue}}">
-                                {{$attributeValue}}
+                                <span>{{$attributeValue}}</span>
                             </label>
                         @endif
                     </div>
@@ -64,10 +64,20 @@
         </p>
         <ul>
             <li>
-                {!! BsForm::checkboxes2('price_range[]', null, $stepsArray, Request::input('price_range'),
-                false,
-                ['onChange' => 'this.form.submit()']
-                ) !!}
+
+                @foreach($stepsArray as $step)
+                <div class="checkbox">
+                    <input name="price_range[]" value="{{$step}}" type="checkbox" id="{{'price_range-'.$step}}" onchange="this.form.submit()"
+                           @if(in_array($step, Request::input('price_range', [])))
+                           checked="checked"
+                            @endif
+                    >
+
+                        <label for="{{'price_range-'.$step}}">
+                            <span>{{$step}}</span>
+                        </label>
+                </div>
+                    @endforeach
             </li>
         </ul>
     </div>
