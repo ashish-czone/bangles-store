@@ -1,69 +1,50 @@
 import React, { Component } from 'react';
-import { Container, Header, Title, Content, Footer, FooterTab, Button, Left, Right, Body, Icon, Text, Drawer } from 'native-base';
+import {SideBar} from './src/SideBar/SideBar'
 import { Font, AppLoading } from "expo";
-import SlideMenu from './SlideMenu'
+import {createDrawerNavigator, DrawerItems} from "react-navigation"
+import HomeScreen from './src/HomeScreen'
+import { AppRegistry, Image, StatusBar, ScrollView, SafeAreaView } from "react-native";
+
+
+const Drawer = createDrawerNavigator(
+    {
+        Home: {
+            screen: HomeScreen,
+        },
+    },
+    {
+        contentComponent: SideBar,
+        drawerWidth: 300
+    }
+);
 
 export default class App extends Component {
 
-    constructor(props) {
-        super(props);
-        this.state = { loading: true };
+    state = {
+        loading:true
     }
 
-    closeDrawer = () => {
-        this.drawer._root.close()
-    };
-    openDrawer = () => {
-        this.drawer._root.open()
-    };
+
 
     async componentWillMount() {
+        console.warn('APP getting called');
         await Font.loadAsync({
             Roboto: require("native-base/Fonts/Roboto.ttf"),
-            Roboto_medium: require("native-base/Fonts/Roboto_medium.ttf")
+            Roboto_medium: require("native-base/Fonts/Roboto_medium.ttf"),
+            Ionicons: require("native-base/Fonts/Ionicons.ttf")
         });
         this.setState({ loading: false });
     }
 
     render() {
-        if (!this.state.loading) {
-            return (
-                <Drawer
-                    ref={(ref) => {
-                        this.drawer = ref;
-                    }}
-                    content={<SlideMenu navigator={this.navigator}/>}
-                    onClose={() => this.closeDrawer()}>
-                    <Container>
-
-                        <Header>
-                            <Left>
-                                <Button transparent onPress={this.openDrawer.bind(this)}>
-                                    <Icon name='menu'/>
-                                </Button>
-                            </Left>
-                            <Body>
-                            <Title>Header</Title>
-                            </Body>
-                            <Right />
-                        </Header>
-                        <Content>
-                            <Text>
-                                This is Content Section
-                            </Text>
-                        </Content>
-                        <Footer>
-                            <FooterTab>
-                                <Button full>
-                                    <Text>Footer</Text>
-                                </Button>
-                            </FooterTab>
-                        </Footer>
-                    </Container>
-                </Drawer>
-            );
+        if(this.state.loading){
+            return <AppLoading/>
         }else{
-            return <AppLoading />;
+            return (
+                <Drawer/>
+            );
         }
+
     }
 }
+
