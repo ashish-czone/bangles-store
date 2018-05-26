@@ -11,8 +11,8 @@ export default class ProductScreen extends Component {
 
             <Header>
                 <Left>
-                    <Button transparent onPress={this.props.navigation.openDrawer}>
-                        <Icon name='menu' />
+                    <Button transparent onPress={() => this.props.navigation.navigate('Home')}>
+                        <Icon name='arrow-back' />
                     </Button>
                 </Left>
                 <Body>
