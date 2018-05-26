@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
-import {SideBar} from './src/SideBar/SideBar'
+import SideBar from './src/SideBar/SideBar'
 import { Font, AppLoading } from "expo";
 import {createDrawerNavigator, DrawerItems} from "react-navigation"
 import HomeScreen from './src/HomeScreen'
+import ProductScreen from './src/ProductScreen'
 import { AppRegistry, Image, StatusBar, ScrollView, SafeAreaView } from "react-native";
 
 
@@ -11,6 +12,9 @@ const Drawer = createDrawerNavigator(
         Home: {
             screen: HomeScreen,
         },
+        Product:{
+            screen: ProductScreen
+        }
     },
     {
         contentComponent: SideBar,
@@ -23,7 +27,6 @@ export default class App extends Component {
     state = {
         loading:true
     }
-
 
 
     async componentWillMount() {
