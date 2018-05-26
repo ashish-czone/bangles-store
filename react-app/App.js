@@ -1,16 +1,30 @@
 import React, { Component } from 'react';
-import {SideBar} from './src/SideBar/SideBar'
+import SideBar from './src/SideBar/SideBar'
 import { Font, AppLoading } from "expo";
 import {createDrawerNavigator, DrawerItems} from "react-navigation"
 import HomeScreen from './src/HomeScreen'
-import { AppRegistry, Image, StatusBar, ScrollView, SafeAreaView } from "react-native";
+import ProductScreen from './src/ECommerce/Catalog/Components/products'
 
+import {createStore, applyMiddleware} from 'redux';
+import {Provider} from 'react-redux'
+import allReducers from './src/ECommerce/Catalog/Reducers';
+import thunkMiddleware from 'redux-thunk'
+
+const store = createStore(
+    allReducers,
+    applyMiddleware(
+        thunkMiddleware
+    )
+);
 
 const Drawer = createDrawerNavigator(
     {
         Home: {
             screen: HomeScreen,
         },
+        Product:{
+            screen: ProductScreen
+        }
     },
     {
         contentComponent: SideBar,
@@ -25,9 +39,7 @@ export default class App extends Component {
     }
 
 
-
     async componentWillMount() {
-        console.warn('APP getting called');
         await Font.loadAsync({
             Roboto: require("native-base/Fonts/Roboto.ttf"),
             Roboto_medium: require("native-base/Fonts/Roboto_medium.ttf"),
@@ -41,7 +53,9 @@ export default class App extends Component {
             return <AppLoading/>
         }else{
             return (
-                <Drawer/>
+                <Provider store= {store}>
+                    <Drawer/>
+                </Provider>
             );
         }
 
