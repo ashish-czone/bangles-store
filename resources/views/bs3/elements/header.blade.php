@@ -145,124 +145,20 @@
                                     </li>
                                 </ul>
                             </div>
-                            <div class="collapse navbar-collapse">
+                            <div id="menu-items" class="collapse navbar-collapse">
+                                @php
+                                   $list = Czone\Theme\Menus\Models\MenuItem::where('menu_id', 1)->get();
+                                @endphp
                                 <ul class="nav navbar-nav hoverMenuWrapper">
-                                    <li class="nav-item active">
-                                        <a href="{{route('home')}}">
-                                            <span>Home</span>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown mega-menu">
-                                        <a href="#" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
-                                            <span>Collections</span>
-                                            <i class="fa fa-caret-down"></i>
-                                            <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
-                                            <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
-                                        </a>
-                                        <div class="megamenu-container megamenu-container-1 dropdown-menu banner-bottom mega-col-1" style="">
-                                            @include('elements.topmenu')
-                                        </div>
-                                    </li>
 
-                                    {{--<li class="dropdown mega-menu">
-                                        <a href="./collection.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
-                                            <span>Pages</span>
-                                            <i class="fa fa-caret-down"></i>
-                                            <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
-                                            <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
-                                        </a>
-                                        <div class="megamenu-container megamenu-container-2 dropdown-menu banner-right mega-col-2" style="display: none;">
-                                            <ul class="sub-mega-menu">
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Page Layout</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./collection.html">Collection full width </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./collection-left.html">Collection - left sidebar </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./collection-right.html">Collection - right sidebar </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./product.html">Product full width </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./product-left.html">Product - left sidebar </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./product-right.html">Product - right sidebar </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    <ul>
-                                                        <li class="list-title">Page Content</li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./about-us.html">About </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./price-table.html">Price table </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./faqs.html">FAQs </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./testimonials.html">Testimonial </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega">
-                                                            <a href="./collection.html">New product introduction </a>
-                                                        </li>
-                                                        <li class="list-unstyled li-sub-mega last">
-                                                            <a href="{{route('contactUsForm.view')}}"> Contact </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                    <li class="nav-item dropdown">
-                                        <a href="./blog-full.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
-                                            <span>Blog</span>
-                                            <i class="fa fa-caret-down"></i>
-                                            <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
-                                            <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
-                                        </a>
-                                        <ul class="dropdown-menu">
-                                            <li class=" dropdown li-sub-mega">
-                                                <a href="./blog-full.html" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
-                                                    <span>Blog grid 3 columns</span>
-                                                    <i class="fa fa-angle-down"></i>
-                                                    <i class="sub-dropdown1 visible-sm visible-md visible-lg"></i>
-                                                    <i class="sub-dropdown visible-sm visible-md visible-lg"></i>
-                                                </a>
-                                                <ul class="dropdown-menu">
-                                                    <li class="li-sub-mega">
-                                                        <a tabindex="-1" href="/abc">Blog Technology</a>
-                                                    </li>
-                                                    <li class="li-sub-mega">
-                                                        <a tabindex="-1" href="/def">Blog Sport</a>
-                                                    </li>
-                                                    <li class="li-sub-mega">
-                                                        <a tabindex="-1" href="/def">Blog Science</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-                                            <li class=""><a tabindex="-1" href="./blog-2-col.html">Blog grid 2 columns</a></li>
-                                            <li class=""><a tabindex="-1" href="./blog.html">Blog grid full width</a></li>
-                                            <li class=""><a tabindex="-1" href="./blog-left.html">Blog - left sidebar</a></li>
-                                            <li class=""><a tabindex="-1" href="./blog-right.html">Blog - right sidebar</a></li>
-                                            <li class=""><a tabindex="-1" href="./article.html">Post full width</a></li>
-                                            <li class=""><a tabindex="-1" href="./article-left.html"> Post - left sidebar</a></li>
-                                            <li class="last"><a tabindex="-1" href="./article-right.html">Post - right sidebar</a></li>
-                                        </ul>
-                                    </li>--}}
-                                    <li class="nav-item">
-                                        <a href="{{route('contactUsForm.view')}}">
-                                            <span>Contact</span>
-                                        </a>
-                                    </li>
+                                    @foreach($list as $item)
+                                        <li class="nav-item active">
+
+                                            <a href="{!! Route::has($item->route)?route($item->route, (array)json_decode($item->params)):$item->route !!}">
+                                                <span>{{$item->alt_label?$item->alt_label:$item->title}}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>
@@ -348,6 +244,17 @@
         </div>
         <!--End Navigation-->
         <script>
+
+            new Vue({
+                el: '#menu-items',
+                data: {
+                    list: []
+                },
+                methods:{
+
+                }
+            })
+
             new Vue({
                 el:'#cart-overlay',
                 data:{

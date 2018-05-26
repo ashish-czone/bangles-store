@@ -79,8 +79,8 @@ for(let i in themes){
 
 }
 
-mix.copy('resources/assets/js/*', 'public/js')
-    .copy('resources/assets/js/tinymce/js', 'public/js')
+mix.copy('resources/js/*', 'public/js')
+    .copy('resources/js/tinymce/', 'public/js')
 
 ;
 //if (mix.inProduction()) {
