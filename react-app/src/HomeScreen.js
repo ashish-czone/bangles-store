@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { Container, Header, Title, Content, Footer, FooterTab, Button, Left, Right, Body, Icon, Text, Drawer, Badge } from 'native-base';
+import Products from './ECommerce/Catalog/Components/products'
 
 export default class HomeScreen extends Component {
 
@@ -30,8 +31,10 @@ export default class HomeScreen extends Component {
                         </Header>
                         <Content>
                             <Text>
-                                This is Content Section
+                                Welcome to our site!
                             </Text>
+                            <Products title={'Latest Products'} type={'latest'}/>
+                            <Products title={'Featured Products'} type={'featured'}/>
                         </Content>
                         <Footer>
                             <FooterTab>

@@ -1,27 +1,34 @@
 import React, { Component } from 'react';
-import { Container, Content, Text, Card, Header, Body, Button, Title, CardItem } from 'native-base';
+import { Container, Content, Text, Card, Header, Body, Button, Title, CardItem, H2 } from 'native-base';
 import { addProduct, listProducts, fetchProducts } from '../Actions/index.js';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
+import {Image, ScrollView} from 'react-native'
+import PropTypes from 'prop-types'
 
 class Products extends Component{
 
     componentDidMount(){
-        this.props.fetchProducts();
+        this.props.fetchProducts(this.props.type);
     }
 
     render(){
         return(
-            <Container>
-                <Header>
-                    <Body>
-                    <Title>Products</Title>
-                    </Body>
-                </Header>
+
                 <Content padder>
+                    <H2>{this.props.title}</H2>
+                    <ScrollView horizontal={true}>
                     {this.props.products.map((product, index) => {
-                        return <Card>
-                            <CardItem key={index}>
+                        return <Card key={index}>
+
+                            <CardItem>
+                                {product.image &&
+                                    <Image source={{uri:product.image.file}} style={{width:150, height:150}}/>
+
+                                }
+
+                            </CardItem>
+                            <CardItem>
                                 <Text>
                                     {product.title}
                                 </Text>
@@ -29,21 +36,26 @@ class Products extends Component{
                         </Card>
 
                     })}
+                    </ScrollView>
 
 
                 </Content>
-            </Container>
         );
     }
 }
 
-function mapStateToProps(state){
+Products.propTypes = {
+    title: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired
+};
+
+function mapStateToProps(state, props){
     return{
-        products : state.products
+        products : state[props.type]
     };
 }
 
-function matchDispatchToProps(dispatch){
+function matchDispatchToProps(dispatch, props){
     return bindActionCreators({addProduct: addProduct, fetchProducts: fetchProducts, listProducts:listProducts}, dispatch)
 }
 
