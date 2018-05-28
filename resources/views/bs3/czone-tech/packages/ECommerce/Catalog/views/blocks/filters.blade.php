@@ -20,14 +20,17 @@
                             checked="checked"
                         @endif
                         >
-                        @if(strtolower($attribute->title) == 'color')
+                        {{--@if(strtolower($attribute->title) == 'color')
                         <label for="{{$attribute->title.'-'.$attributeValue}}" class="btooltip" style="background-color: {{str_slug($attributeValue)}}" data-toggle="tooltip" title="{{$attributeValue}}">
                         </label>
                             @else
                             <label for="{{$attribute->title.'-'.$attributeValue}}">
                                 <span>{{$attributeValue}}</span>
                             </label>
-                        @endif
+                        @endif--}}
+                        <label for="{{$attribute->title.'-'.$attributeValue}}">
+                            <span>{{$attributeValue}}</span>
+                        </label>
                     </div>
                 @endforeach
             </li>
@@ -58,7 +61,7 @@
             }
     @endphp
     @if(count($stepsArray))
-        <div class="tag-group filter-option filter-price" id="coll-filter-3">
+        <div class="filter-option filter-price" id="coll-filter-3">
         <p class="title">
             Price
         </p>
@@ -115,6 +118,21 @@
 {!! BsForm::close() !!}
 @push('style')
 <style>
+    .filter-option{
+        margin-bottom: 10px;
+    }
+
+    .filter-option .title{
+        text-transform: capitalize;
+    }
+
+    .filter-option > ul{
+        max-height: 200px;
+        overflow: scroll;
+    }
+
+
+
     .filter-option .checkbox input[type=checkbox]{
         display: none;
     }
@@ -146,6 +164,7 @@
     .filter-option.filter-size .checkbox label:after {
         display: none;
     }
+
     .filter-size .checkbox{
         display: inline-block;
         margin: 0 15px 0 0;
@@ -172,7 +191,7 @@
     }
 
     /**Color filter*/
-    .filter-option.filter-color .checkbox label:after {
+    /*.filter-option.filter-color .checkbox label:after {
         display: none;
     }
 
@@ -203,7 +222,8 @@
 
     .filter-color  .checkbox label:hover, .filter-color  .checkbox input:checked + label {
         border-color: #1e1e1e;
-    }
+    }*/
+
 
 
 
