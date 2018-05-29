@@ -10,6 +10,7 @@
     <title>{{config('app.name')}} - @yield('title')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset(theme_url('css/main.css')) }}" rel="stylesheet"/>
+    <link href="{{ asset(theme_url('js/toastr/toastr.min.css')) }}" rel="stylesheet"/>
     <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
     @foreach($cssIncludes  as $key   =>  $value)
         @if(is_array($value))
@@ -48,7 +49,7 @@
 </script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 
-
+<script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
 <script src="{{asset(theme_url('js/includes.js'))}}"></script>
 <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
 @foreach($jsIncludes  as $key   =>  $value)
