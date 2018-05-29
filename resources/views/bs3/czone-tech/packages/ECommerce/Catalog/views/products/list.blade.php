@@ -39,7 +39,6 @@
                                 <div id="prodcoll" class="col-sm-6 col-md-6 sidebar hidden-xs">
                                     <div class="group_sidebar">
 
-
                                             <!-- filter tags group -->
                                             @component('catalog::blocks.filters', ['category'=> $category, 'attributes'=> $attributes, 'vendors'=>$vendors, 'productTypes'=>$productTypes])
                                             @endcomponent
