@@ -33,8 +33,8 @@ export default class HomeScreen extends Component {
                             <Text>
                                 Welcome to our site!
                             </Text>
-                            <Products title={'Latest Products'} type={'latest'}/>
-                            <Products title={'Featured Products'} type={'featured'}/>
+                            <Products {...this.props} title={'Latest Products'} type={'latest'}/>
+                            <Products {...this.props} title={'Featured Products'} type={'featured'}/>
                         </Content>
                         <Footer>
                             <FooterTab>

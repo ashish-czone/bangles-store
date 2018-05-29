@@ -6,11 +6,23 @@ import {connect} from 'react-redux';
 import {Image, ScrollView} from 'react-native'
 import PropTypes from 'prop-types'
 
+
 class Products extends Component{
+
+
+    constructor(){
+        super();
+        this.onCardPressed = this.onCardPressed.bind(this);
+    }
 
     componentDidMount(){
         this.props.fetchProducts(this.props.type);
     }
+
+    onCardPressed(product){
+        this.props.navigation.navigate('Product', {id: product.id})
+    }
+
 
     render(){
         return(
@@ -19,9 +31,9 @@ class Products extends Component{
                     <H2>{this.props.title}</H2>
                     <ScrollView horizontal={true}>
                     {this.props.products.map((product, index) => {
-                        return <Card key={index}>
+                        return <Card key={index} >
 
-                            <CardItem>
+                            <CardItem button={true} onPress={() => this.onCardPressed(product)}>
                                 {product.image &&
                                     <Image source={{uri:product.image.file}} style={{width:150, height:150}}/>
 

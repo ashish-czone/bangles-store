@@ -3,7 +3,7 @@ import {combineReducers} from 'redux';
 const initialState = {
     isFetching: false,
     didInvalidate: false,
-    products: [],
+    products: {},
     featured: [],
     latest: []
 }
@@ -20,6 +20,14 @@ function catalogApp(state = initialState, action){
                 latest: action.products
             });
 
+        case "receiveProduct":
+
+            let products = Object.assign({}, state.products, {
+                [action.product.id]: action.product
+            });
+            return Object.assign({}, state, {
+                products: products
+            });
 
         default:
             return state;

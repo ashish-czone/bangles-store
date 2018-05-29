@@ -3,7 +3,7 @@ import SideBar from './src/SideBar/SideBar'
 import { Font, AppLoading } from "expo";
 import {createDrawerNavigator, DrawerItems} from "react-navigation"
 import HomeScreen from './src/HomeScreen'
-import ProductScreen from './src/ECommerce/Catalog/Components/products'
+import ProductScreen from './src/ECommerce/Catalog/Components/ProductScreen'
 
 import {createStore, applyMiddleware} from 'redux';
 import {Provider} from 'react-redux'
