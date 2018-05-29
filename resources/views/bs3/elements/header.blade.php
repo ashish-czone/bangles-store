@@ -154,7 +154,7 @@
                                     @foreach($list as $item)
                                         <li class="nav-item active">
 
-                                            <a href="{!! Route::has($item->route)?route($item->route, (array)json_decode($item->params)):$item->route !!}">
+                                            <a href="{!! Route::has($item->route)?route($item->route, $item->params):$item->route !!}">
                                                 <span>{{$item->alt_label?$item->alt_label:$item->title}}</span>
                                             </a>
                                         </li>
