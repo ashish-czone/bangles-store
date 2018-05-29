@@ -27,15 +27,17 @@
                             <div id="page-header">
                                 <h1 id="page-title">Collection</h1>
                             </div>
-                            <div class="collection-warper col-sm-24 clearfix">
+                            @if($category->category_image)
+                                <div class="collection-warper col-sm-24 clearfix">
                                 <div class="collection-panner">
-                                    <img src="{{ asset( theme_url('images/demo_1170x420.png'))}}" class="img-responsive" alt="">
+                                    <img src="{{ $category->category_image->file }}" class="img-responsive" alt="{{$category->title}}">
                                 </div>
                             </div>
+                            @endif
+
                             <div class="collection-main-content">
                                 <div id="prodcoll" class="col-sm-6 col-md-6 sidebar hidden-xs">
                                     <div class="group_sidebar">
-
 
                                             <!-- filter tags group -->
                                             @component('catalog::blocks.filters', ['category'=> $category, 'attributes'=> $attributes, 'vendors'=>$vendors, 'productTypes'=>$productTypes])

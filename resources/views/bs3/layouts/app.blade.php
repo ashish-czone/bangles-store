@@ -24,6 +24,20 @@
     <link href="{{ asset( theme_url('css/cs.global.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/cs.style.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/cs.media.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
+    <link href="{{ asset(theme_url('js/toastr/toastr.min.css')) }}" rel="stylesheet"/>
+
+    <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
+    @foreach($cssIncludes  as $key   =>  $value)
+        @if(is_array($value))
+            @foreach($value as $v)
+                <link href="{{$v}}" rel="stylesheet" />
+            @endforeach
+        @else
+            <link href="{{$value}}" rel="stylesheet" />
+        @endif
+
+    @endforeach
+
     @stack('style')
 
     <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
@@ -43,7 +57,20 @@
     <script src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
-    <script src="{{asset('js/includes.js')}}"></script>
+    <script src="{{ asset('js/includes.js') }}"></script>
+    <script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
+
+    <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
+    @foreach($jsIncludes  as $key   =>  $value)
+        @if(is_array($value))
+            @foreach($value as $v)
+                <script src="{{$v}}"></script>
+            @endforeach
+        @else
+            <script src="{{$value}}"></script>
+        @endif
+
+    @endforeach
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
 
