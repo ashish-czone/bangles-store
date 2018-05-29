@@ -134,17 +134,15 @@
                                                                                 {{$attr->title}}
                                                                             </div>
 
-                                                                            <div data-identifier="variant-option">
+                                                                            <div data-identifier="variant-option" class="item-attributes">
                                                                                 <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
+                                                                                <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
+                                                                                    <option value="">Select {{$attr->title}}</option>
                                                                                 @foreach($attr->attributeValues as $index => $attributeValue)
-                                                                                    <div data-value="green" class="swatch-element {{$attr->title}} {{$attributeValue->title}} available">
+                                                                <option value="{{$attributeValue->id}}">{{$attributeValue->title}}</option>
 
-                                                                                        <input id="swatch-{{$index}}-{{$attributeValue->title}}" name="attribute_values[{{$attr->id}}]" data-variants="@json($attributeValue->variants->pluck('id'))" value="{{$attributeValue->id}}" onchange="updateVariant(this)" type="radio">
-                                                                                        <label for="swatch-{{$index}}-{{$attributeValue->title}}" data-attribute="{{$attr->id}}" data-variants="@json($attributeValue->variants->pluck('id'))" onclick="activateOptions(this, {{$attributeValue->id}})">
-                                                                                            {{$attributeValue->title}}<img class="crossed-out" src="{{ asset( theme_url('images/soldout.png'))}}" alt="">
-                                                                                        </label>
-                                                                                    </div>
                                                                                 @endforeach
+                                                                                </select>
                                                                             </div>
 
                                                                         </div>
@@ -279,11 +277,27 @@
         return passed;
     }
 
+    function validate2() {
+        let passed = true;
+        $('.item-attributes').each(function(){
+            let val = $(this).find('select').val()
+            if(!$(this).find('select').val())
+            {
+                $(this).find('[data-id=error-message]').show();
+                passed = false;
+                return false;
+            }else{
+                $(this).find('[data-id=error-message]').hide();
+            }
+        })
+        return passed;
+    }
+
     function addToCart(evt, ele, url) {
         $('#add-to-cart-success').addClass('hidden');
         $('#add-to-cart-failed').addClass('hidden');
         //Check validation
-        if(validate()){
+        if(validate2()){
             $(ele).find('fa-spinner').removeClass('hidden');
             $.post(url, $(ele).closest('form').serialize(), function (data) {
                 $(ele).find('fa-spinner').addClass('hidden');

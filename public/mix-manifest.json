@@ -1,8 +1,5 @@
 {
     "/bs3/js/main.js": "/bs3/js/main.js",
-    "/bs3/css/main.css": "/bs3/css/main.css",
-    "/bs3-admin/css/main.css": "/bs3-admin/css/main.css",
     "/bs3-admin/js/main.js": "/bs3-admin/js/main.js",
-    "/js/bootstrap.js": "/js/bootstrap.js",
-    "/js/includes.js": "/js/includes.js"
+    "/js/jquery.fileupload.js": "/js/jquery.fileupload.js"
 }

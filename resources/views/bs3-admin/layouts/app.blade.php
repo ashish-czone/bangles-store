@@ -12,7 +12,14 @@
     <link href="{{ asset(theme_url('css/main.css')) }}" rel="stylesheet"/>
     <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
     @foreach($cssIncludes  as $key   =>  $value)
-        <link href="{{$value}}" rel="stylesheet" />
+        @if(is_array($value))
+            @foreach($value as $v)
+                <link href="{{$v}}" rel="stylesheet" />
+            @endforeach
+        @else
+            <link href="{{$value}}" rel="stylesheet" />
+        @endif
+
     @endforeach
     @stack('style')
 </head>
@@ -45,7 +52,14 @@
 <script src="{{asset(theme_url('js/includes.js'))}}"></script>
 <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
 @foreach($jsIncludes  as $key   =>  $value)
-    <script src="{{$value}}"></script>
+    @if(is_array($value))
+        @foreach($value as $v)
+            <script src="{{$v}}"></script>
+        @endforeach
+    @else
+        <script src="{{$value}}"></script>
+    @endif
+
 @endforeach
 
 @stack('script')
