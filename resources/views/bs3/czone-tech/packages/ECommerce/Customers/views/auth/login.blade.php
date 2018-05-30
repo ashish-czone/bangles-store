@@ -36,12 +36,12 @@
                                         </div>
                                             {!! \BsForm::open(['route' => 'customer.postLogin', 'id' =>"customer_login"]) !!}
 
-                                            <div class="col-md-21 login-alert @if($errors->has('email')){{''}}@else{{'hidden'}}@endif">
+                                            <div class="col-md-21 login-alert ">
                                                 <div class="alert alert-danger">
                                                     <button type="button" class="close btooltip" data-toggle="tooltip" data-placement="top" title="" data-dismiss="alert" data-original-title="Close">×</button>
                                                     <div class="errors">
                                                         <ul>
-                                                            <li>@include('elements.form_element_error', ['attribute' => 'email'])</li>
+                                                            <li>Invalid login credentials.</li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -52,6 +52,9 @@
                                                 <li id="login_email" class="col-md-21">
                                                     <label class="control-label" for="customer_email">Email Address <span class="req">*</span></label>
                                                     <input type="email" value="" name="email" id="customer_email" class="form-control">
+                                                    @if($errors->has('email'))
+                                                        <span class="help-block danger">{{$errors->first('email')}}</span>
+                                                    @endif
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li id="login_password" class="col-md-21">
