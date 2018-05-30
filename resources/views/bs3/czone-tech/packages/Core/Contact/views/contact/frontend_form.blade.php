@@ -1,4 +1,4 @@
-@extends('layouts.app', [['bodyClasses' => 'templatePage notouch']])
+@extends('layouts.app', ['bodyClasses' => 'notouch'])
 @section('title')
     {{'Contact Us'}}
 @endsection
