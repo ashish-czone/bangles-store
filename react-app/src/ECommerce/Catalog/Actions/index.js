@@ -13,6 +13,14 @@ export function listProducts(products, type){
     };
 }
 
+export function listPaginatedProducts(paginatedProducts){
+
+    return {
+        type: 'paginatedProducts',
+        paginatedProducts: paginatedProducts
+    };
+}
+
 export function receiveProduct(product){
 
     return {
@@ -21,7 +29,7 @@ export function receiveProduct(product){
     };
 }
 
-export function fetchProducts(type) {
+export function fetchProducts(type = null) {
     let url;
     if(type === 'latest'){
         url = 'http://172.16.0.166/~ashish/bangles-store/public/api/catalog/products/latest';
@@ -39,6 +47,22 @@ export function fetchProducts(type) {
                 error => console.warn('An error occurred.', error)
             )
             .then(json => dispatch(listProducts(json, type)))
+    }
+}
+
+export function fetchPaginatedProducts() {
+    let url = 'http://172.16.0.166/~ashish/bangles-store/public/api/catalog/products/index';
+
+    return function (dispatch) {
+
+        return fetch(url)
+            .then(
+                response => {
+                    return response.json();
+                },
+                error => console.warn('An error occurred.', error)
+            )
+            .then(json => dispatch(listPaginatedProducts(json)))
     }
 }
 

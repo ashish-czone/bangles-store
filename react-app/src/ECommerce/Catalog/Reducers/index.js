@@ -5,7 +5,8 @@ const initialState = {
     didInvalidate: false,
     products: {},
     featured: [],
-    latest: []
+    latest: [],
+    productPaginator: {}
 }
 
 function catalogApp(state = initialState, action){
@@ -18,6 +19,11 @@ function catalogApp(state = initialState, action){
         case "latest":
             return Object.assign({}, state, {
                 latest: action.products
+            });
+
+        case "paginatedProducts":
+            return Object.assign({}, state, {
+                productPaginator: action.paginatedProducts
             });
 
         case "receiveProduct":
