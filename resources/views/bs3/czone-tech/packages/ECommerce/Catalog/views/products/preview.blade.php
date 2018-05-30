@@ -1,4 +1,4 @@
-    <div class="quick-shop-modal-bg" style="display: none;">
+<div class="quick-shop-modal-bg" style="display: none;">
                 </div>
                 <div class="row" id="product-overview-modal-{{$product->id}}">
                     <div class="col-md-12 product-image">

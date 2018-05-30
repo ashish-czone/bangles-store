@@ -29,7 +29,7 @@
                         <h5 class="general-title">Information</h5>
                         <ul class="list-unstyled list-styled">
                             <li class="list-unstyled">
-                                <a href="./account.html">Help &amp; FAQs</a>
+                                <a href="./account.html">Help & FAQs</a>
                             </li>
                             <li class="list-unstyled">
                                 <a href="./account.html">Advance Search</a>
@@ -76,7 +76,7 @@
                                 <a href="#">Privacy Policy</a>
                             </li>
                             <li class="list-unstyled">
-                                <a href="#">Help &amp; Contact</a>
+                                <a href="#">Help & Contact</a>
                             </li>
                         </ul>
                     </div>
