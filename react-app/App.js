@@ -4,6 +4,7 @@ import { Font, AppLoading } from "expo";
 import {createDrawerNavigator, DrawerItems} from "react-navigation"
 import HomeScreen from './src/HomeScreen'
 import ProductScreen from './src/ECommerce/Catalog/Components/ProductScreen'
+import CatalogScreen from './src/ECommerce/Catalog/Components/CatalogScreen'
 
 import {createStore, applyMiddleware} from 'redux';
 import {Provider} from 'react-redux'
@@ -24,6 +25,9 @@ const Drawer = createDrawerNavigator(
         },
         Product:{
             screen: ProductScreen
+        },
+        Catalog:{
+            screen: CatalogScreen
         }
     },
     {
@@ -31,6 +35,7 @@ const Drawer = createDrawerNavigator(
         drawerWidth: 300
     }
 );
+
 
 export default class App extends Component {
 
