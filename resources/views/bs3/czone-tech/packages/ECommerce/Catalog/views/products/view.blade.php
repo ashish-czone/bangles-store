@@ -139,7 +139,7 @@
                                                                                 <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
                                                                                     <option value="">Select {{$attr->title}}</option>
                                                                                 @foreach($attr->attributeValues as $index => $attributeValue)
-                                                                <option value="{{$attributeValue->id}}">{{$attributeValue->title}}</option>
+                                                                <option value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
 
                                                                                 @endforeach
                                                                                 </select>
@@ -181,7 +181,7 @@
 
                                                             <p id="add-to-cart-success" class="text-success hidden">Item added successfully</p>
                                                             <p id="add-to-cart-failed" class="hidden text-danger">Error occured</p>
-
+                                                                <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
                                                         </div>
                                                     {!! BsForm::close() !!}
                                                     <div class="wls">
@@ -255,18 +255,31 @@
         methods:{
 
             setVariantById(variantId){
-                this.product = _.find(this.variants, function (variant) {
+                if(!variantId){
+                    this.product.id = null;
+                    return false;
+                }
+                this.product = Object.assign({}, _.find(this.variants, function (variant) {
                     return variant.id === variantId;
-                })
+                }));
 
             }
         }
     });
 
+    var useSelect = true;
+    if(useSelect){
+        var selector = 'option:selected[value!=""]';
+    }else{
+        var selector = 'input[type=radio]:checked';
+    }
+
     function validate() {
         let passed = true;
         $.each($("*[data-identifier=variant-option]"), function () {
-            if(!$(this).find('input[type=radio]:checked').length){
+
+
+            if(!$(this).find(selector).length){
                 $(this).find('[data-id=error-message]').show();
                 passed = false;
                 return false;
@@ -274,30 +287,21 @@
                 $(this).find('[data-id=error-message]').hide();
             }
         })
+        if(!passed){
+            return passed;
+        }
+        if(!vm.product.id){
+            return false;
+        }
         return passed;
     }
 
-    function validate2() {
-        let passed = true;
-        $('.item-attributes').each(function(){
-            let val = $(this).find('select').val()
-            if(!$(this).find('select').val())
-            {
-                $(this).find('[data-id=error-message]').show();
-                passed = false;
-                return false;
-            }else{
-                $(this).find('[data-id=error-message]').hide();
-            }
-        })
-        return passed;
-    }
 
     function addToCart(evt, ele, url) {
         $('#add-to-cart-success').addClass('hidden');
         $('#add-to-cart-failed').addClass('hidden');
         //Check validation
-        if(validate2()){
+        if(validate()){
             $(ele).find('fa-spinner').removeClass('hidden');
             $.post(url, $(ele).closest('form').serialize(), function (data) {
                 $(ele).find('fa-spinner').addClass('hidden');
@@ -312,10 +316,10 @@
 
     }
 
-    function updateVariant(radio) {
-        $(radio).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
+    function updateVariant(element) {
+        $(element).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
         let attrCount = {{count($product->attrs)}};
-        let checkedAttrs = $("input[type=radio]:checked");
+        let checkedAttrs = $(selector);
         if(checkedAttrs.length === attrCount){
             let variants = _.reduce(checkedAttrs, function (variants, ele) {
                 if(!variants){
@@ -325,7 +329,20 @@
                 }
 
             }, null);
-            vm.setVariantById(variants[0]);
+
+            if(!variants.length){
+                vm.setVariantById(null);
+                $('#add-to-cart').attr('disabled', true);
+                $('#add-to-cart-unavailable').show();
+            }else{
+                vm.setVariantById(variants[0]);
+                $('#add-to-cart-unavailable').hide();
+                $('#add-to-cart').removeAttr('disabled');
+            }
+
+        }else{
+            $('#add-to-cart-unavailable').hide();
+            $('#add-to-cart').removeAttr('disabled');
         }
     }
 
