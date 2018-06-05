@@ -7,78 +7,22 @@
             <div class="container">
                 <div class="footer-link-list col-md-6">
                     <div class="group">
-                        <h5 class="general-title">About Us</h5>
-                        <ul class="list-unstyled list-styled">
-                            <li class="list-unstyled">
-                                <a href="./account.html">Store Locations</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Whosesalers</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Map Site</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="{{route('contactUsForm.view')}}">Contact Us</a>
-                            </li>
-                        </ul>
+                        {!! \Czone\Theme\Themes\ThemeHelper::themePosition('footer_menu_1') !!}
                     </div>
                 </div>
                 <div class="footer-link-list col-md-6">
                     <div class="group">
-                        <h5 class="general-title">Information</h5>
-                        <ul class="list-unstyled list-styled">
-                            <li class="list-unstyled">
-                                <a href="./account.html">Help & FAQs</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Advance Search</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Gift Cards</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Shop By Brands</a>
-                            </li>
-                        </ul>
+                        {!! \Czone\Theme\Themes\ThemeHelper::themePosition('footer_menu_2') !!}
                     </div>
                 </div>
                 <div class="footer-link-list col-md-6">
                     <div class="group">
-                        <h5 class="general-title">Account</h5>
-                        <ul class="list-unstyled list-styled">
-                            <li class="list-unstyled">
-                                <a href="./account.html">Preferences</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Order History</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Cart Page</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="./account.html">Sign In</a>
-                            </li>
-                        </ul>
+                        {!! \Czone\Theme\Themes\ThemeHelper::themePosition('footer_menu_3') !!}
                     </div>
                 </div>
                 <div class="footer-link-list col-md-6">
                     <div class="group">
-                        <h5 class="general-title">Customer</h5>
-                        <ul class="list-unstyled list-styled">
-                            <li class="list-unstyled">
-                                <a href="./search.html">Search Advanced</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="#">Return Policy</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="#">Privacy Policy</a>
-                            </li>
-                            <li class="list-unstyled">
-                                <a href="#">Help & Contact</a>
-                            </li>
-                        </ul>
+                        {!! \Czone\Theme\Themes\ThemeHelper::themePosition('footer_menu_4') !!}
                     </div>
                 </div>
             </div>

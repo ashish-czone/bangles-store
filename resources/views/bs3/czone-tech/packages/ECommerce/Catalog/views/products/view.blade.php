@@ -344,6 +344,9 @@
             $('#add-to-cart-unavailable').hide();
             $('#add-to-cart').removeAttr('disabled');
         }
+
+        $('#add-to-cart-success').addClass('hidden');
+        $('#add-to-cart-failed').addClass('hidden');
     }
 
     function activateOptions(ele) {

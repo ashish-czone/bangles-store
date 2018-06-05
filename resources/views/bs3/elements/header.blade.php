@@ -146,20 +146,7 @@
                                 </ul>
                             </div>
                             <div id="menu-items" class="collapse navbar-collapse">
-                                @php
-                                   $list = Czone\Theme\Menus\Models\MenuItem::where('menu_id', 1)->get();
-                                @endphp
-                                <ul class="nav navbar-nav hoverMenuWrapper">
-
-                                    @foreach($list as $item)
-                                        <li class="nav-item active">
-
-                                            <a href="{!! Route::has($item->route)?route($item->route, $item->params):$item->route !!}">
-                                                <span>{{$item->alt_label?$item->alt_label:$item->title}}</span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
+                                {!! \Czone\Theme\Themes\ThemeHelper::themePosition('top_menu') !!}
                             </div>
                         </div>
                     </nav>
