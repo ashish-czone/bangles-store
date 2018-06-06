@@ -4,7 +4,7 @@ import {
     View, StyleSheet
 } from 'react-native'
 
-export default class Grid extends Component {
+class Grid extends Component {
     constructor(props) {
         super(props)
     }
@@ -27,3 +27,4 @@ const styles = StyleSheet.create({
     }
 })
 
+module.exports = Grid

@@ -10,6 +10,8 @@ import {createStore, applyMiddleware} from 'redux';
 import {Provider} from 'react-redux'
 import allReducers from './src/ECommerce/Catalog/Reducers';
 import thunkMiddleware from 'redux-thunk'
+import {AppRegistry} from "react-native";
+import MyApp from './src/App'
 
 const store = createStore(
     allReducers,
@@ -67,3 +69,4 @@ export default class App extends Component {
     }
 }
 
+AppRegistry.registerComponent('ecommercematerialtheme', () => MyApp);
