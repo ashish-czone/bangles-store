@@ -32,7 +32,7 @@
                                 // shows total tax with total amount
                                 @endphp
                                 <tr>
-                                    <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]:null)}}" /></td>
+                                    <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
                                         <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->orderable->title}}</a>
 
