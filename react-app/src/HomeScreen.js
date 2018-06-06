@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import { Container, Header, Title, Content, Footer, FooterTab, Button, Left, Right, Body, Icon, Text, Drawer, Badge } from 'native-base';
 import Products from './ECommerce/Catalog/Components/products'
 import * as firebase from 'firebase';
-import { GiftedChat } from 'react-native-gifted-chat'
 
 // Initialize Firebase
 const firebaseConfig = {
@@ -22,40 +21,50 @@ export default class HomeScreen extends Component {
         messages: [],
     }
 
-    componentWillMount() {
-        this.setState({
-            messages: [
-                {
-                    _id: 1,
-                    text: 'Hello developer',
-                    createdAt: new Date(),
-                    user: {
-                        _id: 2,
-                        name: 'React Native',
-                        avatar: 'https://facebook.github.io/react/img/logo_og.png',
-                    },
-                },
-            ],
-        })
-    }
-
-
-    onSend(messages = []) {
-        this.setState(previousState => ({
-            messages: GiftedChat.append(previousState.messages, messages),
-        }))
-    }
-
     render() {
 
             return (
-                <GiftedChat
-                    messages={this.state.messages}
-                    onSend={messages => this.onSend(messages)}
-                    user={{
-                        _id: 1,
-                    }}
-                />
+                <Container>
+
+
+                    <Header>
+                        <Left>
+                            <Button transparent onPress={this.props.navigation.openDrawer}>
+                                <Icon name='menu' />
+                            </Button>
+                        </Left>
+                        <Body>
+                        <Title>Bangles Store</Title>
+                        </Body>
+                        <Right>
+                            <Button transparent onPress={this.props.navigation.openDrawer}>
+                                <Icon name='cart' />
+                                <Badge>
+                                    <Text>2</Text>
+                                </Badge>
+                            </Button>
+                        </Right>
+                    </Header>
+                    <Content>
+                        <Text>
+                            Welcome to our site!
+                        </Text>
+                        <Products {...this.props} title={'Latest Products'} type={'latest'}/>
+                        <Products {...this.props} title={'Featured Products'} type={'featured'}/>
+                    </Content>
+                    <Footer>
+                        <FooterTab>
+                            <Button full>
+                                <Text>Cart</Text>
+                            </Button>
+                        </FooterTab>
+                        <FooterTab>
+                            <Button full>
+                                <Text>Wishlist</Text>
+                            </Button>
+                        </FooterTab>
+                    </Footer>
+                </Container>
             )
 
     }

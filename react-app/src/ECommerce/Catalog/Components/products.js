@@ -29,7 +29,12 @@ class Products extends Component{
 
                 <Content padder>
                     <H2>{this.props.title}</H2>
-                    <ScrollView horizontal={true}>
+                    <ScrollView
+                        contentContainerStyle={{ paddingLeft: 15 }}
+                        horizontal={true}
+                        showsHorizontalScrollIndicator={false}
+                        scrollEventThrottle={200}
+                    >
                     {this.props.products.map((product, index) => {
                         return <Card key={index} >
 
