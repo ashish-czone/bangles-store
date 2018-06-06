@@ -61,7 +61,7 @@ export default class App extends Component {
         }else{
             return (
                 <Provider store= {store}>
-                    <Drawer/>
+                    <MyApp/>
                 </Provider>
             );
         }
@@ -69,4 +69,3 @@ export default class App extends Component {
     }
 }
 
-AppRegistry.registerComponent('ecommercematerialtheme', () => MyApp);
