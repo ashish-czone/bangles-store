@@ -46,12 +46,13 @@
                                     <div id="product-image" class="product-image row ">
                                         <div id="detail-left-column" class="hidden-xs left-coloum col-sm-6 col-sm-6 fadeInRight not-animated" data-animate="fadeInRight">
                                             <div id="gallery_main" class="product-image-thumb thumbs full_width ">
+                                                {!! $product->images !!}
                                                 <ul class="slide-product-image">
                                                     @php $count=0  @endphp
                                                     @foreach($product->images as $img)
                                                         <li class="image">
                                                         <a href="{{$img->file}}" class="cloud-zoom-gallery {{!$count?'active':''}}">
-                                                            <img src="{{$img->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]}}" alt="{{$img->alt?$img->alt:$product->title}}">
+                                                            <img src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
                                                         </a>
                                                     </li>
                                                         @php $count++ @endphp

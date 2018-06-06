@@ -8,7 +8,7 @@
                         <div id="home_fp">
                             @foreach($products as $key=>$product)
                             <div class="element no_full_width not-animated" data-animate="fadeInUp" data-delay="{{$key*200}}">
-                                @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#quick-shop-modal'])
+                                @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#quick-shop-modal', 'thumbnail' => 'MEDIUM'])
                                 @endcomponent
                             </div>
                             @endforeach
