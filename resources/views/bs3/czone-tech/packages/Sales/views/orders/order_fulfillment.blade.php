@@ -31,7 +31,7 @@
                             <tr>
                                 <td>
                                     <div class="aspect-ratio aspect-ratio--square aspect-ratio--square--50">
-                                        <img width="150" title="{{$item->orderable->title}}" class="img-responsive" src="{{$item->orderable->image?$item->orderable->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_SMALL]:\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}" alt="{{$item->orderable->title}}" />
+                                        <img width="150" title="{{$item->orderable->title}}" class="img-responsive" src="{{$item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}" alt="{{$item->orderable->title}}" />
                                     </div>
                                 </td>
                                 <td>

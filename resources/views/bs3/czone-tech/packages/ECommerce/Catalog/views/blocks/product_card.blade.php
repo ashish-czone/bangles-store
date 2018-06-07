@@ -1,7 +1,7 @@
 <ul class="row-container list-unstyled clearfix">
     <li class="row-left">
         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
-            <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:null)}}" class="img-responsive" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
+            <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
             <span class="sale_banner">
                 @if($product->compare_at_price)
 				    <span class="sale_text">Sale</span>
