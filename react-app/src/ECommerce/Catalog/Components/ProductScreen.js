@@ -1,11 +1,13 @@
 import React, { Component } from 'react';
-import { Container, Content, Text, Card, Header, Body, Button, Title, CardItem, H2, Left, Icon, Right, Footer, FooterTab, Badge } from 'native-base';
+import { Container, Content, Text, Card, Body, Button, Title, CardItem, H2, Left, Icon, Right, Footer, FooterTab, Badge } from 'native-base';
 import { fetchProductDetail } from '../Actions/index.js';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import {Image, ScrollView, StyleSheet, View} from 'react-native'
 import PropTypes from 'prop-types'
-import Swiper from 'react-native-swiper';
+import Header from './../../../resources/components/Header'
+import Carousel from 'react-native-snap-carousel';
+
 
 const styles = StyleSheet.create({
     wrapper: {
@@ -35,55 +37,28 @@ class ProductScreen extends Component{
 
         return(
             <Container>
-
-
-                <Header>
-                    <Left>
-                        <Button transparent onPress={this.props.navigation.openDrawer}>
-                            <Icon name='menu' />
-                        </Button>
-                    </Left>
-                    <Body>
-                    <Title>Product</Title>
-                    </Body>
-                    <Right>
-                        <Button transparent onPress={this.props.navigation.openDrawer}>
-                            <Icon name='cart' />
-                            <Badge>
-                                <Text>2</Text>
-                            </Badge>
-                        </Button>
-                    </Right>
-                </Header>
-                <Content>
+                <Header navigation={this.props.navigation} title="Product Screen"/>
+                <ScrollView>
                     <H2>{this.props.product.title}</H2>
                     {this.props.product.images &&
-                        <Swiper style={styles.wrapper} showsButtons={true}>
-                            {this.props.product.images.map(function (image, index) {
-                                return <View style={styles.slide} key={index}>
-                                    <Image source={{uri:image.file_thumbnails.THUMB_IMAGE_GALLERY_BIG}}
-                                           style={{width: 300, height: 300}}
-                                    />
+                    <Carousel
+                        ref={(c) => { this._carousel = c; }}
+                        data={this.props.product.images}
+                        renderItem={({item, index}) => {
+                            return (
+                                <View style={styles.slide}>
+                                    <Image source={{uri:item.file_thumbnails.small}} style={{width: 300, height: 300}}/>
+                                    <Text style={styles.title}>{ item.file_thumbnails.small }</Text>
                                 </View>
-
-                            })}
-
-                        </Swiper>
+                            );
+                        }}
+                        sliderWidth={300}
+                        itemWidth={280}
+                    />
                     }
 
-                </Content>
-                <Footer>
-                    <FooterTab>
-                        <Button full>
-                            <Text>Cart</Text>
-                        </Button>
-                    </FooterTab>
-                    <FooterTab>
-                        <Button full>
-                            <Text>Wishlist</Text>
-                        </Button>
-                    </FooterTab>
-                </Footer>
+                </ScrollView>
+
             </Container>
 
         );
