@@ -381,7 +381,9 @@
                     "'": '&#039;'
                 };
 
-                return text + "".replace(/[&<>"']/g, function(m) { return map[m]; });
+                text = text.toString().replace(/[&<>"']/g, function(m) { return map[m]; });
+
+                return text;
             }
 
             function filterClasses(classes) {
