@@ -23,6 +23,9 @@ import Icon from 'react-native-vector-icons/FontAwesome'
 import Header from './../resources/components/Header'
 
 import homeData from './../data/home'
+import {bindActionCreators} from "redux";
+import {addProduct, fetchProducts, listProducts} from "../ECommerce/Catalog/Actions";
+import {connect} from "react-redux";
 
 var {height, width} = Dimensions.get('window');
 const initWidth = width;
@@ -30,7 +33,7 @@ const initHeight = initWidth * (500/900)
 
 class Home extends Component {
     static navigationOptions = {
-        drawerLabel: 'Example Home',
+        drawerLabel: 'Home',
         drawerIcon: ({ tintColor }) => (
             <Icon style={styles.icon} name='home' size={20}/>
         ),
@@ -38,15 +41,21 @@ class Home extends Component {
 
     constructor(props) {
         super(props)
+        this.props.fetchProducts('featured');
+        this.props.fetchProducts('latest');
+    }
+
+    _pressProduct(itemId){
+        this.props.navigation.navigate('Product', {'id': itemId})
     }
 
     render() {
         return (
             <Container>
-                <Header navigation={this.props.navigation} title="Example Home Screen"/>
+                <Header navigation={this.props.navigation} title="Home Screen"/>
                 <ScrollView>
-                    {this._renderGridList(homeData.grid_fashion)}
-                    {this._renderSwiperList(homeData.fashions)}
+                    {this._renderGridList(this.props.featured)}
+                    {this._renderSwiperList(this.props.latest)}
                 </ScrollView>
             </Container>
         )
@@ -58,7 +67,7 @@ class Home extends Component {
                 <Swiper>
                     {
                         data.items.map((item, idx) => {
-                            return <SwiperProductThumb key={idx} { ...item }/>
+                            return <SwiperProductThumb onPress={() => this._pressProduct(item.id)} key={idx} { ...item }/>
                         })
                     }
                 </Swiper>
@@ -72,7 +81,7 @@ class Home extends Component {
                 <Grid>
                     {
                         data.items.map((item, idx) => {
-                            return <GridProductThumb key={idx} { ...item }/>
+                            return <GridProductThumb onPress={() => this._pressProduct(item.id)} key={idx} { ...item }/>
                         })
                     }
                 </Grid>
@@ -132,4 +141,15 @@ const styles = StyleSheet.create({
     }
 })
 
-module.exports = Home
+function mapStateToProps(state, props){
+    return{
+        featured : state.featured,
+        latest : state.latest
+    };
+}
+
+function matchDispatchToProps(dispatch, props){
+    return bindActionCreators({addProduct: addProduct, fetchProducts: fetchProducts, listProducts:listProducts}, dispatch)
+}
+
+export default connect(mapStateToProps, matchDispatchToProps)(Home);

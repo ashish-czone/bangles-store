@@ -18,11 +18,13 @@ class SwiperProductThumb extends Component {
 
         return (
             <TouchableOpacity style={ styles.holder } onPress={ this.props.onPress }>
-                <Image style={ styles.productImage } source={{ uri: this.props.imageUri }} />
+                {this.props.image &&
+                    <Image style={ styles.productImage } source={{ uri: this.props.image.file_thumbnails.small }} />
+                }
                 <Text style={ styles.name } ellipsizeMode='tail' numberOfLines={2}>
-                    { this.props.name }
+                    { this.props.title }
                 </Text>
-                <Text>${ this.props.prize }</Text>
+                <Text>${ this.props.price }</Text>
             </TouchableOpacity>
         )
     }

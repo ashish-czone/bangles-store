@@ -26,6 +26,7 @@ import ListSwiper               from './screens/Listing/ListSwiper'
 
 
 import DrawerContent from './DrawerContent'
+import ProductScreen from "./ECommerce/Catalog/Components/ProductScreen";
 
 const options = {
     contentComponent: DrawerContent,
@@ -61,15 +62,19 @@ const styles = StyleSheet.create({
 const LineT = () => <View><Text>yy</Text></View>
 
 const routerConfig = {
+    Home: {
+        screen: Home,
+    },
     ListSwiper: {
         screen: ListSwiper,
     },
     ListGrid: {
         screen: ListGrid,
     },
-    Home: {
-        screen: Home,
+    Product:{
+        screen: ProductScreen
     },
+
 }
 
 const MyApp = createDrawerNavigator(routerConfig , options );

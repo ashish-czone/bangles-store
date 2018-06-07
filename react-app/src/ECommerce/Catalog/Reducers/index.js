@@ -4,8 +4,26 @@ const initialState = {
     isFetching: false,
     didInvalidate: false,
     products: {},
-    featured: [],
-    latest: [],
+    featured: {
+        title: 'Featured',
+        description: 'Best sale today',
+        items:[
+            /*{
+                title: "Product Name",
+                price: "50.00",
+                image: {
+                    file_thumbnails: {
+                        small:"https://images-na.ssl-images-amazon.com/images/I/81q648i%2BXgL._SX522_.jpg"
+                    }
+                }
+            }*/
+        ]
+    },
+    latest: {
+        title: 'Latest',
+        description: 'Best sale today',
+        items:[]
+    },
     productPaginator: {}
 }
 
@@ -13,12 +31,16 @@ function catalogApp(state = initialState, action){
     switch (action.type) {
         case "featured":
             return Object.assign({}, state, {
-                featured: action.products
+                featured: Object.assign({}, state.featured, {
+                    items: action.products
+                })
             });
 
         case "latest":
             return Object.assign({}, state, {
-                latest: action.products
+                latest: Object.assign({}, state.latest, {
+                    items: action.products
+                })
             });
 
         case "paginatedProducts":
