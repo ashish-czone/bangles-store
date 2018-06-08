@@ -7,7 +7,6 @@
                 <input type="hidden" name="_token" value="{{csrf_token()}}">
                 <div class="text-success hidden" id="success-message">Thank you for subscribing.</div>
                 <div class="text-danger hidden" id="failure-message"></div>
-                <span class="news-desc">We promise only send the good things</span>
                 <div class="group_input">
                     <input class="form-control" required type="email" placeholder="Your Email Address" name="email" id="email-input">
                     <div class="unpadding-top"><button class="btn btn-1" type="submit"><i class="fa fa-paper-plane"></i></button></div>
