@@ -26,7 +26,7 @@
                                 <h1 id="page-title">Register</h1>
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
-                                {!! \BsForm::open(['route' => 'customer.postRegister', 'onsubmit' => 'javascript:submitForm(event)']) !!}
+                                {!! \BsForm::open(['route' => 'customer.postRegister']) !!}
                                     <ul id="register-form" class="row list-unstyled">
                                         <li id="first_namef">
                                             <label class="control-label" for="first_name">Name <span class="req">*</span></label>
