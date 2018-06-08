@@ -4,13 +4,13 @@
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
                             <a v-if="product.image" class="main-image">
-                                <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt=""/>
+                                <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" alt=""/>
                             </a>
 
                             <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">
                                 @foreach($product->images as $image)
-                                <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" data-zoom-image="{{$image->file}}">
-                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails[\Czone\ECommerce\Catalog\Models\ProductImage::THUMB_IMAGE_GALLERY_BIG]:NULL)}}" alt="{{$image->alt?$image->alt:$product->title}}"/>
+                                <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails['LARGE']:NULL)}}" data-zoom-image="{{$image->file}}">
+                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails['LARGE']:NULL)}}" alt="{{$image->alt?$image->alt:$product->title}}"/>
                                 </a>
                                 @endforeach
                             </div>
