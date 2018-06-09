@@ -1026,7 +1026,7 @@ form.comment-form{margin-top:20px;}
 .product-page #product-image .product-image-wrapper .owl-wrapper-outer .owl-wrapper .owl-item{max-width:41px;margin-right:11px;}
 .bx-wrapper .bx-controls-direction a.disabled{color:#efefef;display:none;}
 .bx-wrapper .bx-viewport ul.slide-product-image{vertical-align:top;}
-#product-image .image.featured img{min-height:0px;display:inline;visibility:visible;zoom:1;opacity:1;background:none;cursor:pointer;margin:0 auto;width:100%;position:relative;}
+#product-image .image.featured img{min-height:0px;display:inline;visibility:visible;zoom:1;opacity:1;background:none;cursor:pointer;margin:0 auto;position:relative;}
 #product-image .image.featured a{display:block;}
 .panel-title{margin-left:-15px;}
 .panel-title > a.collapsed{color:#000000;}

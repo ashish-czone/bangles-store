@@ -161,7 +161,7 @@ header#top.affix #umbrella .cart-link:after{margin-top:17px;}
 .nav-item .dropdown-menu,
 .mega-menu .dropdown-menu,
 #umbrella .dropdown-menu,
-.login .dropdown-menu{left:-5px;display:block !important;opacity:0;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";filter:alpha(opacity=0);transform:translateYtranslateY(20px);-moz-transform:translateY(20px);-o-transform:translateY(20px);-webkit-transform:translateY(20px);-ms-transform:translateY(20px);transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-moz-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-o-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-webkit-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-ms-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;visibility:hidden;}
+.login .dropdown-menu{left:-5px;display:block !important;opacity:0;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";filter:alpha(opacity=0);-moz-transform:translateY(20px);-o-transform:translateY(20px);-webkit-transform:translateY(20px);-ms-transform:translateY(20px);transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-moz-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-o-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-webkit-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;-ms-transition:visibility 0s ease-in-out 0.4s, transform 0.4s ease-in-out 0s, opacity 0.4s ease-in-out 0s;visibility:hidden;}
 .nav-item:hover .dropdown-menu,
 .mega-menu:hover .dropdown-menu,
 #umbrella:hover .dropdown-menu,
@@ -1026,7 +1026,7 @@ form.comment-form{margin-top:20px;}
 .product-page #product-image .product-image-wrapper .owl-wrapper-outer .owl-wrapper .owl-item{max-width:41px;margin-right:11px;}
 .bx-wrapper .bx-controls-direction a.disabled{color:#efefef;display:none;}
 .bx-wrapper .bx-viewport ul.slide-product-image{vertical-align:top;}
-#product-image .image.featured img{min-height:0px;display:inline;visibility:visible;zoom:1;opacity:1;background:none;cursor:pointer;margin:0 auto;width:100%;position:relative;}
+#product-image .image.featured img{min-height:0px;display:inline;visibility:visible;zoom:1;opacity:1;background:none;cursor:pointer;margin:0 auto;position:relative;}
 #product-image .image.featured a{display:block;}
 .panel-title{margin-left:-15px;}
 .panel-title > a.collapsed{color:#000000;}
