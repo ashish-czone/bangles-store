@@ -37,7 +37,7 @@ class CatalogScreen extends Component {
                 </Header>
                 <Content>
                     {this.props.productPaginator.data && this.props.productPaginator.data.map(function (product, index) {
-                        return <Image key={index} source={{uri: product.image.file_thumbnails.THUMB_SLIDER}}
+                        return <Image key={index} source={{uri: product.image.file_thumbnails.MEDIUM}}
                                       style={{width: 200, height: 200}}
                         />
                     })}

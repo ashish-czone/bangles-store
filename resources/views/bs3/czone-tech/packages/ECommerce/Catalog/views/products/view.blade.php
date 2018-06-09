@@ -48,33 +48,32 @@
                                             <div id="gallery_main" class="product-image-thumb thumbs full_width ">
 
                                                 <ul class="slide-product-image">
-                                                    @php $count=0  @endphp
-                                                    @foreach($product->images as $img)
+
+                                                    @foreach($product->images as $index => $img)
                                                         <li class="image">
-                                                        <a href="{{$img->file}}" class="cloud-zoom-gallery {{!$count?'active':''}}">
-                                                            <img src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
-                                                        </a>
-                                                    </li>
-                                                        @php $count++ @endphp
+                                                            <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
+                                                                <img data-big-image="{{$img->file_thumbnails['LARGE']}}" data-zoom-image="{{$img->file}}" src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
+                                                            </a>
+                                                        </li>
                                                     @endforeach
                                                 </ul>
                                             </div>
                                         </div>
                                         @if($product->image)
                                         <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
-                                            <img src="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
+                                            <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
                                         </div>
                                         @endif
 
                                         <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width ">
                                             <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
-                                                @if($product->image)
+                                                @foreach($product->images as $index => $img)
                                                     <li class="image">
-                                                    <a href="{{$product->title}}" class="cloud-zoom-gallery active">
-                                                        <img src="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
-                                                    </a>
-                                                </li>
-                                                @endif
+                                                        <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
+                                                            <img data-big-image="{{$img->file_thumbnails['LARGE']}}" data-zoom-image="{{$img->file}}" src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
+                                                        </a>
+                                                    </li>
+                                                @endforeach
 
                                             </ul>
                                         </div>
@@ -192,43 +191,13 @@
                                                         <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                     </div>
                                                 </div>
-                                                {{--<ul id="tabs_detail" class="tabs-panel-detail hidden-xs hidden-sm">
-                                                    <li class="first">
-                                                        <h5><a href="#pop-one" class="fancybox">Measurements &amp; Specs</a></h5>
-                                                    </li>
-                                                    <li>
-                                                        <h5><a href="#pop-two" class="fancybox">Shipping &amp; Returns</a></h5>
-                                                    </li>
-                                                    <li>
-                                                        <h5><a href="#pop-three" class="fancybox">Size Charts</a></h5>
-                                                    </li>
-                                                </ul>
-                                                <div id="pop-one" style="display: none;">
-                                                    <img src="{{ asset( theme_url('images/demo_870x580.png'))}}" alt="">
-                                                </div>
-                                                <div id="pop-two" style="display: none;">
-                                                    <h5>Returns Policy</h5>
-                                                    <p>
-                                                        You may return most new, unopened items within 30 days of delivery for a full refund. We'll also pay the return shipping costs if the return is a result of our error (you received an incorrect or defective item, etc.).You should expect to receive your refund within four weeks of giving your package to the return shipper, however, in many cases you will receive a refund more quickly. This time period includes the transit time for us to receive your return from the shipper (5 to 10 business days), the time it takes us to process your return once we receive it (3 to 5 business days), and the time it takes your bank to process our refund request (5 to 10 business days).If you need to return an item, simply login to your account, view the order using the 'Complete Orders' link under the My Account menu and click the Return Item(s) button. We'll notify you via e-mail of your refund once we've received and processed the returned item.
-                                                    </p>
-                                                    <br>
-                                                    <h5>Shipping</h5>
-                                                    <p>
-                                                        We can ship to virtually any address in the world. Note that there are restrictions on some products, and some products cannot be shipped to international destinations.When you place an order, we will estimate shipping and delivery dates for you based on the availability of your items and the shipping options you choose. Depending on the shipping provider you choose, shipping date estimates may appear on the shipping quotes page.Please also note that the shipping rates for many items we sell are weight-based. The weight of any such item can be found on its detail page. To reflect the policies of the shipping companies we use, all weights will be rounded up to the next full pound.
-                                                    </p>
-                                                </div>
-                                                <div id="pop-three" style="display: none;">
-                                                    <img src="{{ asset( theme_url('images/demo_870x580.png'))}}" alt="">
-                                                </div>--}}
+
                                             </div>
                                         </div>
                                     </div>
 
 
                                 </div>
-
-                                <!--------reviews-------->
-                                <!--------reviews-------->
                             </div>
 
                             <!-- Related Products -->
@@ -244,6 +213,12 @@
 @endsection
 
 @push('script')
+    <script type="application/javascript" src="{{asset(theme_url('js/jquery.elevatezoom.js'))}}"></script>
+    <script>
+        $(function () {
+            $('#big-image').elevateZoom();
+        })
+    </script>
 <script>
     var vm = new Vue({
         el: '#product',
@@ -374,7 +349,7 @@
 
     function updateBigImage(e) {
         $('#big-image').attr('src', $(e).attr('data-big-image'));
-        $('#big-image').attr('data-zoom-image', $(e).attr('data-big-image'));
+        $('#big-image').attr('data-zoom-image', $(e).attr('data-zoom-image'));
         let currentIndex = $(e).closest('.slick-slide').data('slickIndex');
         let gallery = $('#image-gallery');
         if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex + 1) + '][aria-hidden=\'true\']').length) {

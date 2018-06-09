@@ -25,9 +25,12 @@ var isMobile = {
     }
 };
 
-var switchImage = function(newImageSrc, newImage, mainImageDomEl) {
+var switchImage = function(bigImage, zoomImage, mainImageDomEl) {
   
-  jQuery(mainImageDomEl).attr('src', newImageSrc);
+  jQuery(mainImageDomEl).attr('src', bigImage);
+  var ez = jQuery(mainImageDomEl).data('elevateZoom');
+  ez.swaptheimage(bigImage, zoomImage);
+
   $(mainImageDomEl).parents('a').attr('href', newImageSrc);
 
   
@@ -834,7 +837,7 @@ jQuery(document).ready(function($) {
     e.preventDefault();
     parent.find('.cloud-zoom-gallery').removeClass('active');
     $this.addClass('active');
-    switchImage($(this).attr('href'), null, $('.featured img')[0]);
+    switchImage($(this).find('img').attr('data-big-image'), $(this).find('img').attr('data-zoom-image'), $('.featured img')[0]);
   });
   
   /* DETECT PLATFORM */

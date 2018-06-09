@@ -31,7 +31,7 @@ class ProductScreen extends Component{
         let images = [];
         _.each(this.props.product.images, (image) => {
             images.push({
-                source: {uri: image.file_thumbnails.THUMB_IMAGE_GALLERY_BIG}
+                source: {uri: image.file_thumbnails.LARGE}
             })
         });
 
@@ -47,8 +47,8 @@ class ProductScreen extends Component{
                         renderItem={({item, index}) => {
                             return (
                                 <View style={styles.slide}>
-                                    <Image source={{uri:item.file_thumbnails.small}} style={{width: 300, height: 300}}/>
-                                    <Text style={styles.title}>{ item.file_thumbnails.small }</Text>
+                                    <Image source={{uri:item.file_thumbnails.MEDIUM}} style={{width: 300, height: 300}}/>
+                                    <Text style={styles.title}>{ item.file_thumbnails.MEDIUM }</Text>
                                 </View>
                             );
                         }}
