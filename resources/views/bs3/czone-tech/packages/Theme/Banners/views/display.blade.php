@@ -1,7 +1,7 @@
 <div class="home-slider-wrapper clearfix">
     <div class="camera_wrap" id="home-slider">
         @foreach($banners as $banner)
-        <div data-src="{{$banner->image}}">
+        <div data-src="{{$banner->image->file}}">
             <div class="camera_caption camera_title_1 fadeIn">
                 <a href="{{url($banner->link?$banner->link:'/#')}}" style="color:#010101;">{{$banner->top_text}}</a>
             </div>

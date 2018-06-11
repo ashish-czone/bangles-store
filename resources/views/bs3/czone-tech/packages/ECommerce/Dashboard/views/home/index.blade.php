@@ -17,6 +17,8 @@
 
                             {!! block(\Czone\ECommerce\Catalog\Widgets\FeaturedProductsWidget::class, 'display', ['options' => ['limit' => 10]]) !!}
 
+                            {!! block(\Czone\Theme\Testimonials\Widgets\TestimonialWidget::class, 'display', ['options' => ['show_image' => true]]) !!}
+
                             {!! view('theme::home_partners') !!}
                         </div>
                     </section>
