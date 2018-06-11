@@ -7,7 +7,11 @@
                         <a href="{{$link['href']}}" class="homepage-link" title="{{$link['title']}}">{{$link['title']}}</a>
                         <span>/</span>
                     @else
-                        <span class="page-title">{{$link['title']}}</span>
+                        @if(isset($link['link']) && $link['href'])
+                            <a href="{{$link['href']}}" class="homepage-link" title="{{$link['title']}}">{{$link['title']}}</a>
+                        @else
+                            <span class="page-title">{{$link['title']}}</span>
+                        @endif
                     @endif
                 @endforeach
             </div>
