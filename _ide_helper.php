@@ -1,7 +1,7 @@
 <?php
 /**
  * A helper file for Laravel 5, to provide autocomplete information to your IDE
- * Generated for Laravel 5.5.39 on 2018-06-05 10:42:57.
+ * Generated for Laravel 5.5.39 on 2018-06-11 13:00:33.
  *
  * This file should not be included in your code, only analyzed by your IDE!
  *
@@ -17196,16 +17196,6 @@ namespace Czone\Core\Api\Facades {
         public static function fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData = null, $galleryOptions = array())
         {
             return \Czone\Core\Api\Classes\BootstrapForm::fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData, $galleryOptions);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function media($name, $data, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::media($name, $data, $options);
         }
         
         /**
