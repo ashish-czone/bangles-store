@@ -19,7 +19,6 @@
 
                             {!! block(\Czone\Theme\Testimonials\Widgets\TestimonialWidget::class, 'display', ['options' => ['show_image' => true]]) !!}
 
-                            {!! view('theme::home_partners') !!}
                         </div>
                     </section>
                 </div>
