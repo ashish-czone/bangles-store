@@ -7,7 +7,7 @@
         <div class="panel-body">
             <div class="row">
                 <h1>Order #{{$model->id}}</h1>
-                <div class="col-md-9">
+                <div class="col-md-18">
 
                     <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
                     <p><a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a></p>
@@ -88,7 +88,7 @@
                         <span>Canceled</span>
                     @endif
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-6">
                     <h3>Billing Address</h3>
                     <h4>{{$model->customer->name}}</h4>
                     <p class="bold">Payment Status: {{$model->payment_status}}</p>
