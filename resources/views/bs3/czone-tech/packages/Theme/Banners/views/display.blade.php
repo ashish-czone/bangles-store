@@ -3,13 +3,13 @@
         @foreach($banners as $banner)
         <div data-src="{{$banner->image->file}}">
             <div class="camera_caption camera_title_1 fadeIn">
-                <a href="{{url($banner->link?$banner->link:'/#')}}" style="color:#010101;">{{$banner->top_text}}</a>
+               {!! $banner->top_text !!}
             </div>
             <div class="camera_caption camera_caption_1 fadeIn" style="color: rgb(1, 1, 1);">
-                {{$banner->center_text}}
+                {!! $banner->center_text !!}
             </div>
             <div class="camera_cta_1">
-                <a href="{{url($banner->link?$banner->link:'/#')}}" class="btn">{{$banner->link_text}}</a>
+                <a href="{{url($banner->link?$banner->link:'/#')}}" class="btn">{!! $banner->link_text !!}</a>
             </div>
         </div>
         @endforeach

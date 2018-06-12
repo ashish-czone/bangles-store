@@ -9,20 +9,7 @@
         <div id="content" class="clearfix">
             <!-------BREADCRUMB------->
 
-        {!! \Czone\Theme\ThemeHelper::breadcrumbs(!$product->categories->isEmpty()?[
-                   [
-                       'title' =>  'Home',
-                       'href'  =>  route('home')
-                   ],
-                   [
-                       'title' => 'Catalog',
-                       'href'  =>  route('category.view', ['category' => $product->categories[0]->slug])
-                   ],
-                   [
-                        'title' =>  $product->title,
-                        'href'  =>  '#'
-                   ]
-           ]:[
+        {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                    [
                        'title' =>  'Home',
                        'href'  =>  route('home')
@@ -30,7 +17,9 @@
                    [
                         'title' =>  $product->title,
                         'href'  =>  '#'
-                   ]]) !!}
+                   ]])
+
+                   !!}
             <!-------BREADCRUMB------->
 
             <section class="content">
