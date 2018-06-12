@@ -71,6 +71,7 @@
         @endif
 
     @endforeach
+
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
 

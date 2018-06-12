@@ -7,7 +7,7 @@
 
 
             <div class="col-md-14">
-                <div class="panel-group" id="accordion">
+                <div class="panel-group accordion" id="accordion">
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h4 class="panel-title">
