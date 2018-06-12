@@ -73,3 +73,5 @@ div.jGrowl div.jGrowl-closer:hover{color:#a07936;}
 .skrollr-mobile .skrollable{position:absolute;}
 .skrollable .skrollable{position:absolute;}
 .skrollable .skrollable .skrollable{position:static;}
+
+.affix{top:0}
