@@ -61,7 +61,7 @@
                                                             $product = $item->cartable;
                                                         @endphp
                                                         <tr class="item donec-condime-fermentum">
-                                                    <td class="title text-left">
+                                                    <td class="title text-left" data-title="Item">
                                                         <ul class="list-inline">
                                                             <li class="image">
                                                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
@@ -78,14 +78,14 @@
                                                             </li>
                                                         </ul>
                                                     </td>
-                                                    <td class="title-1">
+                                                    <td class="title-1" data-title="Price">
                                                         {{$product->formatted_price}}
                                                     </td>
-                                                    <td>
+                                                    <td data-title="Quantity">
                                                         {!! BsForm::hidden('cartItems['.$item->id.'][id]', $item->id) !!}
                                                         <input class="form-control input-1 replace" maxlength="5" size="5" id="updates_3947646083" name="cartItems[{{$item->id}}][quantity]" value="{{$item->quantity}}">
                                                     </td>
-                                                    <td class="total title-1">
+                                                    <td class="total title-1" data-title="Total">
                                                         {{config('catalog.currency_symbol')}} {{$product->price*$item->quantity}}
                                                     </td>
                                                     <td class="action">
@@ -112,7 +112,7 @@
                                                     <td class="update-quantities">
                                                         <button type="submit" id="update-cart" class="btn btn-2" name="update">Update Qty</button>
                                                     </td>
-                                                    <td class="subtotal title-1">
+                                                    <td class="subtotal title-1" data-title="Total">
                                                         {{config('catalog.currency_symbol')}} {{$cart->amount}}
                                                     </td>
                                                     <td>

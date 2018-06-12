@@ -1,75 +1,94 @@
 @extends('layouts.app')
 @section('content')
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-                <h3>Checkout</h3>
-        </div>
+    <div class="container">
+        <h3>Checkout</h3>
+        {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+        <div class="row">
 
-        <div class="panel-body">
-            {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
 
-            <div class="col-md-8">
-                <h4>Shipping Address</h4>
-                @if($addresses)
-                    {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
-                @endif
-                {!! BsForm::text('shippingAddress[address1]',  'Address1', null, ['id' => 'shipping_address1']) !!}
-                {!! BsForm::text('shippingAddress[address2]', 'Address2', null, ['id' => 'shipping_address2']) !!}
-                {!! BsForm::text('shippingAddress[city]', 'City', null, ['id' => 'shipping_city']) !!}
-                {!! BsForm::text('shippingAddress[state]', 'State', null, ['id' => 'shipping_state']) !!}
-                {!! BsForm::select('shippingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code']) !!}
-                {!! BsForm::text('shippingAddress[zip]', 'Zip', null, ['id' => 'shipping_zip']) !!}
+            <div class="col-md-14">
+                <div class="panel-group" id="accordion">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">1. Shipping Address?</a>
+                            </h4>
+                        </div>
+                        <div id="collapseOne" class="panel-collapse collapse in">
+                            <div class="panel-body">
+                                @if($addresses)
+                                    {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
+                                @endif
+                                {!! BsForm::text('shippingAddress[address1]',  'Address Line1', null, ['id' => 'shipping_address1']) !!}
+                                {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
+                                {!! BsForm::text('shippingAddress[city]', 'City', null, ['id' => 'shipping_city']) !!}
+                                {!! BsForm::text('shippingAddress[state]', 'State', null, ['id' => 'shipping_state']) !!}
+                                {!! BsForm::select('shippingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code']) !!}
+                                {!! BsForm::text('shippingAddress[zip]', 'Zip', null, ['id' => 'shipping_zip']) !!}
 
-                    <ul>
-                        <li>
-                            {!! BsForm::radios('billing_address', 'Billing Address', ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
-                        </li>
-                        <li>
-
-                        </li>
-                    </ul>
-                    @php
-                        $session = Session::get(Request::route('key'));
-                    @endphp
-                    <div id="billing-address" @if(!isset($session['billing_address'])  || $session['billing_address']=='as_shipping') hidden @endif>
-
-                        <h4>Billing Address</h4>
-
-                        @if($addresses)
-                            {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
-                        @endif
-                        {!! BsForm::text('billingAddress[address1]', 'Address1', null, ['id' => 'billing_address1']) !!}
-                        {!! BsForm::text('billingAddress[address2]', 'Address2', null, ['id' => 'billing_address2']) !!}
-                        {!! BsForm::text('billingAddress[city]', 'City', null, ['id' => 'billing_city']) !!}
-                        {!! BsForm::text('billingAddress[state]', 'State', null, ['id' => 'billing_state']) !!}
-                        {!! BsForm::select('billingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country']) !!}
-                        {!! BsForm::text('billingAddress[zip]', 'Zip', null, ['id' => 'billing_zip']) !!}
+                            </div>
+                        </div>
                     </div>
 
-            </div>
 
-            <div class="col-md-8">
-                <h4>Payment</h4>
-                @if($paymentMethods)
-                    {!! BsForm::radios('payment_method_id', 'Payment Method', $paymentMethods->pluck('title', 'id')) !!}
-                @endif
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">2. Billing Address</a>
+                            </h4>
+                        </div>
+                        <div id="collapseTwo" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
+                                @php
+                                    $session = Session::get(Request::route('key'));
+                                @endphp
+                                <div id="billing-address" @if(!isset($session['billing_address'])  || $session['billing_address']=='as_shipping') hidden @endif>
 
+                                    @if($addresses)
+                                        {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
+                                    @endif
+                                    {!! BsForm::text('billingAddress[address1]', 'Address Line1', null, ['id' => 'billing_address1']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
+                                    {!! BsForm::text('billingAddress[city]', 'City', null, ['id' => 'billing_city']) !!}
+                                    {!! BsForm::text('billingAddress[state]', 'State', null, ['id' => 'billing_state']) !!}
+                                    {!! BsForm::select('billingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country']) !!}
+                                    {!! BsForm::text('billingAddress[zip]', 'Zip', null, ['id' => 'billing_zip']) !!}
+                                </div>
 
-                <div>
-                    {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree">3. Payment Method</a>
+                            </h4>
+                        </div>
+                        <div id="collapseThree" class="panel-collapse collapse">
+                            <div class="panel-body">
+
+                                @if($paymentMethods)
+                                    {!! BsForm::radios('payment_method_id', 'Payment Method', $paymentMethods->pluck('title', 'id')) !!}
+                                @endif
+
+                                {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
+                                    {!! BsForm::submit('Place Order') !!}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-8">
+            <div class="col-md-10">
                 <h4>Order Review</h4>
                 {!! block(\Czone\ECommerce\Cart\Controllers\CartController::class, 'compactCart') !!}
-
-                {!! BsForm::submit('Place Order') !!}
             </div>
 
-            {!! BsForm::close() !!}
-        </div>
 
+        </div>
+        {!! BsForm::close() !!}
     </div>
 
 @endsection
