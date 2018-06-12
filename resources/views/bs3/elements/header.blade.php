@@ -270,12 +270,14 @@
                     if(scr > $('#top').innerHeight()){
                         if(!$('#top').hasClass('affix')){
                             $('#top').addClass('affix').addClass('animated');
+                            $('body').attr('style', 'padding-top:99px')
                         }
                     }
                     else{
                         if($('#top').hasClass('affix')){
                             $('#top').prev().remove();
                             $('#top').removeClass('affix').removeClass('animated');
+                            $('body').attr('style', 'padding-top:0')
                         }
                     }
                 }

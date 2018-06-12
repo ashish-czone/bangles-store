@@ -3,6 +3,7 @@
     "/bs3/css/main.css": "/bs3/css/main.css",
     "/bs3-admin/css/main.css": "/bs3-admin/css/main.css",
     "/bs3-admin/js/main.js": "/bs3-admin/js/main.js",
+    "/js/includes.js": "/js/includes.js",
     "/js/jquery.elevatezoom.js": "/js/jquery.elevatezoom.js",
     "/js/jquery.fileupload.js": "/js/jquery.fileupload.js"
 }
