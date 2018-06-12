@@ -27,7 +27,7 @@
                                 {!! BsForm::select('shippingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code']) !!}
                                 {!! BsForm::text('shippingAddress[zip]', 'Zip', null, ['id' => 'shipping_zip']) !!}
 
-                                    {!! BsForm::button('Next') !!}
+                                    {!! BsForm::button('Next', ['class' => 'next_section']) !!}
                             </div>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                                     {!! BsForm::text('billingAddress[zip]', 'Zip', null, ['id' => 'billing_zip']) !!}
 
                                 </div>
-                                {!! BsForm::button('Next') !!}
+                                {!! BsForm::button('Next', ['class' => 'next_section']) !!}
                             </div>
                         </div>
                     </div>
@@ -112,6 +112,14 @@
 
 @push('script')
 <script>
+    
+    $(function () {
+        $('.next_section').click(function () {
+            $(this).closest('.collapse').collapse('hide');
+            $(this).closest('.panel').next().find('.collapse').collapse('show');
+        })
+    })
+    
     function billingAddressChanged(event, ele){
         if(ele.value=='different')
         {
