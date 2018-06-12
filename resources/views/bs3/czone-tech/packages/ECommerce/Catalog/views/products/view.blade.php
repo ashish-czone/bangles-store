@@ -132,11 +132,23 @@
 
                                                                                 @endforeach
                                                                                 </select>
+                                                                                @if(strtolower($attr->title)=='size')
+                                                                                    <div id="tabs_detail" style="float: none; text-align: center;margin: 0;">
+                                                                                        <a style="text-decoration: underline" class="fancybox" href="#pop-three" >Size Charts</a>
+                                                                                        <div id="pop-three" style="display: none;">
+                                                                                            <img src="{{asset(theme_url('images/demo_870x580.png'))}}" alt="">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                @endif
                                                                             </div>
+
+
 
                                                                         </div>
                                                                     @endforeach
                                                                 </div>
+
+
                                                             </div>
 
 
@@ -180,6 +192,7 @@
                                                         <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                     </div>
                                                 </div>
+
 
                                             </div>
                                         </div>
