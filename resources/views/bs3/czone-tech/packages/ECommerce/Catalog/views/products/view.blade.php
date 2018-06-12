@@ -136,7 +136,7 @@
                                                                                     <div id="tabs_detail" style="float: none; text-align: center;margin: 0;">
                                                                                         <a style="text-decoration: underline" class="fancybox" href="#pop-three" >Size Charts</a>
                                                                                         <div id="pop-three" style="display: none;">
-                                                                                            <img src="{{asset(theme_url('images/demo_870x580.png'))}}" alt="">
+                                                                                            <img src="{{asset(theme_url('images/demo_870x580.jpg'))}}" alt="">
                                                                                         </div>
                                                                                     </div>
                                                                                 @endif
@@ -172,7 +172,7 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price">{{config('catalog.currency_symbol')}} @{{product.price}}</span>
+                                                                    <span class="price">@{{product.formatted_price}}</span>
                                                                 </div>
                                                             </div>
 

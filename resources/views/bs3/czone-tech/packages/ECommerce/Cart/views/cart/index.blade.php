@@ -86,7 +86,7 @@
                                                         <input class="form-control input-1 replace" maxlength="5" size="5" id="updates_3947646083" name="cartItems[{{$item->id}}][quantity]" value="{{$item->quantity}}">
                                                     </td>
                                                     <td class="total title-1" data-title="Total">
-                                                        {{config('catalog.currency_symbol')}} {{$product->price*$item->quantity}}
+                                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
                                                     </td>
                                                     <td class="action">
                                                         <button type="button" onclick="window.location='{{route('cart.remove', $item->id)}}'"><i class="fa fa-times"></i>Remove</button>
@@ -113,7 +113,7 @@
                                                         <button type="submit" id="update-cart" class="btn btn-2" name="update">Update Qty</button>
                                                     </td>
                                                     <td class="subtotal title-1" data-title="Total">
-                                                        {{config('catalog.currency_symbol')}} {{$cart->amount}}
+                                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}
                                                     </td>
                                                     <td>
                                                         &nbsp;

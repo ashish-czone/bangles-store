@@ -56,23 +56,23 @@
                                         {{$product->title}}
                                     </td>
                                     <td>
-                                        {{config('catalog.currency_symbol')}} {{$product->price}}
+                                        {{$product->formatted_price}}
                                     </td>
                                     <td>
                                         {{$item->quantity}}
                                     </td>
                                     <td>
-                                        {{config('catalog.currency_symbol')}} {{$product->price*$item->quantity}}
+                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
                                     </td>
                                 </tr>
                             @endforeach
                             <tr>
                                 <td colspan="4">Taxes</td>
-                                <td>{{config('catalog.currency_symbol')}} {{$totalTax}}</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</td>
                             </tr>
                             <tr>
                                 <td colspan="4">Total</td>
-                                <td>{{config('catalog.currency_symbol')}} {{$order->total_amount+$totalTax}}</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$totalTax)}}</td>
                             </tr>
                             </tbody>
                         @endif

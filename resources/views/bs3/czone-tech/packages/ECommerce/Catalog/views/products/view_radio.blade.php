@@ -173,7 +173,7 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price">{{config('catalog.currency_symbol')}} @{{product.price}}</span>
+                                                                    <span class="price">@{{product.formatted_price}}</span>
                                                                 </div>
                                                             </div>
 

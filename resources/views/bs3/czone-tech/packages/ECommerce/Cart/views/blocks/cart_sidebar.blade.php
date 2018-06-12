@@ -56,13 +56,13 @@
 
                     </td>
                     <td class="title-1" data-title="Price">
-                        {{config('catalog.currency_symbol')}}{{$product->price}}
+                       {{$product->formatted_price}}
                     </td>
                     <td data-title="Quantity">
                         {{$item->quantity}}
                     </td>
                     <td class="total title-1" data-title="Total">
-                        {{config('catalog.currency_symbol')}}{{$product->price*$item->quantity}}
+                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
                     </td>
                 </tr>
             @endforeach
@@ -74,8 +74,8 @@
                 <td>&nbsp;</td>
                 <td>&nbsp;</td>
                 <td data-title="Total">
-                    <p>Taxes: {{config('catalog.currency_symbol')}}{{$totalTax}}</p>
-                    <p>Total: {{config('catalog.currency_symbol')}}{{$cart->amount + $totalTax}}</p>
+                    <p>Taxes:  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
+                    <p>Total:  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount + $totalTax)}}</p>
                 </td>
             </tr>
 

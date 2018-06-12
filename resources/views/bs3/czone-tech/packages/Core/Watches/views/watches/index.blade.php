@@ -63,7 +63,7 @@
                                                         </ul>
                                                     </td>
                                                     <td class="title-1">
-                                                        {{config('catalog.currency_symbol')}} {{$watch->watchable->price}}
+                                                         {{$watch->watchable->formatted_price}}
                                                     </td>
                                                     <td class="action">
 

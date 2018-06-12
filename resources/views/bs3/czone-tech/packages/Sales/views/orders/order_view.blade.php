@@ -38,7 +38,7 @@
 
                                     </td>
                                     <td>{{$item->orderable->sku}}</td>
-                                    <td><span class="money">{{config('catalog.currency_symbol')}} {{$item->price}}</span></td>
+                                    <td><span class="money">{{$item->formatted_price}}</span></td>
                                     <td class="text-right">{{$item->quantity}}</td>
                                     <td class="text-right"><span class="money">{{$item->price*$item->quantity}}</span></td>
                                 </tr>
@@ -69,11 +69,11 @@
 
                         <tr>
                             <td colspan="5">Taxes</td>
-                            <td class="text-right">{{config('catalog.currency_symbol')}} {{$totalTax}}</td>
+                            <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</td>
                         </tr>
                         <tr>
                             <td colspan="5"><strong>Total</strong></td>
-                            <td class="text-right"><strong><span class="money">{{config('catalog.currency_symbol')}} {{$model->total_amount+$totalTax}}</span> </strong></td>
+                            <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount+$totalTax)}}</span> </strong></td>
                         </tr>
 
                         </tfoot>

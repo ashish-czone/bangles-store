@@ -107,7 +107,7 @@
                                                 <span class="@if($order->fulfillment_status==\Czone\Sales\Models\Order::STATUS_FULFILLMENT_UNFULFILLED){{'status_unfulfilled'}}@elseif($order->fulfillment_status==\Czone\Sales\Models\Order::STATUS_FULFILLMENT_FULFILLED){{'text-success'}}@else{{''}}@endif">{{$order->fulfillment_status}}</span>
                                             </td>
                                             <td>
-                                                <span class="total">{{config('catalog.currency_symbol')}} {{$order->total_amount}}</span>
+                                                <span class="total"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}}</span>
                                             </td>
                                         </tr>
                                         @endforeach
