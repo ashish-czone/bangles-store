@@ -1,5 +1,5 @@
 <div class="home-slider-wrapper clearfix">
-    <div class="camera_wrap" id="home-slider">
+    <div class="camera_wrap" id="home-slider-widget-{{$id}}">
         @foreach($banners as $banner)
         <div data-src="{{$banner->image->file}}">
             <div class="camera_caption camera_title_1 fadeIn">
@@ -17,5 +17,28 @@
 </div>
 
 @push('script')
-
+    <script>
+        $(function(){
+            /* Handle main slideshow */
+            if($('#home-slider-widget-{{$id}}').length){
+                var k;
+                if($(window),innerWidth>=1200)
+                    k = $(window).innerHeight()+'px';
+                else
+                if($(window),innerWidth>=768)
+                    k = "50%";
+                else
+                    k = "30%";
+                $('#home-slider-widget-{{$id}}').camera({
+                    height: k,
+                    time:@if(isset($options['slide_interval'])) {{$options['slide_interval']}} @else 2000 @endif,
+                    pagination: false,
+                    thumbnails: false,
+                    autoAdvance: @if(isset($options['autoplay']) && $options['autoplay']) true @else false @endif,
+                    playPause: false,
+                    fx: 'mosaicRandom'
+                });
+            }
+        })
+    </script>
 @endpush
