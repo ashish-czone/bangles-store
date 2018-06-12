@@ -14,8 +14,8 @@
                            'href'  =>  route('home')
                        ],
                        [
-                           'title' => 'Catalog',
-                           'href'  =>  '#'
+                           'title' => $category->title,
+                           'href'  =>  route('category.view', ['category' => $category->slug])
                        ]
                ]) !!}
 
@@ -25,7 +25,7 @@
                     <div class="row">
                         <div id="collection-content">
                             <div id="page-header">
-                                <h1 id="page-title">Collection</h1>
+                                <h1 id="page-title">{{$category->title}}</h1>
                             </div>
                             @if($category->category_image)
                                 <div class="collection-warper col-sm-24 clearfix">

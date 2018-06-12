@@ -9,7 +9,7 @@
                 </p>
             </div>
             <div class="home-banner-action">
-                <a href="./collection.html">Shop Now</a>
+                <a href="#">Shop Now</a>
             </div>
         </div>
     </div>
