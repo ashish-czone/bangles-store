@@ -37,7 +37,7 @@
                         // shows total tax with total amount
                 @endphp
                 <tr class="item donec-condime-fermentum">
-                    <td class="title text-left">
+                    <td class="title text-left" data-title="Item">
                         <ul class="list-inline">
                             <li class="image">
                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
@@ -55,13 +55,13 @@
                         </ul>
 
                     </td>
-                    <td class="title-1">
+                    <td class="title-1" data-title="Price">
                         {{config('catalog.currency_symbol')}}{{$product->price}}
                     </td>
-                    <td>
+                    <td data-title="Quantity">
                         {{$item->quantity}}
                     </td>
-                    <td class="total title-1">
+                    <td class="total title-1" data-title="Total">
                         {{config('catalog.currency_symbol')}}{{$product->price*$item->quantity}}
                     </td>
                 </tr>
@@ -73,9 +73,9 @@
                 <td>&nbsp;</td>
                 <td>&nbsp;</td>
                 <td>&nbsp;</td>
-                <td>
-                    <p>Taxes: {{config('catalog.currency_symbol')}} {{$totalTax}}</p>
-                    <p>Total: {{config('catalog.currency_symbol')}} {{$cart->amount + $totalTax}}</p>
+                <td data-title="Total">
+                    <p>Taxes: {{config('catalog.currency_symbol')}}{{$totalTax}}</p>
+                    <p>Total: {{config('catalog.currency_symbol')}}{{$cart->amount + $totalTax}}</p>
                 </td>
             </tr>
 

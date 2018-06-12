@@ -1,9 +1,10 @@
 @extends('layouts.app')
 @section('content')
-    <div>
+    <div class="container">
         <h3>Checkout</h3>
-        <div>
-            {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+        {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+        <div class="row">
+
 
             <div class="col-md-14">
                 <div class="panel-group" id="accordion">
@@ -18,8 +19,8 @@
                                 @if($addresses)
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
-                                {!! BsForm::text('shippingAddress[address1]',  'Address1', null, ['id' => 'shipping_address1']) !!}
-                                {!! BsForm::text('shippingAddress[address2]', 'Address2', null, ['id' => 'shipping_address2']) !!}
+                                {!! BsForm::text('shippingAddress[address1]',  'Address Line1', null, ['id' => 'shipping_address1']) !!}
+                                {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
                                 {!! BsForm::text('shippingAddress[city]', 'City', null, ['id' => 'shipping_city']) !!}
                                 {!! BsForm::text('shippingAddress[state]', 'State', null, ['id' => 'shipping_state']) !!}
                                 {!! BsForm::select('shippingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code']) !!}
@@ -38,9 +39,7 @@
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
                             <div class="panel-body">
-                                <div>
-                                    {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
-                                </div>
+                                {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
                                 @php
                                     $session = Session::get(Request::route('key'));
                                 @endphp
@@ -49,8 +48,8 @@
                                     @if($addresses)
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
-                                    {!! BsForm::text('billingAddress[address1]', 'Address1', null, ['id' => 'billing_address1']) !!}
-                                    {!! BsForm::text('billingAddress[address2]', 'Address2', null, ['id' => 'billing_address2']) !!}
+                                    {!! BsForm::text('billingAddress[address1]', 'Address Line1', null, ['id' => 'billing_address1']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
                                     {!! BsForm::text('billingAddress[city]', 'City', null, ['id' => 'billing_city']) !!}
                                     {!! BsForm::text('billingAddress[state]', 'State', null, ['id' => 'billing_state']) !!}
                                     {!! BsForm::select('billingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country']) !!}
@@ -74,9 +73,7 @@
                                     {!! BsForm::radios('payment_method_id', 'Payment Method', $paymentMethods->pluck('title', 'id')) !!}
                                 @endif
 
-                                <div>
-                                    {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
-                                </div>
+                                {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
                                     {!! BsForm::submit('Place Order') !!}
                             </div>
                         </div>
@@ -89,17 +86,12 @@
                 {!! block(\Czone\ECommerce\Cart\Controllers\CartController::class, 'compactCart') !!}
             </div>
 
-            {!! BsForm::close() !!}
-        </div>
 
+        </div>
+        {!! BsForm::close() !!}
     </div>
 
 @endsection
-@push('style')
-    <style>
-
-    </style>
-@endpush
 @push('script')
 <script>
     function billingAddressChanged(event, ele){
