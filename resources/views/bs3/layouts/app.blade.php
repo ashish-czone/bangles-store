@@ -96,6 +96,7 @@
 @endcomponent
 
 @yield('back_to_top')
+@stack('element')
 
 @stack('script')
 </body>
