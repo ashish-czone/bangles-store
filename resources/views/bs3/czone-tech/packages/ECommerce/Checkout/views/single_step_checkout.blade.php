@@ -2,7 +2,7 @@
 @section('content')
     <div class="container">
         <h2>Checkout</h2>
-        {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+
         <div class="row">
 
 
@@ -12,22 +12,25 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">1. Shipping Address</a>
+                                <span  data-id="panel-heading-text" style="display:block;">1. Shipping Address</span>
+                                <a style="display: none" data-id="panel-heading-link" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">1. Shipping Address</a>
                             </h3>
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse in">
                             <div class="panel-body">
+                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 @if($addresses)
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
-                                {!! BsForm::text('shippingAddress[address2]', ['html' => 'Address Line2 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address2']) !!}
+                                {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
                                 {!! BsForm::text('shippingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'shipping_city', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'shipping_state', 'required' => 'required']) !!}
                                 {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'shipping_zip', 'required' => 'required']) !!}
 
-                                    {!! BsForm::button('Next', ['class' => 'next_section']) !!}
+                                    {!! BsForm::submit('Next', ['class' => 'next_section']) !!}
+                                {!! BsForm::close() !!}
                             </div>
                         </div>
                     </div>
@@ -36,11 +39,13 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">2. Billing Address</a>
+                                <span data-id="panel-heading-text" style="display: block">2. Billing Address</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">2. Billing Address</a>
                             </h3>
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
                             <div class="panel-body">
+                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
                                 @php
                                     $session = Session::get(Request::route('key'));
@@ -51,14 +56,15 @@
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
-                                    {!! BsForm::text('billingAddress[address2]', ['html' => 'Address Line2 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address2', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2', 'required' => 'required']) !!}
                                     {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
                                     {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'billing_state', 'required' => 'required']) !!}
                                     {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required']) !!}
                                     {!! BsForm::text('billingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'billing_zip', 'required' => 'required']) !!}
 
                                 </div>
-                                {!! BsForm::button('Next', ['class' => 'next_section']) !!}
+                                {!! BsForm::submit('Next', ['class' => 'next_section']) !!}
+                                {!! BsForm::close() !!}
                             </div>
                         </div>
                     </div>
@@ -66,23 +72,25 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree">3. Payment Method</a>
+                                <span data-id="panel-heading-text" style="display: block">3. Payment Method</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">3. Payment Method</a>
                             </h3>
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">
                             <div class="panel-body">
-
+                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 @if($paymentMethods)
                                     {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id')) !!}
                                 @endif
 
                                 {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
-
+                                {!! BsForm::submit('Place Order') !!}
+                                {!! BsForm::close() !!}
                             </div>
                         </div>
                     </div>
                 </div>
-                {!! BsForm::submit('Place Order') !!}
+
             </div>
 
             <div class="col-md-10">
@@ -92,7 +100,7 @@
 
 
         </div>
-        {!! BsForm::close() !!}
+
     </div>
 
 @endsection
@@ -114,9 +122,20 @@
 <script>
     
     $(function () {
-        $('.next_section').click(function () {
-            $(this).closest('.collapse').collapse('hide');
-            $(this).closest('.panel').next().find('.collapse').collapse('show');
+        $('.panel form').submit(function (evt) {
+            var _this = $(this);
+            $.post($(this).attr('action'), $(this).serialize())
+                    .done(function (data) {
+                        var panel = _this.closest('.panel');
+                        panel.find('[data-id=panel-heading-text]').hide();
+                        panel.find('[data-id=panel-heading-link]').show();
+                        _this.closest('.collapse').collapse('hide');
+                        panel.next().find('.collapse').collapse('show');
+                    })
+                    .fail(function () {
+                        toastr.error('An error occurred, Please try again');
+                    })
+            evt.preventDefault();
         })
     })
     
