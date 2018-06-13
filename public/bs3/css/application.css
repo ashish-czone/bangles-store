@@ -150,4 +150,4 @@ div.jGrowl div.jGrowl-closer:hover{color:#a07936;}
 .skrollable .skrollable .skrollable{position:static;}
 
 .affix{top:0}
-.modal-backdrop{position: fixed;}
+.modal-backdrop{position: fixed!important;}
