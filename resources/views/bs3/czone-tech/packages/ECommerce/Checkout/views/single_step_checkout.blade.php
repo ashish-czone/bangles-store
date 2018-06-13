@@ -20,12 +20,12 @@
                                 @if($addresses)
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
-                                {!! BsForm::text('shippingAddress[address1]',  'Address Line1', null, ['id' => 'shipping_address1']) !!}
-                                {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
-                                {!! BsForm::text('shippingAddress[city]', 'City', null, ['id' => 'shipping_city']) !!}
-                                {!! BsForm::text('shippingAddress[state]', 'State', null, ['id' => 'shipping_state']) !!}
-                                {!! BsForm::select('shippingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code']) !!}
-                                {!! BsForm::text('shippingAddress[zip]', 'Zip', null, ['id' => 'shipping_zip']) !!}
+                                {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[address2]', ['html' => 'Address Line2 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address2']) !!}
+                                {!! BsForm::text('shippingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'shipping_city', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'shipping_state', 'required' => 'required']) !!}
+                                {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'shipping_zip', 'required' => 'required']) !!}
 
                                     {!! BsForm::button('Next', ['class' => 'next_section']) !!}
                             </div>
@@ -50,12 +50,12 @@
                                     @if($addresses)
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
-                                    {!! BsForm::text('billingAddress[address1]', 'Address Line1', null, ['id' => 'billing_address1']) !!}
-                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
-                                    {!! BsForm::text('billingAddress[city]', 'City', null, ['id' => 'billing_city']) !!}
-                                    {!! BsForm::text('billingAddress[state]', 'State', null, ['id' => 'billing_state']) !!}
-                                    {!! BsForm::select('billingAddress[country_code]', 'Country', $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country']) !!}
-                                    {!! BsForm::text('billingAddress[zip]', 'Zip', null, ['id' => 'billing_zip']) !!}
+                                    {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', ['html' => 'Address Line2 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address2', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'billing_state', 'required' => 'required']) !!}
+                                    {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'billing_zip', 'required' => 'required']) !!}
 
                                 </div>
                                 {!! BsForm::button('Next', ['class' => 'next_section']) !!}
