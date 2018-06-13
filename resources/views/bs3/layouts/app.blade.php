@@ -1,4 +1,5 @@
 @include('elements.back_to_top')
+@include('catalog::blocks.quick_shop_modal')
 <!doctype html>
 <!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
