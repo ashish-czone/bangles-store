@@ -4,7 +4,13 @@
         <div class="row">
 
             <div class="col-md-12" style="font-size: 2em; font-weight: bold; display: flex;flex-direction: column; align-items: center">
-                <h2>Payment Successful</h2>
+                <h2>
+                    @if($order->payment_status==\Czone\Sales\Models\Order::STATUS_PAYMENT_PAID)
+                        Payment Successful
+                    @else
+                        Thanks for your order!
+                    @endif
+                </h2>
                 @if($order->status==\Czone\Sales\Models\Order::STATUS_PLACED)
                 <p>Order Placed Successfully</p>
                     <p>Order Reference Number: {{$order->id}}</p>
