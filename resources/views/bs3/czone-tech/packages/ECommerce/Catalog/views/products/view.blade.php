@@ -106,53 +106,16 @@
                                                     <meta itemprop="priceCurrency" content="USD">
                                                     <link itemprop="availability" href="http://schema.org/InStock">
                                                     {!! BsForm::open() !!}
-                                                        <div id="product-actions-{{$product->id}}" class="options clearfix">
+                                                    <div id="product-actions-{{$product->id}}" class="options clearfix">
 
 
-                                                            @if(!$product->variants->isEmpty())
-                                                                <input type="hidden" name="has_variants" value="1"/>
-                                                            @endif
+                                                        @if(!$product->variants->isEmpty())
+                                                            <input type="hidden" name="has_variants" value="1"/>
+                                                        @endif
 
-                                                                <input type="hidden" name="product_id" :value="product.id">
-
-                                                            <div>
-                                                                <div id="variant-options">
-                                                                    @foreach($product->attrs as $attr)
-                                                                        <div class="swatch color clearfix" data-option-index="{{$attr->id}}">
-                                                                            <div class="header">
-                                                                                {{$attr->title}}
-                                                                            </div>
-
-                                                                            <div data-identifier="variant-option" class="item-attributes">
-                                                                                <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
-                                                                                <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
-                                                                                    <option value="">Select {{$attr->title}}</option>
-                                                                                @foreach($attr->attributeValues as $index => $attributeValue)
-                                                                <option value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
-
-                                                                                @endforeach
-                                                                                </select>
-                                                                                @if(strtolower($attr->title)=='size')
-                                                                                    <div id="tabs_detail" style="float: none; text-align: center;margin: 0;">
-                                                                                        <a style="text-decoration: underline" class="fancybox" href="#pop-three" >Size Charts</a>
-                                                                                        <div id="pop-three" style="display: none;">
-                                                                                            <img src="{{asset(theme_url('images/demo_870x580.jpg'))}}" alt="">
-                                                                                        </div>
-                                                                                    </div>
-                                                                                @endif
-                                                                            </div>
-
-
-
-                                                                        </div>
-                                                                    @endforeach
-                                                                </div>
-
-
-                                                            </div>
-
-
-
+                                                        <input type="hidden" name="product_id" :value="product.id">
+                                                    @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product'])
+                                                    @endcomponent
                                                             <div class="quantity-wrapper clearfix">
                                                                 <label class="wrapper-title">Quantity</label>
                                                                 <div class="wrapper">
@@ -160,10 +123,10 @@
                                                                     <span class="qty-group">
 																		<span class="qty-wrapper">
 																		<span data-original-title="Increase" class="qty-up btooltip" data-toggle="tooltip" data-placement="top" title="" data-src="#quantity">
-																		<i class="fa fa-caret-right"></i>
+																		<i class="fa fa-plus"></i>
 																		</span>
 																		<span data-original-title="Decrease" class="qty-down btooltip" data-toggle="tooltip" data-placement="top" title="" data-src="#quantity">
-																		<i class="fa fa-caret-left"></i>
+																		<i class="fa fa-minus"></i>
 																		</span>
 																		</span>
 																		</span>
@@ -182,8 +145,8 @@
 
                                                             <p id="add-to-cart-success" class="text-success hidden">Item added successfully</p>
                                                             <p id="add-to-cart-failed" class="hidden text-danger">Error occured</p>
-                                                                <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
-                                                        </div>
+                                                            <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
+                                                    </div>
                                                     {!! BsForm::close() !!}
                                                     <div class="wls">
 
@@ -221,150 +184,7 @@
             $('#big-image').elevateZoom();
         })
     </script>
-<script>
-    var vm = new Vue({
-        el: '#product',
 
-        data:{
-            product: @json(count($product->variants) > 0?$product->variants[0]:$product),
-            variants: @json(count($product->variants) > 0?$product->variants:[]),
-        },
-
-        methods:{
-
-            setVariantById(variantId){
-                if(!variantId){
-                    this.product.id = null;
-                    return false;
-                }
-                this.product = Object.assign({}, _.find(this.variants, function (variant) {
-                    return variant.id === variantId;
-                }));
-
-            }
-        }
-    });
-
-    var useSelect = true;
-    if(useSelect){
-        var selector = 'option:selected[value!=""]';
-    }else{
-        var selector = 'input[type=radio]:checked';
-    }
-
-    function validate() {
-        let passed = true;
-        $.each($("*[data-identifier=variant-option]"), function () {
-
-
-            if(!$(this).find(selector).length){
-                $(this).find('[data-id=error-message]').show();
-                passed = false;
-                return false;
-            }else{
-                $(this).find('[data-id=error-message]').hide();
-            }
-        })
-        if(!passed){
-            return passed;
-        }
-        if(!vm.product.id){
-            return false;
-        }
-        return passed;
-    }
-
-
-    function addToCart(evt, ele, url) {
-        $('#add-to-cart-success').addClass('hidden');
-        $('#add-to-cart-failed').addClass('hidden');
-        //Check validation
-        if(validate()){
-            $(ele).find('fa-spinner').removeClass('hidden');
-            $.post(url, $(ele).closest('form').serialize(), function (data) {
-                $(ele).find('fa-spinner').addClass('hidden');
-                Vue.EventBus.$emit('cart_changed', data);
-                $('#add-to-cart-success').removeClass('hidden')
-            }).fail(function () {
-                $('#add-to-cart-failed').removeClass('hidden');
-            })
-
-            evt.preventDefault();
-        }
-
-    }
-
-    function updateVariant(element) {
-        $(element).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
-        let attrCount = {{count($product->attrs)}};
-        let checkedAttrs = $(selector);
-        if(checkedAttrs.length === attrCount){
-            let variants = _.reduce(checkedAttrs, function (variants, ele) {
-                if(!variants){
-                    return $(ele).data('variants');
-                }else{
-                    return _.intersection(variants, $(ele).data('variants'));
-                }
-
-            }, null);
-
-            if(!variants.length){
-                vm.setVariantById(null);
-                $('#add-to-cart').attr('disabled', true);
-                $('#add-to-cart-unavailable').show();
-            }else{
-                vm.setVariantById(variants[0]);
-                $('#add-to-cart-unavailable').hide();
-                $('#add-to-cart').removeAttr('disabled');
-            }
-
-        }else{
-            $('#add-to-cart-unavailable').hide();
-            $('#add-to-cart').removeAttr('disabled');
-        }
-
-        $('#add-to-cart-success').addClass('hidden');
-        $('#add-to-cart-failed').addClass('hidden');
-    }
-
-    function activateOptions(ele) {
-        var variants = $(ele).data('variants');
-        $('*[data-attribute='+$(ele).data('attribute')+']').removeClass('active');
-        $('*[data-attribute!='+$(ele).data('attribute')+'][data-variants]').each(function () {
-            if(_.intersection($(this).data('variants'), variants).length > 0){
-                $(this).removeClass('disabled');
-            }else{
-                $(this).removeClass('active').addClass('disabled');
-                $(this).removeAttr('checked');
-            }
-        })
-        $(ele).removeClass('disabled').addClass('active');
-        if($('#add_to_cart_btn').data('attributeCount') === $('.active.btn-attribute-value').length){
-            //$('#add_to_cart_btn').removeAttr('disabled');
-        }else{
-            //$('#add_to_cart_btn').attr('disabled', true);
-        }
-
-
-    }
-
-
-    function updateBigImage(e) {
-        $('#big-image').attr('src', $(e).attr('data-big-image'));
-        $('#big-image').attr('data-zoom-image', $(e).attr('data-zoom-image'));
-        let currentIndex = $(e).closest('.slick-slide').data('slickIndex');
-        let gallery = $('#image-gallery');
-        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex + 1) + '][aria-hidden=\'true\']').length) {
-            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') + 1);
-        }
-        if (gallery.find('.slick-slide[data-slick-index=' + (currentIndex - 1) + '][aria-hidden=\'true\']').length) {
-            gallery.slick('slickGoTo', gallery.slick('slickCurrentSlide') - 1);
-        }
-    }
-
-
-    //# sourceURL=productDetails.js
-</script>
 @endpush
 
 @push('style')
