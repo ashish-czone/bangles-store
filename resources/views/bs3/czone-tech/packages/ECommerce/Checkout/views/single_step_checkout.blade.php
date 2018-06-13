@@ -18,7 +18,7 @@
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse in">
                             <div class="panel-body">
-                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+                                {!! BsForm::open(['route' => ['checkout.step1.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 @if($addresses)
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
@@ -45,8 +45,8 @@
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
                             <div class="panel-body">
-                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
-                                {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], NULL, false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
+                                {!! BsForm::open(['route' => ['checkout.step2.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+                                {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], old('billing_address')?old('billing_address'):'as_shipping', false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
                                 @php
                                     $session = Session::get(Request::route('key'));
                                 @endphp
@@ -56,7 +56,7 @@
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
-                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
                                     {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
                                     {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'billing_state', 'required' => 'required']) !!}
                                     {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required']) !!}
@@ -78,9 +78,9 @@
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">
                             <div class="panel-body">
-                                {!! BsForm::open(['route' => ['checkout.onepage.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+                                {!! BsForm::open(['route' => ['checkout.step3.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 @if($paymentMethods)
-                                    {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id')) !!}
+                                    {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id'), NULL, true, ['required' => 'required']) !!}
                                 @endif
 
                                 {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
@@ -122,7 +122,7 @@
 <script>
     
     $(function () {
-        $('.panel form').submit(function (evt) {
+        $('.panel:not(:last) form').submit(function (evt) {
             var _this = $(this);
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
@@ -145,6 +145,7 @@
             $('#billing-address').attr('hidden', false)
         }else{
             $('#billing-address').attr('hidden', true)
+            $('#user-billing-addresses').val($('#user-shipping-addresses').val()).trigger('onchange')
         }
     }
 
