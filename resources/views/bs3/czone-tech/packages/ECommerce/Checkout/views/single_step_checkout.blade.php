@@ -111,8 +111,15 @@
             margin:0;
         }
 
+        .panel-title{
+            margin-left: 0;
+        }
+
+        .panel-title > a.collapsed{
+            color: #1b6d85;
+        }
+
         .panel-title > a{
-            padding-left: 15px;
             font-size: 18px;
         }
     </style>
@@ -136,6 +143,13 @@
                         toastr.error('An error occurred, Please try again');
                     })
             evt.preventDefault();
+        })
+
+        $("*[data-id=panel-heading-link]").click(function () {
+            var panels = $(this).closest('.panel').siblings();
+            panels.find('.collapse.in').each(function () {
+                $(this).collapse('hide');
+            })
         })
     })
     
