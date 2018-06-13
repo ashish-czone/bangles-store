@@ -34,10 +34,10 @@
                                 <tr>
                                     <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
-                                        <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->orderable->title}}</a>
+                                        <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
 
                                     </td>
-                                    <td>{{$item->orderable->sku}}</td>
+                                    <td>{{$item->sku}}</td>
                                     <td><span class="money">{{$item->formatted_price}}</span></td>
                                     <td class="text-right">{{$item->quantity}}</td>
                                     <td class="text-right"><span class="money">{{$item->price*$item->quantity}}</span></td>
