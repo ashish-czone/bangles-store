@@ -1,5 +1,14 @@
 @include('elements.back_to_top')
 @include('catalog::blocks.quick_shop_modal')
+@php
+    if(config('theme.logo')){
+        $logo = \Czone\Core\Media\Models\Media::find(config('theme.logo'));
+    }
+    $faviconId = config('theme.favicon');
+    if($faviconId){
+        $favicon = \Czone\Core\Media\Models\Media::find($faviconId);
+    }
+@endphp
 <!doctype html>
 <!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
@@ -10,6 +19,10 @@
     <meta name="title" content="{{isset($meta_title)?$meta_title:''}}"/>
     <meta name="keywords" content="{{isset($meta_keywords)?$meta_keywords:''}}"/>
     <meta name="description" content="{{isset($meta_description)?$meta_description:''}}"/>
+    @if(isset($favicon) && !$favicon->isEmpty())
+    <link rel="icon" href="{{$favicon->first()->file}}" type="image/x-icon" />
+    @endif
+
     <link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
 
     <link href="{{ asset( theme_url('css/font-awesome.min.css')) }}" rel="stylesheet" type="text/css" media="all">
