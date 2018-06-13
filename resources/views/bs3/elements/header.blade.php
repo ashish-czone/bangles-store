@@ -78,7 +78,7 @@
             <ul class="list-inline">
                 <li class="top-logo">
                     <a id="site-title" href="{{route('home')}}" title="Jewelry - HTML Template theme">
-                        <img class="img-responsive"
+                        <img class="img-responsive site-logo"
                              @if(isset($logo) && !$logo->isEmpty())
                              src="{{$logo->first()->file_thumbnails['MEDIUM']}}"
                              @endif
