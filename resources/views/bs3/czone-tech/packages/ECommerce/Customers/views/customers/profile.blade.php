@@ -33,11 +33,27 @@
                                         <li>
                                             <address class="clearfix">
                                                 <div class="info">
-                                                    <i class="fa fa-user"></i>
+                                                    <i class="fa fa-user" title="update profile"></i>
                                                     <span class="address-group">
-												<span class="author">{{Auth::user()->name}}</span>
-												<span class="email">{{Auth::user()->registration->email}}</span>
-												</span>
+                                                        <span class="author">{{Auth::user()->name}}</span>
+                                                        <span class="email">{{Auth::user()->registration->email}}</span>
+                                                        <span>
+                                                            <i onclick="accountUpdate()" class="fa fa-pencil"></i>
+                                                            <span id="account-update" style="@if(!old('name'))display: none"@endif>
+                                                                {!! \BsForm::open(['route' => 'customer.update', 'model' => Auth::user()]) !!}
+                                                                    {!! \BsForm::text('name', 'Name') !!}
+
+                                                                    {!! BsForm::hidden('registration['.Auth::user()->registration->getKeyName().']', Auth::user()->registration->getKey()) !!}
+                                                                    {!! \BsForm::password('registration[current_password]', 'Current Password') !!}
+                                                                    {!! \BsForm::password('registration[password]', 'Password') !!}
+                                                                    {!! \BsForm::password('registration[password_confirmation]', 'Confirm Password') !!}
+
+                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->registration->subscriber && Auth::user()->registration->subscriber->status==\Czone\Core\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
+                                                                {!! \BsForm::submit('Submit') !!}
+                                                                        {!! BsForm::close() !!}
+                                                            </span>
+                                                        </span>
+												    </span>
                                                 </div>
                                                 <div class="address">
 												<span class="address-group">
@@ -52,7 +68,8 @@
                                             </address>
                                         </li>
                                         <li>
-                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">Manager Address ({{$user->addresses_count}})</button>
+                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">Manage Address ({{$user->addresses_count}})</button>
+
 
                                             <button class="btn btn-1" onclick="window.location='{{route('watches.index')}}'">My Wishlist</button>
                                         </li>
@@ -124,3 +141,10 @@
     </div>
 </div>
 @endsection
+@push('script')
+    <script>
+        function accountUpdate() {
+            $('#account-update').toggle();
+        }
+    </script>
+@endpush

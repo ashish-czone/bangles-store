@@ -143,7 +143,7 @@
                                                                 <button id="add-to-cart" class="btn btn-1" data-parent=".product-information" data-attribute-count="{{$product->attrs->count()}}" type="button" name="add" onClick="addToCart(event, this, '{{route('cart.add')}}')">Add to Cart<i class="fa fa-spin fa-spinner hidden"></i></button>
                                                             </div>
 
-                                                            <p id="add-to-cart-success" class="text-success hidden">Item added successfully</p>
+                                                            <p id="add-to-cart-success-" class="text-success hidden">Item added successfully</p>
                                                             <p id="add-to-cart-failed" class="hidden text-danger">Error occured</p>
                                                             <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
                                                     </div>
