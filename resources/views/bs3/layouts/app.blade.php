@@ -71,8 +71,8 @@
     <script src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset('js/includes.js') }}"></script>
     <script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
+    <script src="{{ asset('js/includes.js') }}"></script>
 
     <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
     @foreach($jsIncludes  as $key   =>  $value)

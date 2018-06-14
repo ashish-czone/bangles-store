@@ -10,3 +10,5 @@ $( document ).ajaxError(function( event, request, settings ) {
         window.location.href = request.responseJSON.redirect_url;
     }
 });
+
+toastr.options.positionClass = 'toast-bottom-right';
