@@ -85,6 +85,13 @@
                                                 </tr>
                                             @endif
                                             </tbody>
+                                            @if($watches->hasPages())
+                                                <tfoot>
+                                                <tr>
+                                                    <td colspan="4">{{ $watches->links() }}</td>
+                                                </tr>
+                                                </tfoot>
+                                            @endif
                                         </table>
                                     </div>
                                    {{-- <a class="control-label" href="mailto:?subject=http://designshopify.com">Share my wish list via email</a>--}}

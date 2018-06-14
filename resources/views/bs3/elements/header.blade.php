@@ -142,10 +142,10 @@
                                     </li>
                                     @endguest
                                     <li class="is-mobile-wl">
-                                        <a href="#"><i class="fa fa-heart"></i></a>
+                                        <a href="{{route('watches.index')}}"><i class="fa fa-heart"></i></a>
                                     </li>
                                     <li class="is-mobile-cart">
-                                        <a href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a href="{{route('cart.checkout')}}"><i class="fa fa-shopping-cart"></i></a>
                                     </li>
                                 </ul>
                             </div>
