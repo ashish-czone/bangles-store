@@ -13,7 +13,15 @@
                             <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
                                 <option value="">Select {{$attr->title}}</option>
                                 @foreach($attr->attributeValues as $index => $attributeValue)
-                                    <option value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
+                                    @php
+                                        $defaultAttributeValue = $product->variant->attributeValues->where('attribute_id', $attr->id)->first();
+                                    //dd($defaultAttributeValue);
+                                    @endphp
+                                    <option
+                                            @if($defaultAttributeValue->id == $attributeValue->id)
+                                                    selected="selected"
+                                            @endif
+                                            value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
 
                                 @endforeach
                             </select>
@@ -44,7 +52,7 @@
             el: '#{{$id}}',
 
             data:{
-                product: @json(count($product->variants) > 0?$product->variants[0]:$product),
+                product: @json($product->variant?$product->variant:$product),
                 variants: @json(count($product->variants) > 0?$product->variants:[]),
             },
 

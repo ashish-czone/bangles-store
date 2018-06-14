@@ -3,9 +3,8 @@
     {{'Order '.$model->id.' Details'}}
 @endsection
 @section('content')
-    <div class="panel panel-default">
-        <div class="panel-body">
-            <div class="row">
+    <div class="container">
+    <div class="row">
                 <h1>Order #{{$model->id}}</h1>
                 <div class="col-md-18">
 
@@ -101,6 +100,6 @@
                 </div>
             </div>
 
-        </div>
+
     </div>
 @endsection
