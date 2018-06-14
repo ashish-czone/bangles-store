@@ -36,7 +36,7 @@
                     </div>
 
 
-                    <div class="panel panel-default">
+                    <div class="panel panel-default" data-title="billing">
                         <div class="panel-heading">
                             <h3 class="panel-title">
                                 <span data-id="panel-heading-text" style="display: block">2. Billing Address</span>
@@ -138,6 +138,12 @@
                         panel.find('[data-id=panel-heading-link]').show();
                         _this.closest('.collapse').collapse('hide');
                         panel.next().find('.collapse').collapse('show');
+                        if(panel.next().data('title') == 'billing'){
+                            if($('input[name=billing_address]').val() == 'as_shipping'){
+                                copyAddress();
+                            }
+
+                        }
                     })
                     .fail(function () {
                         toastr.error('An error occurred, Please try again');
@@ -159,8 +165,17 @@
             $('#billing-address').attr('hidden', false)
         }else{
             $('#billing-address').attr('hidden', true)
-            $('#user-billing-addresses').val($('#user-shipping-addresses').val()).trigger('onchange')
+            //$('#user-billing-addresses').val($('#user-shipping-addresses').val()).trigger('onchange')
+            copyAddress()
         }
+    }
+
+    function copyAddress()
+    {
+        let fields = ['address1', 'address2', 'city', 'state', 'country_code', 'zip'];
+        _.each(fields, function (item) {
+            $('#billing_'+item).val($('#shipping_'+item).val());
+        })
     }
 
     var addresses = @json($addresses)
