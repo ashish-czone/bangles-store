@@ -84,5 +84,5 @@ div.jGrowl div.jGrowl-closer:hover{color:#a07936;}
 }
 #quick-shop-modal .description{
     max-height: 400px;
-    overflow: scroll;
+    overflow-y: auto;
 }
