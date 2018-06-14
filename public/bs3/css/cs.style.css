@@ -1310,7 +1310,7 @@ ul#price-table{display:block;width:100%;height:auto;margin-top:40px;}
 .element.full_width ul li.row-right .hover-appear .quick_shop{border-left:0;border-right:0;}
 .element.full_width ul li.row-right .hover-appear .quick_shop,
 .element.full_width ul li.row-right .hover-appear .wish-list{font-size:13px;color:#202020;text-transform:uppercase;font-weight:700;margin:0 20px;}
-.element.full_width .row-right .effect-ajax-cart button.select-option i.fa,
+.element.full_width .row-right .effect-ajax-cart .select-option i.fa,
 .element.full_width ul li.row-right .hover-appear .quick_shop i.fa,
 .element.full_width ul li.row-right .hover-appear .wish-list i.fa,
 .element.full_width .row-right .effect-ajax-cart button.add-to-cart i.fa{padding-right:10px;}
