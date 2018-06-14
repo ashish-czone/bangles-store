@@ -109,9 +109,7 @@
                                                                         @endif
                                                                     @endforeach
 
-                                                                    @if(!(\Request::input('sortBy') == $order['sortBy'] && \Request::input('sortDir') == $order['sortDir']))
-                                                                        Featured
-                                                                    @endif
+
                                                                 </span>
 
 
