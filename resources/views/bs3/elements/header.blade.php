@@ -44,7 +44,7 @@
                                                     <a class="action btn btn-1" onclick="login();return false" href="{{route('customer.login')}}">Login</a>
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" href="{{route('customer.register')}}">Create an account</a>
+                                                    <a class="action btn btn-1" href="{{route('customer.forgotPasswordForm')}}">Forgot Password</a>
                                                 </li>
                                             </ul>
                                         </div>
