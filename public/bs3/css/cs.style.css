@@ -383,6 +383,11 @@ a,
 #widget-newsletter .newsletter{text-align:center;}
 #widget-newsletter .newsletter .group_input{width:570px;height:40px;margin:0 auto;position:relative;margin-top:15px;}
 #widget-newsletter .newsletter form input{width:570px;height:40px;display:inline-block;*display:inline;zoom:1;color:rgba(0,0,0,0.5);}
+@media screen and (max-width: 767px){
+    #widget-newsletter .newsletter .group_input{width:100%;}
+    #widget-newsletter .newsletter form input{width:100%;}
+}
+
 #widget-newsletter .newsletter .unpadding-top{display:inline-block;*display:inline;zoom:1;position:absolute;top:0;right:0;}
 #widget-newsletter .newsletter .unpadding-top button{height:40px;line-height:40px;margin:0;padding:0 12px;border:0;border-radius:0;background-color:#a07936;}
 #widget-newsletter .newsletter .unpadding-top button i.fa{color:#fff;}
