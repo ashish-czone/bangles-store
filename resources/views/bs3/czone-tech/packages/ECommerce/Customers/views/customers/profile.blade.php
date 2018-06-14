@@ -106,7 +106,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        @foreach($user->orders as $order)
+                                        @foreach($orders as $order)
                                             <tr class="odd ">
                                             <td>
                                                 <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
@@ -128,8 +128,14 @@
                                             </td>
                                         </tr>
                                         @endforeach
-
                                         </tbody>
+                                        @if($orders->hasPages())
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="6">{{ $orders->links() }}</td>
+                                            </tr>
+                                        </tfoot>
+                                            @endif
                                     </table>
                                 </div>
                             </div>

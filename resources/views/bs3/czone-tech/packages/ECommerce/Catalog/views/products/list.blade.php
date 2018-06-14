@@ -104,7 +104,7 @@
 
                                                                 <span class="name">
                                                                     @foreach($orders as $order)
-                                                                        @if(\Request::input('sortBy') == $order['sortBy'] && \Request::input('sortDir') == $order['sortDir'])
+                                                                        @if(\Request::input('sortBy', 'created_at') == $order['sortBy'] && strtolower(\Request::input('sortDir', 'DESC')) == strtolower($order['sortDir']))
                                                                             {{$order['title']}}
                                                                         @endif
                                                                     @endforeach
@@ -146,6 +146,7 @@
                                                 @endforeach
                                             @endif
                                         </ul>
+                                        {{$products->links()}}
                                     </div>
                                 </div>
                             </div>
