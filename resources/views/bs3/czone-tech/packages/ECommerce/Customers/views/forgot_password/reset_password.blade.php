@@ -1,0 +1,35 @@
+@extends('layouts.app')
+@section('content')
+    <div class="container">
+        <div class="row">
+            <div class="panel panel-default">
+                <div id="page-header" class="col-md-24"><h1>Reset Password</h1></div>
+                <div class="panel-body">
+        {!! \BsForm::open(['route' => ['customer.postResetPassword', $code]]) !!}
+
+                    {!! \BsForm::password('password' , ['html' => 'Password <span class="required">*</span>']) !!}
+                    {!! \BsForm::password('password_confirmation', ['html' => 'Confirm Password <span class="required">*</span>']) !!}
+
+        {!! \BsForm::submit('Submit') !!}
+
+        {!! \BsForm::close() !!}
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@push('script')
+<script>
+    var submitForm = (evt) => {
+        evt.preventDefault();
+        axios.post(evt.target.action, $(evt.target).serialize())
+            .then(function (response) {
+                console.log(response);
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+    }
+
+</script>
+@endpush
