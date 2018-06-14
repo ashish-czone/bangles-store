@@ -80,6 +80,7 @@ for(let i in themes){
 }
 
 mix.copy('resources/js/*', 'public/js')
+    .copy('resources/css/*', 'public/css')
     .copy('resources/js/tinymce/', 'public/js')
 
 ;
