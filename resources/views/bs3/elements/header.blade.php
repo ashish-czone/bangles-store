@@ -80,7 +80,7 @@
                     <a id="site-title" href="{{route('home')}}" title="Jewelry - HTML Template theme">
                         <img class="img-responsive site-logo"
                              @if(isset($logo) && !$logo->isEmpty())
-                             src="{{$logo->first()->file_thumbnails['SMALL']}}"
+                             src="{{$logo->first()->file}}"
                              @endif
                              alt="{{config('app.name')}}">
                     </a>
