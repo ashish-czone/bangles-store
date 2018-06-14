@@ -146,7 +146,7 @@
                                                 @endforeach
                                             @endif
                                         </ul>
-                                        {{$products->links()}}
+                                        {{$products->hasPages()?$products->appends(Request::except('page'))->links():null}}
                                     </div>
                                 </div>
                             </div>

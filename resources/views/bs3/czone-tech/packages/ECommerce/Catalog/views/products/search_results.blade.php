@@ -57,9 +57,8 @@
                                                     </li>
                                                     @endforeach
                                                 @endif
-
-
                                             </ul>
+                                            {{$products->hasPages()?$products->appends(Request::except('page'))->links():null}}
                                         </div>
                                     </div>
                                 </div>
