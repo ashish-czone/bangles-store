@@ -12,3 +12,4 @@ $( document ).ajaxError(function( event, request, settings ) {
 });
 
 toastr.options.positionClass = 'toast-bottom-right';
+
