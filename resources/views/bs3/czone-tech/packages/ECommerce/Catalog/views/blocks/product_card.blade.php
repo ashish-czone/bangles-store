@@ -49,3 +49,9 @@
         </div>
     </li>
 </ul>
+
+@singlePush('script', 'card')
+    <script>
+        console.log('test');
+    </script>
+@endSinglePush
