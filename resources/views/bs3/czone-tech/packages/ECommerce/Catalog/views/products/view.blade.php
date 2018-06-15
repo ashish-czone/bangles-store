@@ -50,7 +50,7 @@
                                         </div>
                                         @if($product->image)
                                         <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
-                                            <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image->alt?$product->image->alt:$product->title}}">
+                                            <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image?$product->image->alt:$product->title}}">
                                         </div>
                                         @endif
 
