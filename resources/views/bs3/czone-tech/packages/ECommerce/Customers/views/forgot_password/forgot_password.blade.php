@@ -1,6 +1,6 @@
 @extends('layouts.app', [])
 @section('title')
-    {{'Addresses'}}
+    Forgot Password
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
@@ -27,7 +27,7 @@
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
                                 <div class="row checkout-form">
-                                    <div class="col-md-12 row-left">
+                                    <div class="col-md-24 row-left">
                                         <!-- Password Recovery -->
                                         <div id="recover-password">
                                             <div class="checkout-title">

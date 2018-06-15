@@ -6,7 +6,7 @@
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
                             <a v-if="product.image" class="main-image">
-                                <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" alt=""/>
+                                <img class="img-zoom img-responsive image-fly" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" data-zoom-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['LARGE']:NULL)}}" alt="{{$product->image?$product->image->alt:$product->title}}"/>
                             </a>
 
                             <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">

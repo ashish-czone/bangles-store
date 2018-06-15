@@ -3,7 +3,7 @@
         {{-- on submit method is written in include.js which is globaly included --}}
         <input type="hidden" name="_token" value="{{csrf_token()}}">
 
-        <h4>-50% Deal</h4>
+        <h4>50% Deal</h4>
         <p class="tagline">
             subscribe for newsletter and get the item for 50% off
         </p>
@@ -11,8 +11,8 @@
             <input class="form-control" required type="email" name="email" placeholder="YOUR EMAIL">
             <button class="btn" type="submit"><i class="fa fa-paper-plane"></i></button>
         </div>
-        <div class="text-success hidden" id="success-message-message">Thank you for subscribing.</div>
-        <div class="text-danger hidden" id="failure-message-message"></div>
+        <div class="text-success hidden success-message">Thank you for subscribing.</div>
+        <div class="text-danger hidden failure-message"></div>
     </form>
     <div id="popup-hide">
         <input type="checkbox" id="mc-popup-hide" value="1" checked="checked"><label for="mc-popup-hide">Never show this message again</label>
