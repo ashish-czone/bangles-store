@@ -150,7 +150,7 @@
                                                     {!! BsForm::close() !!}
                                                     <div class="wls">
 
-                                                        <a class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
+                                                        <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
                                                         <span>|</span>
                                                         <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                     </div>
@@ -184,6 +184,34 @@
             $('#big-image').elevateZoom();
         })
     </script>
+<script>
+    function addToWishList(ele)
+    {
+        window.event.preventDefault()
+
+        var url = $(ele).attr('href')
+        if(url)
+        {
+            $.post(url, {}, function (data) {
+                $(ele).find('fa-spinner').addClass('hidden');
+                toastr.success('Product added to wishlist');
+            }).fail(function (error) {
+                if(error.status==423)
+                {
+                    toastr.error(error.responseText)
+                    return 0;
+                }
+                if(error.status==401)
+                {
+                    toastr.error('Unauthorized please login')
+                    return 0;
+                }
+                toastr.error('An error occurred, please try later');
+            })
+        }
+    }
+
+</script>
 
 @endpush
 
