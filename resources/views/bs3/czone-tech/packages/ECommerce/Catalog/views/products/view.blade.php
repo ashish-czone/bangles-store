@@ -103,7 +103,7 @@
                                             </div>
                                             <div id="product-info-right">
                                                 <div itemprop="offers" itemscope="" itemtype="http://schema.org/Offer" class="col-sm-24 group-variants">
-                                                    <meta itemprop="priceCurrency" content="USD">
+
                                                     <link itemprop="availability" href="http://schema.org/InStock">
                                                     {!! BsForm::open() !!}
                                                     <div id="product-actions-{{$product->id}}" class="options clearfix">
