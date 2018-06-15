@@ -111,7 +111,7 @@
     </div>
 @endsection
 @push('script')
-<script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=true"></script>
+<script type="text/javascript" src="http://maps.google.com/maps/api/js?{{config('google.map_api_key')?'key='.config('google.map_api_key'):NULL}}&sensor=true"></script>
 <script type="application/javascript" src="{{asset(theme_url('js/jquery.gmap.min.js'))}}"></script>
 <script>
     if(jQuery().gMap){
