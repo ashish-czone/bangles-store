@@ -1,5 +1,5 @@
 <div class="container">
-    <h6 class="general-title">Testimonials</h6>
+    <h6 class="general-title scrollpoint testimonials-animate">Testimonials</h6>
     <div id="home_testimonials">
     @foreach($testimonials as $testimonial)
         <div class="testimonial text-center">
@@ -28,8 +28,31 @@
     @endforeach
     </div>
 </div>
+
+@php
+    $options = array_merge([
+        'animation' => true,
+        'animationType' => 'fadeInDown',
+
+    ]);
+    if($options['animation']){
+        \Czone\Theme\ThemeHelper::enableCssAnimations();
+    }
+@endphp
+
 @push('script')
 <script>
+    @if($options['animation'])
+    $(function () {
+        $('.scrollpoint.testimonials-animate').waypoint(function(){
+            $(this).toggleClass('active');$(this).toggleClass('animated {{$options['animationType']}}');
+        },{
+            offset:'100%'
+        });
+    })
+
+    @endif
+
     $("#home_testimonials").owlCarousel({
         navigation : @if(isset($options['navigation']) && $options['navigation']) true @else false @endif,
         pagination: @if(isset($options['pagination']) && $options['pagination']) true @else false @endif,
