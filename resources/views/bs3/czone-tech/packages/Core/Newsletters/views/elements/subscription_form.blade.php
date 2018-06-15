@@ -38,6 +38,6 @@
         evt.preventDefault();
     }
 
-    //# sourceURL = newsletterForm.js
+    //# sourceURL=newsletterForm.js
 </script>
 @endpush
