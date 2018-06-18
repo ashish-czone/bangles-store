@@ -100,6 +100,7 @@
     @endif
 
     @yield('content')
+
 </div>
 
 @component('elements.footer')

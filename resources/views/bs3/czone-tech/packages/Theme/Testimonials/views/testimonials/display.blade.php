@@ -40,15 +40,35 @@
     }
 @endphp
 
+
+
 @push('script')
 <script>
-    @if($options['animation'])
+    @if($options['animationType'])
     $(function () {
-        $('.scrollpoint.testimonials-animate').waypoint(function(){
-            $(this).toggleClass('active');$(this).toggleClass('animated {{$options['animationType']}}');
-        },{
+        var waypoint = new Waypoint({
+            element: $('.scrollpoint.testimonials-animate')[0],
+            handler: function(direction) {
+                $(this.element).toggleClass('active');
+                $(this.element).toggleClass('animated {{$options['animationType']}}');
+            },
             offset:'100%'
-        });
+        })
+
+        /*$('.testimonial').each(function (index) {
+            var waypoint = new Waypoint({
+                element: $(this)[0],
+                handler: function(direction) {
+                    $(this.element).toggleClass('active');
+                    $(this.element)
+                        .toggleClass('animated {{$options['animationType']}}')
+                        .attr('style', 'animation-delay: '+(index/3)+'s');
+                    ;
+                },
+                offset:'100%'
+            })
+        })*/
+
     })
 
     @endif
