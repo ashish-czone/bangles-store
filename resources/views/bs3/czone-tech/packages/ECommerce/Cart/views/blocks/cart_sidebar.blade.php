@@ -70,12 +70,15 @@
             <tfoot>
 
             <tr class="bottom-summary">
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td data-title="Total">
-                    <p>Taxes:  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
-                    <p>Total:  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount + $totalTax)}}</p>
+                <td colspan="2">
+                    <p>Taxes:</p>
+                    <p>Total:</p>
+                    <p>Total Amount:</p>
+                </td>
+                <td data-title="Total" colspan="2">
+                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
+                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}</p>
+                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount + $totalTax)}} (including tax)</p>
                 </td>
             </tr>
 
