@@ -1,3 +1,7 @@
+img{
+    max-width: 100%;
+}
+
 .input-group-append .custom-select{
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
