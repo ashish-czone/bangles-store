@@ -274,14 +274,14 @@
                     if(scr > $('#top').innerHeight()){
                         if(!$('#top').hasClass('affix')){
                             $('#top').addClass('affix').addClass('animated');
-                            $('body').addClass('body-padding');
+
                         }
                     }
                     else{
                         if($('#top').hasClass('affix')){
                             $('#top').prev().remove();
                             $('#top').removeClass('affix').removeClass('animated');
-                            $('body').removeClass('body-padding');
+
                         }
                     }
                 }
