@@ -4,40 +4,59 @@
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
-    <div id="content-wrapper">
-        <!-- Content -->
-        <div id="content" class="clearfix">
+        <div id="content-wrapper">
+            <!-- Content -->
+            <div id="content" class="clearfix">
+                <!-------BREADCRUMB------->
+
+            {!! \Czone\Theme\ThemeHelper::breadcrumbs([
+                       [
+                           'title' =>  'Home',
+                           'href'  =>  route('home')
+                       ],
+                       [
+                            'title' =>  $product->title,
+                            'href'  =>  '#'
+                       ]])
+
+                       !!}
             <!-------BREADCRUMB------->
 
-        {!! \Czone\Theme\ThemeHelper::breadcrumbs([
-                   [
-                       'title' =>  'Home',
-                       'href'  =>  route('home')
-                   ],
-                   [
-                        'title' =>  $product->title,
-                        'href'  =>  '#'
-                   ]])
+                <section class="content">
+                    <div id="product-details" class="container">
+                        <div class="row">
+                            <div id="col-main" class="product-page col-xs-24 col-sm-24 ">
+                                <div itemscope="" itemtype="http://schema.org/Product">
+                                    <meta itemprop="url" content="/#">
+                                    <div id="product" class="content clearfix">
+                                        <h1 id="page-title" class="text-center">
+                                            <span itemprop="name">{{$product->title}}</span>
+                                        </h1>
+                                        <div class="product-details">
+                                        <div id="product-image" class="product-image row ">
+                                            <div id="detail-left-column" class="hidden-xs left-coloum col-sm-6 col-sm-6 fadeInRight not-animated" data-animate="fadeInRight">
+                                                <div id="gallery_main" class="product-image-thumb thumbs full_width ">
 
-                   !!}
-            <!-------BREADCRUMB------->
+                                                    <ul class="slide-product-image">
 
-            <section class="content">
-                <div id="product-details" class="container">
-                    <div class="row">
-                        <div id="col-main" class="product-page col-xs-24 col-sm-24 ">
-                            <div itemscope="" itemtype="http://schema.org/Product">
-                                <meta itemprop="url" content="/#">
-                                <div id="product" class="content clearfix">
-                                    <h1 id="page-title" class="text-center">
-                                        <span itemprop="name">{{$product->title}}</span>
-                                    </h1>
-                                    <div id="product-image" class="product-image row ">
-                                        <div id="detail-left-column" class="hidden-xs left-coloum col-sm-6 col-sm-6 fadeInRight not-animated" data-animate="fadeInRight">
-                                            <div id="gallery_main" class="product-image-thumb thumbs full_width ">
+                                                        @foreach($product->images as $index => $img)
+                                                            <li class="image">
+                                                                <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
+                                                                    <img data-big-image="{{$img->file_thumbnails['LARGE']}}" data-zoom-image="{{$img->file}}" src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
+                                                                </a>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            @if($product->image)
+                                                <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
+                                                    <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image?$product->image->alt:$product->title}}">
+                                                </div>
+                                            @endif
 
-                                                <ul class="slide-product-image">
-
+                                            <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width ">
+                                                <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
                                                     @foreach($product->images as $index => $img)
                                                         <li class="image">
                                                             <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
@@ -45,77 +64,57 @@
                                                             </a>
                                                         </li>
                                                     @endforeach
+
                                                 </ul>
                                             </div>
-                                        </div>
-                                        @if($product->image)
-                                        <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
-                                            <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image?$product->image->alt:$product->title}}">
-                                        </div>
-                                        @endif
-
-                                        <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width ">
-                                            <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
-                                                @foreach($product->images as $index => $img)
-                                                    <li class="image">
-                                                        <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
-                                                            <img data-big-image="{{$img->file_thumbnails['LARGE']}}" data-zoom-image="{{$img->file}}" src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
-                                                        </a>
-                                                    </li>
-                                                @endforeach
-
-                                            </ul>
-                                        </div>
-                                        <div id="detail-right-column" class="right-coloum col-sm-6 fadeInLeft not-animated" data-animate="fadeInLeft">
-                                            <div class="addthis_sharing_toolbox" data-url="#" data-title="Donec aliquam ante non | Jewelry - HTML Template">
-                                                <div id="atstbx" class="at-share-tbx-element addthis_32x32_style addthis-smartlayers addthis-animated at4-show">
-                                                    <a class="at-share-btn at-svc-facebook"><span class="at4-icon aticon-facebook" title="Facebook"></span></a><a class="at-share-btn at-svc-twitter"><span class="at4-icon aticon-twitter" title="Twitter"></span></a><a class="at-share-btn at-svc-email"><span class="at4-icon aticon-email" title="Email"></span></a><a class="at-share-btn at-svc-print"><span class="at4-icon aticon-print" title="Print"></span></a><a class="at-share-btn at-svc-compact"><span class="at4-icon aticon-compact" title="More"></span></a>
+                                            <div id="detail-right-column" class="right-coloum col-sm-6 fadeInLeft not-animated" data-animate="fadeInLeft">
+                                                <div class="addthis_sharing_toolbox" data-url="#" data-title="Donec aliquam ante non | Jewelry - HTML Template">
+                                                    <div id="atstbx" class="at-share-tbx-element addthis_32x32_style addthis-smartlayers addthis-animated at4-show">
+                                                        <a class="at-share-btn at-svc-facebook"><span class="at4-icon aticon-facebook" title="Facebook"></span></a><a class="at-share-btn at-svc-twitter"><span class="at4-icon aticon-twitter" title="Twitter"></span></a><a class="at-share-btn at-svc-email"><span class="at4-icon aticon-email" title="Email"></span></a><a class="at-share-btn at-svc-print"><span class="at4-icon aticon-print" title="Print"></span></a><a class="at-share-btn at-svc-compact"><span class="at4-icon aticon-compact" title="More"></span></a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <div id="product-information" class="product-information row text-center ">
-                                        <div id="product-header" class="clearfix">
-                                            <div id="product-info-left">
-                                                <div class="description">
-                                                    <span>Product Descriptions</span>
-                                                    {!! $product->description !!}
-                                                </div>
-                                                <div class="relative">
-                                                    <ul class="list-unstyled">
-                                                        <li class="tags">
-                                                            <span>Tags :</span>
-                                                            @php $count=1  @endphp
-                                                            @foreach($product->tags as $tag)
-                                                                <a href="#">
-                                                                    {{$tag->title}}
-                                                                    @if($count<count($product->tags))
-                                                                        <span>,</span>
-                                                                        @php $count++ @endphp
-                                                                    @endif
-                                                                </a>
-                                                            @endforeach
+                                        <div id="product-information" class="product-information row">
+                                            <div class="clearfix">
+                                                <div>
+                                                    <div class="description">
+                                                        {!! $product->description !!}
+                                                    </div>
+                                                    {{--<div class="relative">
+                                                        <ul class="list-unstyled">
+                                                            <li class="tags">
+                                                                <span>Tags :</span>
+                                                                @php $count=1  @endphp
+                                                                @foreach($product->tags as $tag)
+                                                                    <a href="#">
+                                                                        {{$tag->title}}
+                                                                        @if($count<count($product->tags))
+                                                                            <span>,</span>
+                                                                            @php $count++ @endphp
+                                                                        @endif
+                                                                    </a>
+                                                                @endforeach
 
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div id="product-info-right">
-                                                <div itemprop="offers" itemscope="" itemtype="http://schema.org/Offer" class="col-sm-24 group-variants">
+                                                            </li>
+                                                        </ul>
+                                                    </div>--}}
 
-                                                    <link itemprop="availability" href="http://schema.org/InStock">
-                                                    {!! BsForm::open() !!}
-                                                    <div id="product-actions-{{$product->id}}" class="options clearfix">
+                                                    <div itemprop="offers" itemscope="" itemtype="http://schema.org/Offer" class="col-sm-24 group-variants">
+
+                                                        <link itemprop="availability" href="http://schema.org/InStock">
+                                                        {!! BsForm::open() !!}
+                                                        <div id="product-actions-{{$product->id}}" class="options clearfix">
 
 
-                                                        @if(!$product->variants->isEmpty())
-                                                            <input type="hidden" name="has_variants" value="1"/>
-                                                        @endif
+                                                            @if(!$product->variants->isEmpty())
+                                                                <input type="hidden" name="has_variants" value="1"/>
+                                                            @endif
 
-                                                        <input type="hidden" name="product_id" :value="product.id">
-                                                    @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product'])
-                                                    @endcomponent
+                                                            <input type="hidden" name="product_id" :value="product.id">
+                                                            @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product'])
+                                                            @endcomponent
                                                             <div class="quantity-wrapper clearfix">
                                                                 <label class="wrapper-title">Quantity</label>
                                                                 <div class="wrapper">
@@ -146,44 +145,44 @@
                                                             <p id="add-to-cart-success-" class="text-success hidden">Item added successfully</p>
                                                             <p id="add-to-cart-failed" class="hidden text-danger">Error occured</p>
                                                             <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
-                                                    </div>
-                                                    {!! BsForm::close() !!}
-                                                    <div class="wls">
+                                                        </div>
+                                                        {!! BsForm::close() !!}
+                                                        <div class="wls">
 
-                                                        <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
-                                                        <span>|</span>
-                                                        <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
+                                                            <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
+                                                            <span>|</span>
+                                                            <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
+                                                        </div>
                                                     </div>
+
+
                                                 </div>
-
-
                                             </div>
                                         </div>
+                                        </div>
+
                                     </div>
-
-
                                 </div>
-                            </div>
 
+                                <!-- Related Products -->
+                            {!! block(\Czone\ECommerce\Catalog\Controllers\ProductsController::class, 'relatedProducts', compact('product')) !!}
                             <!-- Related Products -->
-                        {!! block(\Czone\ECommerce\Catalog\Controllers\ProductsController::class, 'relatedProducts', compact('product')) !!}
-                            <!-- Related Products -->
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </div>
     </div>
-</div>
 @endsection
 
 @push('script')
-    <script type="application/javascript" src="{{asset(theme_url('js/jquery.elevatezoom.js'))}}"></script>
-    <script>
-        $(function () {
-            $('#big-image').elevateZoom();
-        })
-    </script>
+<script type="application/javascript" src="{{asset(theme_url('js/jquery.elevatezoom.js'))}}"></script>
+<script>
+    $(function () {
+        $('#big-image').elevateZoom();
+    })
+</script>
 <script>
     function addToWishList(ele)
     {
@@ -220,6 +219,9 @@
     label[for="product-select-option-0"] { display: none; }
     #product-select-option-0 { display: none; }
     #product-select-option-0 + .custom-style-select-box { display: none !important; }
+    .product-details{
+        display: flex;
+    }
 </style>
 @endpush
 
