@@ -103,8 +103,7 @@
 
                                                     <div itemprop="offers" itemscope="" itemtype="http://schema.org/Offer" class="col-sm-24 group-variants">
 
-                                                        <link itemprop="availability" href="http://schema.org/InStock">
-                                                        {!! BsForm::open() !!}
+                                                        {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
                                                         <div id="product-actions-{{$product->id}}" class="options clearfix">
 
 
@@ -134,7 +133,8 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span>
+                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span><span v-if="product.compare_at_price" class="dash">/</span>
+                                                                    <del v-if="product.compare_at_price" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.compare_at_price}} </del>
                                                                 </div>
                                                             </div>
 
