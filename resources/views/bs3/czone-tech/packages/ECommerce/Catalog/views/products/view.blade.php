@@ -118,7 +118,7 @@
                                                             <div class="quantity-wrapper clearfix">
                                                                 <label class="wrapper-title">Quantity</label>
                                                                 <div class="wrapper">
-                                                                    <input id="quantity" name="quantity" value="1" maxlength="5" size="5" class="item-quantity" type="text">
+                                                                    <input id="quantity" value="1" name="quantity" onchange="updateQty(this.value)" maxlength="5" size="5" class="item-quantity" type="text" />
                                                                     <span class="qty-group">
 																		<span class="qty-wrapper">
 																		<span data-original-title="Increase" class="qty-up btooltip" data-toggle="tooltip" data-placement="top" title="" data-src="#quantity">
@@ -134,7 +134,7 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price">@{{product.formatted_price}}</span>
+                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span>
                                                                 </div>
                                                             </div>
 
@@ -184,6 +184,7 @@
     })
 </script>
 <script>
+
     function addToWishList(ele)
     {
         window.event.preventDefault()

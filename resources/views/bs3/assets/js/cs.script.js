@@ -681,7 +681,7 @@ function handleQuantity(){
             var $this = $(this);
 
             var qty = $this.data('src');
-            $(qty).val(parseInt($(qty).val()) + 1);
+            $(qty).val(parseInt($(qty).val()) + 1).trigger('change');
         });
         $('.quantity-wrapper').on(clickEv, '.qty-down', function() {
             var $this = $(this);
@@ -689,7 +689,7 @@ function handleQuantity(){
             var qty = $this.data('src');
 
             if(parseInt($(qty).val()) > 1)
-                $(qty).val(parseInt($(qty).val()) - 1);
+                $(qty).val(parseInt($(qty).val()) - 1).trigger('change');
         });
     }
 }
