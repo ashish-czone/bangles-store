@@ -54,6 +54,7 @@
             data:{
                 product: @json($product->variant?$product->variant:$product),
                 variants: @json(count($product->variants) > 0?$product->variants:[]),
+                quantity:1
             },
 
             methods:{
@@ -76,6 +77,10 @@
             var selector = 'option:selected[value!=""]';
         }else{
             var selector = 'input[type=radio]:checked';
+        }
+
+        function updateQty(value){
+            vm.quantity =  parseFloat(value)
         }
 
         function validate() {
