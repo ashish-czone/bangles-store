@@ -1,5 +1,6 @@
 @include('elements.back_to_top')
 @include('catalog::blocks.quick_shop_modal')
+@include('elements.header')
 @php
     if(config('theme.logo')){
         $logo = \Czone\Core\Media\Models\Media::find(config('theme.logo'));
@@ -88,9 +89,7 @@
 
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
-
-@include('elements.header')
-
+@yield('header')
 <div>
     @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::pull('success') }}</div>
