@@ -38,13 +38,14 @@
                             </div>
 
                                 <div id="quick-shop-price-container" class="detail-price">
-                                    <span class="price_sale">@{{ product.formatted_price }}</span><span class="dash">/</span>
-                                    <del v-if="product.compare_at_price" class="price_compare">@{{product.formatted_compare_at_price}} </del>
+                                    <span class="price_sale">{{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span><span v-if="product.compare_at_price" class="dash">/</span>
+                                    <del v-if="product.compare_at_price" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.compare_at_price}} </del>
                                 </div>
+                            {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
                                 <div class="quantity-wrapper clearfix">
                                     <label class="wrapper-title">Quantity</label>
                                     <div class="wrapper">
-                                        <input type="text" id="qs-quantity" size="5" class="item-quantity" name="quantity" value="1">
+                                        <input type="text" id="qs-quantity" size="5" class="item-quantity" name="quantity" value="1" onchange="updateQty(this.value)">
                                         <span class="qty-group">
 											<span class="qty-wrapper">
 											<span class="qty-up" title="Increase" data-src="#qs-quantity">
@@ -57,11 +58,12 @@
 											</span>
                                     </div>
                                 </div>
+
+
                                 <div id="quick-shop-variants-container" class="variants-wrapper">
 
-                                    {!! BsForm::open() !!}
-                                    <div id="product-actions-{{$product->id}}" class="options clearfix">
 
+                                    <div id="product-actions-{{$product->id}}" class="options clearfix">
 
                                         @if(!$product->variants->isEmpty())
                                             <input type="hidden" name="has_variants" value="1"/>
@@ -79,9 +81,10 @@
                                         <p id="success" class="hidden text-success">Item added successfully</p>
                                         <p id="failed" class="hidden text-danger">Error occured</p>
                                     </div>
-                                    {!! BsForm::close() !!}
+
 
                                 </div>
+                            {!! BsForm::close() !!}
 
                         </div>
                     </div>
