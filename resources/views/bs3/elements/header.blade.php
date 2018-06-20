@@ -1,4 +1,5 @@
-<header id="top" class="clearfix">
+@section('header')
+    <header id="top" class="clearfix">
     <!--top-->
     <div class="container">
         <div class="top row">
@@ -281,7 +282,7 @@
                         if($('#top').hasClass('affix')){
                             $('#top').prev().remove();
                             $('#top').removeClass('affix').removeClass('animated');
-
+                            
                         }
                     }
                 }
@@ -326,3 +327,4 @@
         </script>
     </div>
 </header>
+    @endsection
