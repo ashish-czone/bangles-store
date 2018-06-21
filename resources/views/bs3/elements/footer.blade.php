@@ -33,8 +33,7 @@
                     © {{date('Y')}} <a href="{{route('home')}}">{{config('app.name')}}</a>. All Rights Reserved.
                 </div>
                 <div id="widget-payment" class="col-md-12">
-                    @component('sales::blocks.payment_methods')
-                    @endcomponent
+                    {!! \Czone\Theme\Themes\ThemeHelper::themePosition('bottom_right') !!}
                 </div>
             </div>
         </div>

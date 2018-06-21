@@ -678,6 +678,8 @@ function handleToolTip(){
 function handleQuantity(){
   if($('.quantity-wrapper').length){
 
+    console.log($('.quantity-wrapper'))
+
     $('.quantity-wrapper').on(clickEv, '.qty-up', function() {
       var $this = $(this);
       

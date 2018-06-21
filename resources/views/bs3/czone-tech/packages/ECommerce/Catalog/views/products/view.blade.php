@@ -101,7 +101,7 @@
                                                         </ul>
                                                     </div>--}}
 
-                                                    <div itemprop="offers" itemscope="" itemtype="http://schema.org/Offer" class="col-sm-24 group-variants">
+                                                    <div itemprop="offers" class="col-sm-24 group-variants">
 
                                                         {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
                                                         <div id="product-actions-{{$product->id}}" class="options clearfix">

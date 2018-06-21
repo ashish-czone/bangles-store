@@ -24,9 +24,19 @@
                                 @endif
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
+
+                                {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required', 'onchange' => 'countryChange(this, \'#shipping_state_select\', \'#shipping_state_textbox\')']) !!}
+
+                                <div id="shipping_state_select" style="display: none;">
+                                    {!! BsForm::select('shippingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'shipping_state_india']) !!}
+                                </div>
+
+                                <div id="shipping_state_textbox">
+                                    {!! BsForm::text('shippingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'shipping_state']) !!}
+                                </div>
+
                                 {!! BsForm::text('shippingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'shipping_city', 'required' => 'required']) !!}
-                                {!! BsForm::text('shippingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'shipping_state', 'required' => 'required']) !!}
-                                {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required']) !!}
+
                                 {!! BsForm::text('shippingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'shipping_zip', 'required' => 'required']) !!}
 
                                     {!! BsForm::submit('Next', ['class' => 'next_section']) !!}
@@ -57,9 +67,19 @@
                                     @endif
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
                                     {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
-                                    {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
-                                    {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['id' => 'billing_state', 'required' => 'required']) !!}
-                                    {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required']) !!}
+                                        {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
+
+                                        <div id="billing_state_select" style="display: none;">
+                                            {!! BsForm::select('billingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'billing_state_india']) !!}
+                                        </div>
+
+                                        <div id="billing_state_textbox">
+                                            {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'billing_state']) !!}
+                                        </div>
+
+
+                                        {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
+
                                     {!! BsForm::text('billingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'billing_zip', 'required' => 'required']) !!}
 
                                 </div>
@@ -129,8 +149,26 @@
 <script>
     
     $(function () {
+
+        $('.next_section').click(function(e){
+            form = $(this).closest('form')
+            billingCountry = form.find('[name="billingAddress[country_code]"]').val()
+            shippingCountry = form.find('[name="shippingAddress[country_code]"]').val()
+
+            if(billingCountry=="IN")
+            {
+                form.find('[name="billingAddress[state]"]').val(form.find('[name="billingAddress[state_india]"]').val())
+            }
+
+            if(shippingCountry=="IN")
+            {
+                form.find('[name="shippingAddress[state]"]').val(form.find('[name="shippingAddress[state_india]"]').val())
+            }
+        })
+
         $('.panel:not(:last) form').submit(function (evt) {
             var _this = $(this);
+
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
                         var panel = _this.closest('.panel');
@@ -158,6 +196,15 @@
             })
         })
     })
+
+    function countryChange(ele, select, textbox) {
+        $(select).hide()
+        $(textbox).show()
+        if(ele.value=='IN'){
+            $(select).show()
+            $(textbox).hide()
+        }
+    }
     
     function billingAddressChanged(event, ele){
         if(ele.value=='different')
@@ -172,10 +219,12 @@
 
     function copyAddress()
     {
-        let fields = ['address1', 'address2', 'city', 'state', 'country_code', 'zip'];
+        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
         _.each(fields, function (item) {
             $('#billing_'+item).val($('#shipping_'+item).val());
         })
+
+        countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
     }
 
     var addresses = @json($addresses)
@@ -202,7 +251,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'country_code', 'zip'];
+        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
         _.each(fields, function (item) {
             $('#shipping_'+item).val(addr?addr[item]:'');
         })
@@ -212,7 +261,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'country_code', 'zip'];
+        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
         _.each(fields, function (item) {
             $('#billing_'+item).val(addr?addr[item]:'');
         })
