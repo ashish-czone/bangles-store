@@ -177,6 +177,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         \Czone\AxisGateway\AxisGatewayServiceProvider::class,
+        \Czone\PaytmGateway\PaytmGatewayServiceProvider::class
 
 
 
