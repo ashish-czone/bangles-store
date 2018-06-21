@@ -8,8 +8,8 @@
     <link href="./css/animate.min.css" rel="stylesheet" type="text/css" media="all">
     <style>
         :root {
-            --primary-color: coral;
-            --secondary-color: seagreen;
+            --primary-color: #92cabf;
+            --secondary-color: #d690a0;
             --secondary-color-light: lightgreen;
             --neutral-color: grey;
             --text-color: #666;
@@ -22,7 +22,7 @@
         body{
             font-family: var(--font-family);
             color: var(--text-color);
-            font-size: 16px;
+            font-size: 1em;
             margin: 0;
             padding: 0;
         }
@@ -47,6 +47,10 @@
         a{
             color: var(--link-color);
             text-decoration: none;
+        }
+
+        .primary-color-text{
+            color: var(--primary-color);
         }
 
         .border-bottom-light{
@@ -88,11 +92,11 @@
         }
 
         .site-logo{
-            max-height: 80px;
+            max-height: 4em;
         }
 
         .header.scrolled .site-logo{
-            max-height: 33px;
+            max-height: 2em;
         }
 
         .header-left{
@@ -310,6 +314,29 @@
         .card-display{
             transition:all 1s;
         }
+
+        /**BACKGROUND GRADIENTS*/
+        .background-gradient-1{
+            background: linear-gradient(45deg, rgba(126, 204, 187, 0.6) 0%, rgba(204, 126, 145, 0.6) 50%, rgba(204, 183, 126, 0.6) 100%)
+        }
+
+        .background-gradient-2{
+            background: linear-gradient(-45deg,#feab62 0,#c6fce0 100%);
+        }
+
+        .background-dark-grey-1{
+            background-color: #4d4d57;
+        }
+
+        .background-dark-grey-1 .text-light{
+            color:#fdfdf5;
+        }
+
+        .fixed-background{
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
     </style>
 
 </head>
@@ -318,7 +345,7 @@
 <div class="header fixed-top">
     <div class="header-left">
         <a id="site-title" href="/" title="Jewelry - HTML Template theme">
-            <img class="img-responsive site-logo" src="./bs3/images/demo_77x77.png">
+            <img class="img-responsive site-logo" src="./static/logo.png">
         </a>
     </div>
 
@@ -337,8 +364,7 @@
     </div>
 </div>
 <!--End header-->
-<section class="hero">
-    <img src="./bs3/images/demo_1920x1280.png">
+<section class="hero fixed-background" style="background-image: url('./bs3/images/demo_1920x1280.png')">
 </section>
 <section class="section border-bottom-light">
     <select class="card-list-columns" onchange="changeCardListColumns(this)">
@@ -369,7 +395,18 @@
     </div>
 </section>
 
+<section class="section background-dark-grey-1">
+    <div data-animate="fadeInDown">
+        <h1 class="primary-color-text">Why Us?</h1>
+    </div>
+    <div class="card-display card-style-row">
+        <div class="card-image"><img src="./static/300x300.jpg"></div>
+        <div class="text-light">
+            Bacon ipsum dolor amet doner hamburger turducken pancetta ribeye drumstick. Swine biltong brisket bacon porchetta. Kevin cow short ribs, turkey pancetta alcatra meatball beef spare ribs hamburger leberkas. Chicken cupim ham kevin, alcatra t-bone short ribs tongue drumstick. Bacon shankle burgdoggen corned beef, brisket chuck doner kevin tail alcatra. Flank sausage ball tip beef ribs brisket strip steak.
+        </div>
+    </div>
 
+</section>
 <section class="section border-bottom-light">
     <div class="section-heading" data-animate="fadeInDown">
         <h1>Features</h1>
