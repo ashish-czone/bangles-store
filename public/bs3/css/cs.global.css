@@ -10,7 +10,7 @@ body,
 button,
 select{color:#000000;}
 label{color:#828282;margin-bottom:3px;}
-a{color:#202020;font-weight:700;}
+a{color:#202020;}
 a:hover{color:#a07936;}
 html{font-smooth:always;font-smoothing:antialiased;-moz-font-smoothing:antialiased;-webkit-font-smoothing:antialiased;}
 body{height:auto !important;width:100%;font-size:15px;line-height:1.55em;font-family:'Lato', sans-serif;}
