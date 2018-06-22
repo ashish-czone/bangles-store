@@ -7,3 +7,7 @@ img{
     border-top-left-radius: 0;
     background-color: #e9ecef;
 }
+
+div.mce-menubtn.mce-opened{
+    z-index: 65534!important;
+}

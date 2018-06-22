@@ -6,5 +6,7 @@
     "/js/includes.js": "/js/includes.js",
     "/js/jquery.elevatezoom.js": "/js/jquery.elevatezoom.js",
     "/js/jquery.fileupload.js": "/js/jquery.fileupload.js",
+    "/js/jquery.waypoints.min.js": "/js/jquery.waypoints.min.js",
+    "/css/animate.min.css": "/css/animate.min.css",
     "/css/theme.css": "/css/theme.css"
 }
