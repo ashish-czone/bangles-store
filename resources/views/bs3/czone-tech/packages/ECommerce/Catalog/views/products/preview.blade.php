@@ -91,9 +91,7 @@
                 </div>
                 <script>
 
-
-
-
+                    $( document ).ajaxStop(function() {
                         function updateMainImage(ele)
                         {
                             var image = $(ele).data('image')
@@ -131,6 +129,10 @@
                         }
 
                         handleQuantity()
+                    })
+
+
+
                     //# sourceURL=preview.js
                 </script>
     @endsection
