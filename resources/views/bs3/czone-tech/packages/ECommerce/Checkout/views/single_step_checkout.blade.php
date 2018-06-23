@@ -198,13 +198,17 @@
     })
 
     function countryChange(ele, select, textbox) {
-        $(select).hide()
-        $(textbox).show()
+
         if(ele.value=='IN'){
             $(select).show()
             $(textbox).hide()
+        }else{
+            $(select).hide()
+            $(textbox).show()
         }
     }
+
+
     
     function billingAddressChanged(event, ele){
         if(ele.value=='different')
@@ -255,8 +259,9 @@
         _.each(fields, function (item) {
             $('#shipping_'+item).val(addr?addr[item]:'');
         })
-
+        countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox');
     }
+
     function onAddressChange2(event, ele)
     {
 
@@ -265,8 +270,12 @@
         _.each(fields, function (item) {
             $('#billing_'+item).val(addr?addr[item]:'');
         })
-
+        countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
     }
+
+    countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox');
+    countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
+
     //# sourceURL=onepage.js
 </script>
 @endpush
