@@ -196,8 +196,6 @@
             })
         })
 
-        countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox')
-        countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
     })
 
     function countryChange(ele, select, textbox) {
@@ -237,20 +235,17 @@
     var addresses = @json($addresses)
 
     $(function(){
-                if({{isset(\Auth::user()->default_shipping_address_id)?\Auth::user()->default_shipping_address_id:0}})
-                {
-                    $('#user-shipping-addresses').trigger('onchange');
-                    //console.log('event triggered shipping')
-                }
-            })
+          if({{isset(\Auth::user()->default_shipping_address_id)?\Auth::user()->default_shipping_address_id:0}})
+          {
+              $('#user-shipping-addresses').trigger('onchange');
+              //console.log('event triggered shipping')
+          }
 
-
-    $(function(){
-        if({{isset(\Auth::user()->default_billing_address_id)?\Auth::user()->default_billing_address_id:0}})
-        {
-            $('#user-billing-addresses').trigger('onchange');
-            //console.log('event triggered billing')
-        }
+          if({{isset(\Auth::user()->default_billing_address_id)?\Auth::user()->default_billing_address_id:0}})
+          {
+              $('#user-billing-addresses').trigger('onchange');
+              //console.log('event triggered billing')
+          }
     })
 
 
@@ -262,6 +257,12 @@
         _.each(fields, function (item) {
             $('#shipping_'+item).val(addr?addr[item]:'');
         })
+
+        if(addr && addr['country_code']=="IN")
+        {
+            $('#shipping_state_india').val(addr?addr['state']:'');
+        }
+
         countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox');
     }
 
@@ -273,11 +274,14 @@
         _.each(fields, function (item) {
             $('#billing_'+item).val(addr?addr[item]:'');
         })
+
+        if(addr && addr['country_code']=="IN")
+        {
+            $('#billing_state_india').val(addr?addr['state']:'');
+        }
+
         countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
     }
-
-    countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox');
-    countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
 
     //# sourceURL=onepage.js
 </script>
