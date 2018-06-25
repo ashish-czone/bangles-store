@@ -5,7 +5,9 @@
 
             <div class="col-md-12" style="font-size: 2em; font-weight: bold; display: flex;flex-direction: column; align-items: center">
                 <h2>
-                    @if($order->payment_status==\Czone\Sales\Models\Order::STATUS_PAYMENT_PAID)
+                    @if($paymentError = Session::get('payment_error'))
+                        {{$paymentError}}
+                    @elseif($order->payment_status==\Czone\Sales\Models\Order::STATUS_PAYMENT_PAID)
                         Payment Successful
                     @else
                         Thanks for your order!
