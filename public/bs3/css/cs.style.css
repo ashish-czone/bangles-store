@@ -397,7 +397,7 @@ a,
 .footer-link-list:last-child{padding-right:0;}
 .footer-content .group ul{margin:10px 0 0;}
 .footer-content .group ul > li a{padding:0;color:#000000;text-transform:capitalize;font-weight:400;}
-.footer-content-bottom{padding:35px 0;background:#21201f;}
+.footer-content-bottom{padding:20px 0;background:#21201f;}
 .footer-content-bottom .copyright,
 #footer .footer-content-bottom .copyright a{font-family:'Lato', sans-serif;color:rgba(255,255,255,0.8);font-weight:400;}
 .footer-content-bottom .copyright{padding-left:0;}
