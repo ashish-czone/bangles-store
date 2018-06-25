@@ -52,7 +52,7 @@
     .home-slider-wrapper .camera_cta_2,
     .camera_caption.camera_image-caption_2{top:65%;}
     .price_sale,
-    .price{font-size:50px;}
+    .price{font-size:26px;}
     #home_blog .home-blog-content{padding-left:60px;}
     .element form .row-right .effect-ajax-cart button{font-size:11px;}
     .collection-page .element.full_width .row-right .effect-ajax-cart{margin-left:0;}
@@ -111,7 +111,7 @@
     .home_products .element ul:hover .row-right:after{border:none;}
     .home_products .hoverBorder{top:110% !important;left:auto !important;right:auto;text-align:center;width:100%;}
     .price_sale,
-    .price{font-size:40px;line-height:40px;}
+    .price{font-size:22px;line-height:40px;}
     .allcollections-page .container-item .collection-action,
     .home_collections_item .collection-details .collection-action{background:#fff;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=80)";filter:alpha(opacity=80);opacity:0.8;}
     .collection-full #sandBox .element.no_full_width{width:33.3%;}
