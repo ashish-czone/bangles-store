@@ -195,6 +195,9 @@
                 $(this).collapse('hide');
             })
         })
+
+        countryChange(document.getElementById('shipping_country_code'), '#shipping_state_select', '#shipping_state_textbox')
+        countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
     })
 
     function countryChange(ele, select, textbox) {
