@@ -87,7 +87,7 @@
                                                     </p>
                                                 </li>
                                                 <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i> support@designshopify.com</li>
+                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
                                             </ul>
                                             <ul class="right-content col-md-12">
                                                 <li class="title">
@@ -99,7 +99,7 @@
                                                     </p>
                                                 </li>
                                                 <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i> support@designshopify.com</li>
+                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
                                             </ul>
                                         </div>
                                         <div class="row">
@@ -113,7 +113,7 @@
                                                     </p>
                                                 </li>
                                                 <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i> support@designshopify.com</li>
+                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
                                             </ul>
                                         </div>
 

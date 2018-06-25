@@ -219,7 +219,7 @@ header#top.affix #umbrella .cart-link:after{margin-top:17px;}
 .home-slider-wrapper .camera_cta_5,
 .camera_caption.camera_image-caption_1,
 .camera_caption.camera_image-caption_2,
-.camera_caption.camera_image-caption_5{position:absolute;left:0;right:0;width:100%;text-align:center;top:50%;}
+.camera_caption.camera_image-caption_5{position:absolute;left:0;right:0;width:100%;text-align:center;bottom:10%;}
 .camera_caption.camera_title_3{margin-right:auto;margin-left:auto;padding-left:15px;padding-right:15px;}
 @media (min-width:768px){.camera_caption.camera_title_3{width:750px;}
 }
@@ -397,7 +397,7 @@ a,
 .footer-link-list:last-child{padding-right:0;}
 .footer-content .group ul{margin:10px 0 0;}
 .footer-content .group ul > li a{padding:0;color:#000000;text-transform:capitalize;font-weight:400;}
-.footer-content-bottom{padding:35px 0;background:#21201f;}
+.footer-content-bottom{padding:20px 0;background:#21201f;}
 .footer-content-bottom .copyright,
 #footer .footer-content-bottom .copyright a{font-family:'Lato', sans-serif;color:rgba(255,255,255,0.8);font-weight:400;}
 .footer-content-bottom .copyright{padding-left:0;}
