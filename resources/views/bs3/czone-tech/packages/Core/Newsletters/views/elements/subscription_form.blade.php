@@ -1,4 +1,4 @@
-<h6 class="general-title contact-footer-title">Newsletter</h6>
+<h6 class="general-title contact-footer-title">Subscription</h6>
 <div id="widget-newsletter">
     <div class="container">
         <div class="newsletter col-md-24">
@@ -10,7 +10,7 @@
                 <div class="group_input">
                     <input class="form-control" required type="email" placeholder="Your Email Address" name="email" id="email-input">
                     <div class="unpadding-top">
-                        <button class="btn btn-1" type="submit"><i class="fa fa-paper-plane"></i></button>
+                        <button class="btn btn-1" type="submit"><i class="fa fa-paper-plane"></i><i class="fa fa-spinner fa-spin" style="display: none"></i></button>
                     </div>
                 </div>
             </form>

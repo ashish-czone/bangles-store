@@ -190,3 +190,11 @@ function searchPlaceholder(){
   }
 
 }
+
+// below code will disable right click on whole website
+$(function(){
+  $("body").on("contextmenu",function(e){
+    return false;
+  });
+})
+}

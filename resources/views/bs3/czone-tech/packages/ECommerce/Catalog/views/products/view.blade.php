@@ -23,6 +23,7 @@
             <!-------BREADCRUMB------->
 
                 <section class="content">
+
                     <div id="product-details" class="container">
                         <div class="row">
                             <div id="col-main" class="product-page col-xs-24 col-sm-24 ">
@@ -40,20 +41,23 @@
                                                     <ul class="slide-product-image">
 
                                                         @foreach($product->images as $index => $img)
+                                                            @if($img)
                                                             <li class="image">
                                                                 <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
                                                                     <img data-big-image="{{$img->file_thumbnails['LARGE']}}" data-zoom-image="{{$img->file}}" src="{{$img->file_thumbnails['SMALL']}}" alt="{{$img->alt?$img->alt:$product->title}}">
                                                                 </a>
                                                             </li>
+                                                            @endif
                                                         @endforeach
                                                     </ul>
                                                 </div>
                                             </div>
-                                            @if($product->image)
-                                                <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
-                                                    <img id="big-image" src="{{$product->image->file_thumbnails['LARGE']}}" data-zoom-image="{{$product->image->file}}" alt="{{$product->image?$product->image->alt:$product->title}}">
-                                                </div>
-                                            @endif
+
+
+                                            <div class="image featured col-smd-12 col-sm-12 fadeInUp not-animated" data-animate="fadeInUp">
+                                                <img id="big-image" :src="product.image?product.image.file_thumbnails['LARGE']:'{{$product->image ? \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails['LARGE']) : \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL) }}'" :data-zoom-image="product.image?product.image.file_thumbnails['LARGE']:'{{$product->image ? \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails['LARGE']) : \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL) }}'" alt="{{$product->image?$product->image->alt:$product->title}}">
+                                            </div>
+
 
                                             <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width ">
                                                 <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">

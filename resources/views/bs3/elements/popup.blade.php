@@ -5,11 +5,11 @@
 
         <h4>50% Deal</h4>
         <p class="tagline">
-            subscribe for newsletter and get the item for 50% off
+            subscribe and get the item for 50% off
         </p>
         <div class="group_input">
             <input class="form-control" required type="email" name="email" placeholder="YOUR EMAIL">
-            <button class="btn" type="submit"><i class="fa fa-paper-plane"></i></button>
+            <button class="btn" type="submit"><i class="fa fa-paper-plane"></i><i class="fa fa-spinner fa-spin" style="display: none"></i></button>
         </div>
         <div class="text-success hidden success-message">Thank you for subscribing.</div>
         <div class="text-danger hidden failure-message"></div>
