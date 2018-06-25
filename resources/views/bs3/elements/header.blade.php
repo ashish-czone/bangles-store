@@ -27,7 +27,7 @@
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login_form"]) !!}
+                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login_form", 'onsubmit' => "return login()"]) !!}
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li id="errors-pane" class="clearfix text-danger">
@@ -42,7 +42,7 @@
                                                     <input type="password" value="" name="password" id="customer_password_box" class="form-control password">
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" onclick="login();return false" href="{{route('customer.login')}}">Login</a>
+                                                    <button class="action btn btn-1" type="submit">Login <i class="fa fa-spinner fa-spin" style="font-size:18px; display:none;"></i></button>
                                                 </li>
                                                 <li class="clearfix">
                                                     <a class="action btn btn-1" href="{{route('customer.forgotPasswordForm')}}">Forgot Password</a>
@@ -301,14 +301,19 @@
             {
                 var form = $('#customer_login_form')
 
+                var spinner = form.find(':submit > .fa-spinner');
+
+                spinner.show()
+
                 $.post(form[0].action, form.serialize())
                         .done(function(data){
                             //console.log('success', data)
                             window.location='{{route('customer.edit')}}'
+                            spinner.hide()
                         })
                         .fail(function(error){
                             var str = ''
-                            if(error.status==422)
+                            if(error.status==422 || error.status==423)
                             {
                                 var err = JSON.parse(error.responseText)
                                 err = err.errors
@@ -319,12 +324,15 @@
                                 }
                             }
                             $('#errors-pane').html(str)
+                            spinner.hide()
                             //console.log('fail', error)
                         })
+
+                return false;
             }
 
             //# sourceURL=popupCart.js
         </script>
     </div>
 </header>
-    @endsection
+@endsection
