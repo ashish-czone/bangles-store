@@ -207,16 +207,37 @@
     #product-select-option-0 { display: none; }
     #product-select-option-0 + .custom-style-select-box { display: none !important; }
 
-    @media all and (min-width: 991px){
+    @media all and (min-width: 767px){
         .product-details{
             display: flex;
         }
         .product-details .product-image{
             flex:1.5;
+            margin: 0;
         }
         .product-details .product-information{
             flex:1;
+            margin: 0;
         }
+    }
+
+    .item-attributes{
+        flex:1;
+    }
+    .item-attributes select{
+        width: 100%;
+    }
+    .product-information .quantity-wrapper{
+        text-align: center;
+    }
+    #product-information .quantity-wrapper div.wrapper{
+        margin: 0 auto;
+    }
+    #product-information .detail-price{
+        text-align: center;
+    }
+    #product-information .wls{
+        text-align: center;
     }
 
     #product-image, #product-image .image.featured{
