@@ -219,7 +219,7 @@ header#top.affix #umbrella .cart-link:after{margin-top:17px;}
 .home-slider-wrapper .camera_cta_5,
 .camera_caption.camera_image-caption_1,
 .camera_caption.camera_image-caption_2,
-.camera_caption.camera_image-caption_5{position:absolute;left:0;right:0;width:100%;text-align:center;top:50%;}
+.camera_caption.camera_image-caption_5{position:absolute;left:0;right:0;width:100%;text-align:center;bottom:10%;}
 .camera_caption.camera_title_3{margin-right:auto;margin-left:auto;padding-left:15px;padding-right:15px;}
 @media (min-width:768px){.camera_caption.camera_title_3{width:750px;}
 }

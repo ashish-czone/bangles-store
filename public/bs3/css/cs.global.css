@@ -35,7 +35,7 @@ h6{color:#000000;font-size:20px;text-transform:uppercase;font-weight:400;margin-
 .bold{font-weight:bold;}
 hr{margin:5px 0;color:#ebebeb;border:0;border-top:1px solid;}
 p{font-size:15px;margin:0 0 10px;font-weight:500;}
-ul, ol{padding-left:0;}
+ul, ol{padding-left:0;list-style: none;}
 ol li, ul li{padding:4px 0 3px;list-style-position:outside;}
 ul ul, ul ol, ol ol, ol ul{padding-left:10px;}
 ul.list li a,
