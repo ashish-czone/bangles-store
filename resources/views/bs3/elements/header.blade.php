@@ -62,9 +62,10 @@
                     </li>
                     <li id="widget-social">
                         <ul class="list-inline">
-                            <li><a target="_blank" href="#" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Facebook"><i class="fa fa-facebook"></i></a></li>
-                            <li><a target="_blank" href="#" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Twitter"><i class="fa fa-twitter"></i></a></li>
-                            <li><a target="_blank" href="#" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Pinterest"><i class="fa fa-pinterest"></i></a></li>
+                            <li><a target="_blank" href="{{config('facebook')}}" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Facebook"><i class="fa fa-facebook"></i></a></li>
+                            <li><a target="_blank" href="{{config('pinterest')}}" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Pinterest"><i class="fa fa-pinterest"></i></a></li>
+                            <li><a target="_blank" href="{{config('instagram')}}" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Instagram"><i class="fa fa-instagram"></i></a></li>
+                            <li><a target="_blank" href="{{config('linkedin')}}" class="btooltip swing" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
                         </ul>
                     </li>
                 </ul>
