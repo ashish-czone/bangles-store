@@ -80,7 +80,7 @@
                     @if($model->notes)<p>Special instructions for seller: {{$model->notes}}</p>@endif
 
                     @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_PAID || $model->status  ==  \Czone\Sales\Models\Order::STATUS_PLACED)
-                        <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel</a>
+                        <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel Order</a>
                     @endif
 
                     @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_CANCELED)
