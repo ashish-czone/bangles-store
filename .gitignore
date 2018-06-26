@@ -15,3 +15,5 @@ yarn-error.log
 .env
 /packages/czone
 /czone-tech/packages
+
+/public/*.json
