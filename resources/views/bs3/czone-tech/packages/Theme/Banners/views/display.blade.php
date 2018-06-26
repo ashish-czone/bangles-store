@@ -8,9 +8,11 @@
             <div class="camera_caption camera_caption_1 fadeIn" style="color: rgb(1, 1, 1);">
                 {!! $banner->center_text !!}
             </div>
-            <div class="camera_cta_1">
-                <a href="{{url($banner->link?$banner->link:'/#')}}" class="btn">{!! $banner->link_text !!}</a>
-            </div>
+            @if($banner->link_text)
+                <div class="camera_cta_1">
+                    <a href="{{url($banner->link?$banner->link:'/#')}}" class="btn">{!! $banner->link_text !!}</a>
+                </div>
+            @endif
         </div>
         @endforeach
     </div>
