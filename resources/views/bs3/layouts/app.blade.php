@@ -1,6 +1,5 @@
 @include('elements.back_to_top')
 @include('catalog::blocks.quick_shop_modal')
-@include('elements.header')
 @php
     if(config('theme.logo')){
         $logo = \Czone\Core\Media\Models\Media::find(config('theme.logo'));
@@ -10,6 +9,7 @@
         $favicon = \Czone\Core\Media\Models\Media::find($faviconId);
     }
 @endphp
+@include('elements.header')
 <!doctype html>
 <!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
