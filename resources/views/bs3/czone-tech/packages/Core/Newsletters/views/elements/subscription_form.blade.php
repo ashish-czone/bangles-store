@@ -21,9 +21,14 @@
 @push('script')
 <script>
     function submitSubscribeForm(evt, form) {
-        $('.failure-message').text('')
+        $(form).find('.failure-message').text('').addClass('hidden')
+        $(form).find('.success-message').addClass('hidden');
+        var spinner =  $(form).find(':submit > .fa-spinner');
+
+        spinner.show()
         $.post($(form).attr('action'), $(form).serialize(), function (data) {
             $(form).find('.success-message').removeClass('hidden');
+            spinner.hide()
         }).fail(function(error){
 
             //console.log(error)
@@ -33,6 +38,8 @@
                         .removeClass('hidden')
                         .text(JSON.parse(error.responseText).errors.email[0])
             }
+
+            spinner.hide()
 
         })
         evt.preventDefault();
