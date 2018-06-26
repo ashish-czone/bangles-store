@@ -34,6 +34,7 @@
                 </div>
                 <div id="widget-payment" class="col-md-12">
                     {!! \Czone\Theme\Themes\ThemeHelper::themePosition('bottom_right') !!}
+                    <div style="float:right; color: rgba(255,255,255,0.8)">Created by <a style="color: rgba(255,255,255,0.8)" target="_blank" href="http://www.czonetechnologies.com">www.czonetechnologies.com</a></div>
                 </div>
             </div>
         </div>

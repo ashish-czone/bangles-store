@@ -212,7 +212,7 @@
         }
         .product-details .product-information{
             flex:1;
-            margin: 0;
+            margin: 0!important;
         }
     }
 

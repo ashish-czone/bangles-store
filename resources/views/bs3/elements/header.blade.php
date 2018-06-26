@@ -7,8 +7,8 @@
                 <span>PHONE SHOPING (01) 123 456 UJ</span>
             </div>
             <div class="col-md-18">
-                <ul class="text-right">
-                    <li class="customer-links hidden-xs">
+                <ul class="text-right" style="display: flex">
+                    <li class="customer-links hidden-xs" style="flex: 1">
                         <ul id="accounts" class="list-inline">
                             @auth('customer')
                                 <li class="my-account">
