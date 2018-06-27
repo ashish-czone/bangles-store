@@ -35,7 +35,7 @@ class Products extends Component{
                         showsHorizontalScrollIndicator={false}
                         scrollEventThrottle={200}
                     >
-                    {this.props.products.map((product, index) => {
+                    {this.props.products.items.map((product, index) => {
                         return <Card key={index} >
 
                             <CardItem button={true} onPress={() => this.onCardPressed(product)}>

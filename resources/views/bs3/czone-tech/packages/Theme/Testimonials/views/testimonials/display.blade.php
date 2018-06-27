@@ -5,10 +5,11 @@
         <div class="testimonial text-center">
 
             @if(isset($options['show_image']) && $options['show_image'])
-
-                <div class="testimonial-image">
-                    <img src="{!! $testimonial->image->file_thumbnails['SMALL'] !!}" alt="{{$testimonial->testimonial_name}}" title="{{$testimonial->testimonial_name}}" class="img-circle rounded-circle">
-                </div>
+                @if($testimonial->image)
+                    <div class="testimonial-image">
+                        <img src="{!! $testimonial->image->file_thumbnails['SMALL'] !!}" alt="{{$testimonial->testimonial_name}}" title="{{$testimonial->testimonial_name}}" class="img-circle rounded-circle">
+                    </div>
+                @endif
             @endif
 
             {{--<h3 class="mt-3">Just Perfect!</h3>--}}

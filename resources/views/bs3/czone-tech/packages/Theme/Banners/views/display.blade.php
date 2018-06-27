@@ -1,7 +1,10 @@
 <div class="home-slider-wrapper clearfix">
     <div class="camera_wrap" id="home-slider-widget-{{$id}}">
         @foreach($banners as $banner)
-        <div data-src="{{$banner->image->file}}">
+            @if(!$banner->image)
+                @continue
+            @endif
+            <div data-src="{{$banner->image->file}}">
             <div class="camera_caption camera_title_1 fadeIn">
                {!! $banner->top_text !!}
             </div>
