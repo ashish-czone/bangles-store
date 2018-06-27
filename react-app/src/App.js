@@ -37,7 +37,7 @@ const options = {
         labelStyle: {
             fontSize: 16,
             fontWeight: '500',
-            fontFamily: 'AvenirNext-Regular'
+            //fontFamily: 'AvenirNext-Regular'
         },
         style: {
             marginVertical: 0,

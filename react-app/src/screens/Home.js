@@ -149,7 +149,11 @@ function mapStateToProps(state, props){
 }
 
 function matchDispatchToProps(dispatch, props){
-    return bindActionCreators({addProduct: addProduct, fetchProducts: fetchProducts, listProducts:listProducts}, dispatch)
+    return bindActionCreators({
+        addProduct: addProduct,
+        fetchProducts: fetchProducts,
+        listProducts:listProducts
+    }, dispatch)
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(Home);

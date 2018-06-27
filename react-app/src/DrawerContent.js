@@ -68,19 +68,19 @@ const styles = StyleSheet.create({
     name:{
         fontSize: 20,
         color: '#fff',
-        fontFamily: 'AvenirNext-Regular'
+        //fontFamily: 'AvenirNext-Regular'
     },
     description:{
         fontSize: 16,
         color: '#fff',
         fontWeight: '400',
-        fontFamily: 'AvenirNext-Regular'
+        //fontFamily: 'AvenirNext-Regular'
     },
     section_title:{
         fontSize: 16,
         fontWeight: '500',
         padding: 20,
-        fontFamily: 'AvenirNext-Regular'
+        //fontFamily: 'AvenirNext-Regular'
     },
     items:{
         flex: 1,

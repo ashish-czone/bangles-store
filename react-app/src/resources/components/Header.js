@@ -86,7 +86,7 @@ var styles = StyleSheet.create({
     text:{
         fontSize: 15,
         fontWeight: '500',
-        fontFamily: 'AvenirNext-Regular',
+        //fontFamily: 'AvenirNext-Regular',
         alignItems: 'center'
     }
 });
