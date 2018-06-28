@@ -148,7 +148,8 @@
                     $('#add-to-cart-unavailable').show();
                 }else{
                     vm.setVariantById(variants[0]);
-                    $('#big-image').elevateZoom('destroy').elevateZoom();
+                    var ez = jQuery('#big-image').data('elevateZoom');
+                    ez.swaptheimage(variants[0].image.file_thumbnails['LARGE'], variants[0].image.file);
                     $('#add-to-cart-unavailable').hide();
                     $('#add-to-cart').removeAttr('disabled');
                 }
