@@ -38,6 +38,9 @@ const Drawer = createDrawerNavigator(
     }
 );
 
+const Env = {
+    API_URL: 'http://172.16.0.55/czone_projects/e-store/bangles-store/public/index.php/'
+}
 
 export default class App extends Component {
 
@@ -68,4 +71,6 @@ export default class App extends Component {
 
     }
 }
+
+export {Env};
 

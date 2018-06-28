@@ -1,9 +1,11 @@
 import {combineReducers} from 'redux';
+import {setParameter} from '../../../lib/utils'
 
 const initialState = {
     isFetching: false,
     didInvalidate: false,
     products: {},
+    attributes: [],
     featured: {
         title: 'Featured',
         description: 'Best sale today',
@@ -29,12 +31,27 @@ const initialState = {
 
 function catalogApp(state = initialState, action){
     switch (action.type) {
-        case "featured":
+
+        case "setVariant":
+            return setParameter({...state}, 'product.variant', action.variant)
+
+
+        case "receiveAttributes":
             return Object.assign({}, state, {
-                featured: Object.assign({}, state.featured, {
-                    items: action.products
-                })
+                attributes: action.attributes
             });
+
+        case "featured":
+            /*return {...state,
+                featured: {
+                    ...state.featured,
+                    items: action.products
+                }
+            };*/
+            let newState = {...state};
+            newState.featured.items = action.products;
+            return newState;
+
 
         case "latest":
             return Object.assign({}, state, {

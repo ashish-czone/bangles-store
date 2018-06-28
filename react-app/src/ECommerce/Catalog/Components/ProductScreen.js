@@ -1,13 +1,12 @@
 import React, { Component } from 'react';
 import { Container, H2 } from 'native-base';
-import { fetchProductDetail } from '../Actions/index.js';
+import { fetchProductDetail, fetchAttributes, onProductAttributeChanged } from '../Actions/index.js';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import {Image, ScrollView, StyleSheet, View, Text, WebView, Slider, Button, TouchableOpacity} from 'react-native'
+import {Image, ScrollView, StyleSheet, View, Text, WebView, Picker, Slider, Button, TouchableOpacity} from 'react-native'
 import PropTypes from 'prop-types'
 import Header from './../../../resources/components/Header'
 import Carousel from 'react-native-snap-carousel';
-import RNPickerSelect from 'react-native-picker-select';
 
 
 const styles = StyleSheet.create({
@@ -27,16 +26,46 @@ class ProductScreen extends Component{
     constructor(props){
         super(props);
         this.state = {
-            formdata: {}
+            formdata: {},
+            attributes: {}
         };
     }
 
     componentDidMount(){
         this.props.fetchProductDetail(this.props.navigation.getParam('id'));
+        //this.props.fetchAttributes();
     }
 
     addToCartPressed(){
 
+    }
+
+    renderAttributes()
+    {
+        let attributes = []
+
+        _.each(this.props.product.attrs, (attribute)=>{
+            let options = []
+            let selectedValue = null
+            _.each(attribute.attributeValues, (value) => {
+               options.push(<Picker.Item key={"option_"+value.id} label={value.title} value={value.id} />)
+            })
+
+            attributes.push(<View key={"attribute_"+attribute.id}>
+                <Text>{attribute.title}</Text>
+                <Picker
+                    selectedValue={this.state.attributes[attribute.id]}
+                    style={{ height: 50, width: 100 }}
+                    onValueChange={(itemValue, itemIndex) => this.props.onProductAttributeChanged(this.props.product.variants, this.state.attributes)}
+                >
+                    { options }
+
+                </Picker>
+
+            </View>)
+        })
+
+        return attributes;
     }
 
     render(){
@@ -47,11 +76,12 @@ class ProductScreen extends Component{
             })
         });
 
+
         return(
             <Container>
                 <Header navigation={this.props.navigation} title="Product Screen"/>
                 <ScrollView>
-                    <H2>{this.props.product.title}</H2>
+                    <H2>{this.props.product.variant? this.props.product.variant.title: this.props.product.title}</H2>
                     {this.props.product.images &&
                     <Carousel
                         ref={(c) => { this._carousel = c; }}
@@ -68,31 +98,11 @@ class ProductScreen extends Component{
                         itemWidth={280}
                     />
                     }
-                    <View style={{height: 50}}>
+                    <View style={{height: 300}}>
                         <WebView source={{html:this.props.product.description}}/>
                     </View>
-                    <View>
-                        <Text>Color</Text>
-                        <Picker
-                            selectedValue={this.state.formdata.language}
-                            onValueChange={(itemValue, itemIndex) => this.setState({'formdata': Object.assign({}, this.state.formdata, {language: itemValue})})}
-                        >
-                            <Picker.Item label="Java" value="java" />
-                            <Picker.Item label="JavaScript" value="js" />
-                            <Picker.Item label="JavaScript2" value="js" />
-                            <Picker.Item label="JavaScript3" value="js" />
-                        </Picker>
 
-                    </View>
-                    <View style={{flex: 1, flexDirection: 'row', alignItems:'center'}}>
-                        <Text>Quantity</Text>
-                        <RNPickerSelect
-                            selectedValue={this.state.formdata.quantity}
-                            onValueChange={(itemValue, itemIndex) => this.setState({'formdata': Object.assign({}, this.state.formdata, {quantity: itemValue})})}
-                        >
-
-                        </RNPickerSelect>
-                    </View>
+                        {this.renderAttributes()}
                     <View>
                         <Button onPress={this.addToCartPressed}
                                 title="Add To Cart"
@@ -117,12 +127,13 @@ function mapStateToProps(state, props){
         return parseInt(product.id) === parseInt(id);
     });
     return{
-        product : product || {}
+        product : product || {},
+        attributes: state.attributes || []
     };
 }
 
 function matchDispatchToProps(dispatch, props){
-    return bindActionCreators({fetchProductDetail: fetchProductDetail}, dispatch)
+    return bindActionCreators({fetchProductDetail: fetchProductDetail, fetchAttributes: fetchAttributes, onProductAttributeChanged:onProductAttributeChanged}, dispatch)
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(ProductScreen);
