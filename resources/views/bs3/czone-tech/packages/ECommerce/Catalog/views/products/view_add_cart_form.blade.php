@@ -68,6 +68,7 @@
                         return variant.id === variantId;
                     }));
 
+
                 }
             }
         });
@@ -147,6 +148,7 @@
                     $('#add-to-cart-unavailable').show();
                 }else{
                     vm.setVariantById(variants[0]);
+                    $('#big-image').elevateZoom('destroy').elevateZoom();
                     $('#add-to-cart-unavailable').hide();
                     $('#add-to-cart').removeAttr('disabled');
                 }
