@@ -1,7 +1,28 @@
+import {Env} from '../../../../App'
+
 export function addProduct(){
     return {
         type: "addProduct"
     };
+}
+
+export function onProductAttributeChanged(variants, attributes){
+    let payload = {};
+    _.each(variants, (variant) => {
+        let matched = true;
+        _each(variant.attributeValuesRef, (attributeValueRef) => {
+            if(attributes[attributeValueRef.attrbuteValue.attribute_id] !== attributeValueRef.attribute_value_id){
+                matched = false;
+            }
+        })
+        if(matched){
+            payload = {
+                type: 'setVariant',
+                variant: variant
+            }
+        }
+    })
+    return payload;
 }
 
 
@@ -28,6 +49,7 @@ export function receiveProduct(product){
         product: product
     };
 }
+
 
 export function fetchProducts(type = null) {
     let url;
@@ -80,5 +102,25 @@ export function fetchProductDetail(id) {
                 error => console.warn('An error occurred.', error)
             )
             .then(json => dispatch(receiveProduct(json)))
+    }
+}
+
+export function fetchAttributes() {
+
+    let url = Env.API_URL+'api/attributes/';
+
+    return function (dispatch) {
+
+        return fetch(url)
+            .then(
+                response => {
+                    return response.json();
+                },
+                error => console.warn('An error occurred.', error)
+            )
+            .then(json => dispatch({
+                type: "receiveAttributes",
+                attributes: json
+            }))
     }
 }
