@@ -3,10 +3,11 @@ import { Container, H2 } from 'native-base';
 import { fetchProductDetail } from '../Actions/index.js';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import {Image, ScrollView, StyleSheet, View, Text, WebView, Picker, Slider, Button, TouchableOpacity} from 'react-native'
+import {Image, ScrollView, StyleSheet, View, Text, WebView, Slider, Button, TouchableOpacity} from 'react-native'
 import PropTypes from 'prop-types'
 import Header from './../../../resources/components/Header'
 import Carousel from 'react-native-snap-carousel';
+import RNPickerSelect from 'react-native-picker-select';
 
 
 const styles = StyleSheet.create({
@@ -67,31 +68,30 @@ class ProductScreen extends Component{
                         itemWidth={280}
                     />
                     }
-                    <View style={{height: 300}}>
+                    <View style={{height: 50}}>
                         <WebView source={{html:this.props.product.description}}/>
                     </View>
                     <View>
                         <Text>Color</Text>
                         <Picker
                             selectedValue={this.state.formdata.language}
-                            style={{ height: 50, width: 100 }}
                             onValueChange={(itemValue, itemIndex) => this.setState({'formdata': Object.assign({}, this.state.formdata, {language: itemValue})})}
                         >
                             <Picker.Item label="Java" value="java" />
                             <Picker.Item label="JavaScript" value="js" />
+                            <Picker.Item label="JavaScript2" value="js" />
+                            <Picker.Item label="JavaScript3" value="js" />
                         </Picker>
 
                     </View>
                     <View style={{flex: 1, flexDirection: 'row', alignItems:'center'}}>
-                        <Text style={{width:80}}>Quantity</Text>
-                        <Picker
+                        <Text>Quantity</Text>
+                        <RNPickerSelect
                             selectedValue={this.state.formdata.quantity}
-                            style={{ height: 50, width: 100}}
                             onValueChange={(itemValue, itemIndex) => this.setState({'formdata': Object.assign({}, this.state.formdata, {quantity: itemValue})})}
                         >
-                            <Picker.Item label="1" value="1" />
-                            <Picker.Item label="2" value="2" />
-                        </Picker>
+
+                        </RNPickerSelect>
                     </View>
                     <View>
                         <Button onPress={this.addToCartPressed}
