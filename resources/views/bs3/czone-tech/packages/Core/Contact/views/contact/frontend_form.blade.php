@@ -51,9 +51,9 @@
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
-                                                    <label class="control-label" for="contact">Your Contact Number<span class="req">*</span></label>
-                                                    <input type="text" id="contact" value="{{old('contact')}}" class="form-control contact" name="contact">
-                                                    @include('elements.form_element_error', ['attribute' => 'contact'])
+                                                    <label class="control-label" for="contact">Your Phone Number<span class="req">*</span></label>
+                                                    <input type="text" id="contact" value="{{old('phone')}}" class="form-control contact" name="phone">
+                                                    @include('elements.form_element_error', ['attribute' => 'phone'])
                                                 </li>
 
                                                 <li class="clearfix"></li>

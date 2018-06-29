@@ -23,7 +23,7 @@
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
 
-                                {!! BsForm::text('shippingAddress[contact]', ['html' => 'Contact Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_contact', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_contact', 'required' => 'required']) !!}
 
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
@@ -69,7 +69,7 @@
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
 
-                                        {!! BsForm::text('billingAddress[contact]', ['html' => 'Contact Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_contact', 'required' => 'required']) !!}
+                                        {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_contact', 'required' => 'required']) !!}
 
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
 

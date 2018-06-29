@@ -30,11 +30,17 @@
                                     <div id="add_address" class="clearfix col-md-12" style="display:none">
                                         <div class="customer_address edit_address">
 
-                                            <form method="post" action="{{route('customers.post.addresses')}}" id="address_form_new" accept-charset="UTF-8">
+                                            <form method="post" action="{{route('customers.post.addresses')}}" id="address_form_new" accept-charset="UTF-8" onsubmit="validate(this)">
                                                 <input type="hidden" name="_token" value="{{csrf_token()}}">
                                                 <input type="hidden" name="form_type" value="new_record">
 
                                                 <ul class="row list-unstyled customer_address_table">
+
+                                                    <li class="col-md-24">
+                                                        <label class="control-label" for="address_address1_new">Phone</label>
+                                                        <input type="text" id="address_phone_new" class="form-control" name="address[phone]" value="{{old('address.phone')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.phone'])
+                                                    </li>
 
                                                     <li class="col-md-24">
                                                         <label class="control-label" for="address_address1_new">Address1</label>
@@ -48,22 +54,11 @@
                                                         @include('elements.form_element_error', ['attribute' => 'address.address2'])
                                                     </li>
                                                     <li class="clearfix"></li>
-                                                    <li class="col-md-12">
-                                                        <label class="control-label" for="address_city_new">City</label>
-                                                        <input type="text" id="address_city_new" class="form-control" name="address[city]" value="{{old('address.city')}}">
-                                                        @include('elements.form_element_error', ['attribute' => 'address.city'])
-                                                    </li>
-                                                    <li class="clearfix"></li>
-                                                    <li class="col-md-12">
-                                                        <label class="control-label" for="address_city_state">State</label>
-                                                        <input type="text" id="address_city_state" class="form-control" name="address[state]" value="{{old('address.state')}}">
-                                                        @include('elements.form_element_error', ['attribute' => 'address.state'])
-                                                    </li>
-                                                    <li class="clearfix"></li>
+
                                                     <li class="col-md-12">
                                                         <label class="control-label" for="address_country_new">Country</label>
-                                                        <select id="address_country_new" class="form-control" name="address[country_code]" data-default="">
-                                                            <option value="" data-provinces="[]">-- Please Select --</option>
+                                                        <select id="address_country_new" class="form-control" name="address[country_code]" data-default="" onchange="countryChange(this, '#address_state_india', '#address_state')">
+                                                            <option value="">-- Please Select --</option>
                                                             @foreach($countries as $key=>$country)
                                                                 <option @if($key==old('address.country_code')) selected @endif value="{{$key}}">{{$country}}</option>
                                                             @endforeach
@@ -72,6 +67,26 @@
                                                     </li>
 
                                                     <li class="clearfix"></li>
+                                                    <li class="col-md-12">
+                                                        <label class="control-label" for="address_state">State</label>
+                                                        <input @if(old('address.country_code')=='IN') style="display: none" @endif type="text" id="address_state" class="form-control" name="address[state]" value="{{old('address.state')}}">
+                                                        <select name="address[state_india]" id="address_state_india" class="form-control" @if(!old('address.country_code') || old('address.country_code')!='IN') style="display: none" @endif>
+                                                            <option>-- Please Select --</option>
+                                                            @foreach($states as $key=>$state)
+                                                                <option value="{{$key}}" @if(old('address.state')==$key) selected @endif>{{$state}}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @include('elements.form_element_error', ['attribute' => 'address.state'])
+                                                    </li>
+                                                    <li class="clearfix"></li>
+
+                                                    <li class="col-md-12">
+                                                        <label class="control-label" for="address_city_new">City</label>
+                                                        <input type="text" id="address_city_new" class="form-control" name="address[city]" value="{{old('address.city')}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'address.city'])
+                                                    </li>
+                                                    <li class="clearfix"></li>
+
                                                     <li class="col-md-12">
                                                         <label class="control-label" for="address_zip_new">Zip</label>
                                                         <input type="text" id="address_zip_new" class="form-control" name="address[zip]" value="{{old('address.zip')}}">
@@ -96,11 +111,16 @@
                                                 @foreach($user->addresses as $key=>$address)
 
                                                 <div id="edit_address_{{$address->id}}" class="customer_address edit_address" style="display:none">
-                                                    <form method="post" action="{{route('customers.post.addresses')}}" id="address_form_{{$address->id}}" accept-charset="UTF-8">
+                                                    <form onsubmit="validate(this)" method="post" action="{{route('customers.post.addresses')}}" id="address_form_{{$address->id}}" accept-charset="UTF-8">
                                                         <input type="hidden" name="form_type" value="edit_record">
                                                         <input type="hidden" name="_token" value="{{csrf_token()}}">
                                                         <input type="hidden" name="address[{{$address->getKeyName()}}]" value="{{$address->id}}">
                                                         <ul class="row list-unstyled customer_address_table">
+
+                                                            <li class="col-md-24">
+                                                                <label class="control-label" for="address_phone_{{$address->id}}">Phone</label>
+                                                                <input type="text" id="address_address1_{{$address->id}}" class="form-control" name="address[phone]" value="{{old('address.phone')?old('address.phone'):$address->phone}}">
+                                                            </li>
 
                                                             <li class="col-md-24">
                                                                 <label class="control-label" for="address_address1_{{$address->id}}">Address1</label>
@@ -113,8 +133,25 @@
                                                             </li>
                                                             <li class="clearfix"></li>
                                                             <li class="col-md-12">
+                                                                <label class="control-label" for="address_country_{{$address->id}}">Country</label>
+                                                                <select id="address_country_{{$address->id}}" class="form-control" name="address[country_code]" onchange="countryChange(this, '#address_state_india_{{$address->id}}', '#address_state_{{$address->id}}')">
+                                                                    <option value="">-- Please Select --</option>
+                                                                    @foreach($countries as $key=>$country)
+                                                                        <option @if(old('address.country_code')==$key || $address->country_code==$key) selected @endif  value="{{$key}}">{{$country}}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </li>
+
+                                                            <li class="clearfix"></li>
+                                                            <li class="col-md-12">
                                                                 <label class="control-label" for="address_state_{{$address->id}}">State</label>
-                                                                <input type="text" id="address_state_{{$address->id}}" class="form-control" name="address[state]" value="{{old('address.state')?old('address.state'):$address->state}}">
+                                                                <input @if(old('address.country_code')=='IN') style="display: none" @endif type="text" id="address_state_{{$address->id}}" class="form-control" name="address[state]" value="{{old('address.state')?old('address.state'):$address->state}}">
+                                                                <select name="address[state_india]" class="form-control" id="address_state_india_{{$address->id}}" @if(!old('address.country_code') || old('address.country_code')!='IN') style="display: none" @endif >
+                                                                    <option>-- Please Select --</option>
+                                                                    @foreach($states as $key=>$state)
+                                                                        <option value="{{$key}}" @if(old('address.state')==$key || $address->state==$key) selected @endif>{{$state}}</option>
+                                                                    @endforeach
+                                                                </select>
                                                             </li>
                                                             <li class="clearfix"></li>
                                                             <li class="col-md-12">
@@ -122,17 +159,7 @@
                                                                 <input type="text" id="address_city_{{$address->id}}" class="form-control" name="address[city]" value="{{old('address.city')?old('address.city'):$address->city}}">
                                                             </li>
                                                             <li class="clearfix"></li>
-                                                            <li class="col-md-12">
-                                                                <label class="control-label" for="address_country_{{$address->id}}">Country</label>
-                                                                <select id="address_country_{{$address->id}}" class="form-control" name="address[country_code]" data-default="Vietnam">
-                                                                    <option value="">-- Please Select --</option>
-                                                                    @foreach($countries as $key=>$country)
-                                                                        <option @if((old('address.country_code') && old('address.country_code')==$key)) selected @elseif($address->country_code==$key) selected @endif  value="{{$key}}">{{$country}}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </li>
 
-                                                            <li class="clearfix"></li>
                                                             <li class="col-md-12">
                                                                 <label class="control-label" for="address_zip_{{$address->id}}">Zip</label>
                                                                 <input type="text" id="address_zip_{{$address->id}}" class="form-control" name="address[zip]" value="{{old('address.zip')?old('address.zip'):$address->zip}}">
@@ -140,7 +167,7 @@
 
                                                             <li class="clearfix"></li>
                                                             <li class="col-md-24 set_default">
-                                                                <input type="checkbox" id="address_default_address_226447297" @if(old('address.default')) checked @endif name="address[default]" value="1"> Set as Default Address?
+                                                                <input type="checkbox" id="address_default_address_226447297" @if(old('address.default') || $address->default) checked @endif name="address[default]" value="1"> Set as Default Address?
                                                             </li>
                                                             <li class="clearfix"></li>
                                                         </ul>
@@ -195,6 +222,28 @@
                                 <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
                             </div>
                             <script type="text/javascript">
+                                function validate(submittedForm) {
+                                    var form = $(submittedForm)
+                                    var country = form.find("[name='address[country_code]']").val()
+
+                                    if(country=='IN'){
+                                       form.find("[name='address[state]']").val(form.find("[name='address[state_india]']"))
+                                    }
+
+                                    return false;
+                                }
+
+                                function countryChange(ele, select, textbox) {
+
+                                    if(ele.value=='IN'){
+                                        $(select).show()
+                                        $(textbox).hide()
+                                    }else{
+                                        $(select).hide()
+                                        $(textbox).show()
+                                    }
+                                }
+
                                 var HTML = new Object();
                                 HTML.CustomerAddress = {
                                     toggleForm: function(id) {
@@ -229,6 +278,7 @@
                                 @if(old('form_type')=='edit_record')
                                     HTML.CustomerAddress.toggleForm('{{old('address.'.app(\Czone\Core\Addresses\Models\Address::class)->getKeyName())}}')
                                 @endif
+                                //# sourceURL=addresses.js
                             </script>
                         </div>
                     </div>
