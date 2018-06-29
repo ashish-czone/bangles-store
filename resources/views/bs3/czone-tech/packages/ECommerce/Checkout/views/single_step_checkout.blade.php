@@ -22,6 +22,9 @@
                                 @if($addresses)
                                     {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
+
+                                {!! BsForm::text('shippingAddress[contact]', ['html' => 'Contact Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_contact', 'required' => 'required']) !!}
+
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
 
@@ -65,7 +68,11 @@
                                     @if($addresses)
                                         {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
+
+                                        {!! BsForm::text('billingAddress[contact]', ['html' => 'Contact Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_contact', 'required' => 'required']) !!}
+
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
+
                                     {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
                                         {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
 
@@ -167,6 +174,7 @@
         })
 
         $('.panel:not(:last) form').submit(function (evt) {
+
             var _this = $(this);
 
             $.post($(this).attr('action'), $(this).serialize())
@@ -183,7 +191,27 @@
 
                         }
                     })
-                    .fail(function () {
+                    .fail(function (error) {
+
+                        if(error.status==422)
+                        {
+                            msg = ''
+                            resp = JSON.parse(error.responseText)
+
+                            for(i in resp.errors)
+                            {
+                                for(n in resp.errors[i]){
+                                    msg +=  '<span class="help-block req">'+resp.errors[i][n]+'</span>'
+                                }
+                               var name = i.split('.')
+                                if(Array.isArray(name) && name.length==2)
+                                {
+                                    _this.find('[name="'+name[0]+'['+name[1]+']"]').after(msg)
+                                }
+
+                            }
+
+                        }
                         toastr.error('An error occurred, Please try again');
                     })
             evt.preventDefault();
@@ -222,9 +250,10 @@
         }
     }
 
+    var fields = ['contact', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
     function copyAddress()
     {
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
         _.each(fields, function (item) {
             $('#billing_'+item).val($('#shipping_'+item).val());
         })
@@ -253,7 +282,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
         _.each(fields, function (item) {
             $('#shipping_'+item).val(addr?addr[item]:'');
         })
@@ -270,7 +299,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
         _.each(fields, function (item) {
             $('#billing_'+item).val(addr?addr[item]:'');
         })

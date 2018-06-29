@@ -39,19 +39,27 @@
                                                     <h3>DROP US A LINE</h3>
                                                 </li>
                                                 <li class="">
-                                                    <label class="control-label" for="name">Your Name</label>
+                                                    <label class="control-label" for="name">Your Name<span class="req">*</span></label>
                                                     <input type="text" id="name" value="{{old('name')}}" class="form-control" name="name">
                                                     @include('elements.form_element_error', ['attribute' => 'name'])
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
-                                                    <label class="control-label" for="email">Your Email <span class="req">*</span></label>
+                                                    <label class="control-label" for="email">Your Email<span class="req">*</span></label>
                                                     <input type="email" id="email" value="{{old('email')}}" class="form-control email" name="email">
                                                     @include('elements.form_element_error', ['attribute' => 'email'])
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
-                                                    <label class="control-label" for="purpose">Purpose <span class="req">*</span></label>
+                                                    <label class="control-label" for="contact">Your Contact Number<span class="req">*</span></label>
+                                                    <input type="text" id="contact" value="{{old('contact')}}" class="form-control contact" name="contact">
+                                                    @include('elements.form_element_error', ['attribute' => 'contact'])
+                                                </li>
+
+                                                <li class="clearfix"></li>
+
+                                                <li class="">
+                                                    <label class="control-label" for="purpose">Purpose<span class="req">*</span></label>
                                                     <select class="form-control" id="purpose" name="purpose">
                                                         @foreach($purposes as $key=>$value)
                                                             <option @if(old('purpose')==$key) selected @endif value="{{$key}}">{{$value}}</option>
@@ -62,7 +70,7 @@
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
-                                                    <label class="control-label" for="message">Your Message <span class="req">*</span></label>
+                                                    <label class="control-label" for="message">Your Message<span class="req">*</span></label>
                                                     <textarea id="message" rows="5" class="form-control" name="body">{{old('body')}}</textarea>
                                                     @include('elements.form_element_error', ['attribute' => 'body'])
                                                 </li>
