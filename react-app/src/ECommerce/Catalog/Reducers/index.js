@@ -1,5 +1,5 @@
 import {combineReducers} from 'redux';
-import {setParameter} from '../../../lib/utils'
+import {copyState} from '../../../lib/utils'
 
 const initialState = {
     isFetching: false,
@@ -33,7 +33,7 @@ function catalogApp(state = initialState, action){
     switch (action.type) {
 
         case "setVariant":
-            return setParameter({...state}, 'product.variant', action.variant)
+            return copyState(state, 'product.variant', action.variant)
 
 
         case "receiveAttributes":

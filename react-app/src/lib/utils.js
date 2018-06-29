@@ -1,6 +1,7 @@
 
-export const setParameter = (obj, name, value) => {
-    var hasNestedProperties  =   name.split('.');
+export const copyState = (state, key, value) => {
+    let obj = Object.assign({}, state);
+    var hasNestedProperties  =   key.split('.');
     switch (hasNestedProperties.length)
     {
         case 1:
@@ -44,33 +45,7 @@ export const setParameter = (obj, name, value) => {
     return obj;
 }
 
-export const setStateParam = (component, obj, name, value) => {
-    component.setState({
-        [obj]: setParameter(obj, name, value)
-    });
-}
 
-export const onChange = (elementRef, event, objectInState, additionalParams) => {
-
-    const target = event.target;
-    const value = target.type === 'checkbox' ? target.checked : target.value;
-    const name = target.name;
-    var hasNestedProperties  =   name.split('.');
-    var obj = elementRef.state[objectInState];
-    let newValue = setParameter(obj, name, value);
-
-    if(additionalParams){
-        for(var i in additionalParams){
-            newValue = setParameter(newValue, i, additionalParams[i]);
-        }
-
-    }
-    //console.log('working', project, name, value);
-    //project[name] = value;
-    elementRef.setState({
-        [objectInState]: newValue
-    });
-}
 
 export const setObjectValue = (obj, key, value) => {
     return setParameter(obj, key, value);

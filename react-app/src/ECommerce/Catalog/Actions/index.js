@@ -1,5 +1,6 @@
 import {Env} from '../../../../App'
 
+
 export function addProduct(){
     return {
         type: "addProduct"
@@ -7,11 +8,14 @@ export function addProduct(){
 }
 
 export function onProductAttributeChanged(variants, attributes){
-    let payload = {};
+    let payload = {
+        type: 'null'
+    };
     _.each(variants, (variant) => {
         let matched = true;
-        _each(variant.attributeValuesRef, (attributeValueRef) => {
-            if(attributes[attributeValueRef.attrbuteValue.attribute_id] !== attributeValueRef.attribute_value_id){
+        _.each(variant.attributeValuesRef, (attributeValueRef) => {
+            console.warn(attributeValueRef);
+            if(attributes[attributeValueRef.attributeValue.attribute_id] !== attributeValueRef.attribute_value_id){
                 matched = false;
             }
         })

@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
-import { Container, H2 } from 'native-base';
+import { Container, H2, Picker } from 'native-base';
 import { fetchProductDetail, fetchAttributes, onProductAttributeChanged } from '../Actions/index.js';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import {Image, ScrollView, StyleSheet, View, Text, WebView, Picker, Slider, Button, TouchableOpacity} from 'react-native'
+import {Image, ScrollView, StyleSheet, View, Text, WebView, Slider, Button, TouchableOpacity} from 'react-native'
 import PropTypes from 'prop-types'
 import Header from './../../../resources/components/Header'
 import Carousel from 'react-native-snap-carousel';
@@ -54,8 +54,9 @@ class ProductScreen extends Component{
             attributes.push(<View key={"attribute_"+attribute.id}>
                 <Text>{attribute.title}</Text>
                 <Picker
+                    mode="dropdown"
                     selectedValue={this.state.attributes[attribute.id]}
-                    style={{ height: 50, width: 100 }}
+                    style={{ width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => this.props.onProductAttributeChanged(this.props.product.variants, this.state.attributes)}
                 >
                     { options }
@@ -98,7 +99,7 @@ class ProductScreen extends Component{
                         itemWidth={280}
                     />
                     }
-                    <View style={{height: 300}}>
+                    <View style={{height: 200}}>
                         <WebView source={{html:this.props.product.description}}/>
                     </View>
 
