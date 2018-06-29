@@ -195,12 +195,12 @@
 
                         if(error.status==422)
                         {
-                            msg = ''
+                            var msg = ''
                             resp = JSON.parse(error.responseText)
 
-                            for(i in resp.errors)
+                            for(var i in resp.errors)
                             {
-                                for(n in resp.errors[i]){
+                                for(var n in resp.errors[i]){
                                     msg +=  '<span class="help-block req">'+resp.errors[i][n]+'</span>'
                                 }
                                var name = i.split('.')
