@@ -177,6 +177,8 @@
 
             var _this = $(this);
 
+            $('.form-error').hide()
+
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
                         var panel = _this.closest('.panel');
@@ -201,7 +203,7 @@
                             for(var i in resp.errors)
                             {
                                 for(var n in resp.errors[i]){
-                                    msg +=  '<span class="help-block req">'+resp.errors[i][n]+'</span>'
+                                    msg +=  '<span class="help-block form-error req">'+resp.errors[i][n]+'</span>'
                                 }
                                var name = i.split('.')
                                 if(Array.isArray(name) && name.length==2)
