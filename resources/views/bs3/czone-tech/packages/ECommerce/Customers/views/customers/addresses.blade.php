@@ -42,9 +42,9 @@
                                                     <li class="col-md-24">
                                                         <label class="control-label" for="address_address1_new">Type</label>
                                                         <select id="address_type_new" class="form-control" name="address[type]">
-                                                         <option>Choose Type</option>
-                                                            @foreach(\Czone\Core\Addresses\Models\Address::getAddressTypeOptions() as $key=>$option)
-                                                                <option @if(old('address.phone')==$key) selected @endif value="{{$key}}">{{$option}}</option>
+                                                         <option value="">Choose Type</option>
+                                                            @foreach(\Czone\Sales\Models\OrderAddress::getAddressTypeOptions() as $key=>$option)
+                                                                <option @if(old('address.type')==$key) selected @endif value="{{$key}}">{{$option}}</option>
                                                             @endforeach
                                                          </select>
                                                         {!! BsForm::getFieldError('address.type') !!}
@@ -139,7 +139,7 @@
 
                                                             <li class="col-md-24">
                                                                 <label class="control-label" for="address_phone_{{$address->id}}">Type</label>
-                                                                <input type="text" id="address_address1_{{$address->id}}" class="form-control" value="{{$address->type}}" readonly>
+                                                                <input type="text" id="address_address1_{{$address->id}}" class="form-control" value="{{BsForm::getValueAttribute('address[type]')}}" readonly>
                                                                 {!! BsForm::getFieldError('address.type') !!}
                                                             </li>
 
@@ -221,10 +221,10 @@
                                                                 <span class="address-group">
 														<span class="author">{{$user->name}}</span>
 														<span class="email">
-                                                            @if($user->default_billing_address && $user->default_billing_address==$address->id)
+                                                            @if($user->default_billing_address && $user->default_billing_address->id==$address->id)
                                                                 (Default Billing Address)
                                                             @endif
-                                                            @if($user->default_shipping_address && $user->default_shipping_address==$address->id)
+                                                            @if($user->default_shipping_address && $user->default_shipping_address->id==$address->id)
                                                                (Default Shipping Address)
                                                             @endif
                                                         </span>

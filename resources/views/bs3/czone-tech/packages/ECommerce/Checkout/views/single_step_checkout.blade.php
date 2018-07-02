@@ -19,11 +19,11 @@
                         <div id="collapseOne" class="panel-collapse collapse in">
                             <div class="panel-body">
                                 {!! BsForm::open(['route' => ['checkout.step1.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
-                                @if($addresses)
-                                    {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
+                                @if($shippingAddresses)
+                                    {!! BsForm::select('id', 'Stored Addresses', $shippingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
 
-                                {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_contact', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_phone', 'required' => 'required']) !!}
 
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
@@ -65,11 +65,11 @@
                                 @endphp
                                 <div id="billing-address" @if(!isset($session['billing_address'])  || $session['billing_address']=='as_shipping') hidden @endif>
 
-                                    @if($addresses)
-                                        {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
+                                    @if($billingAddresses)
+                                        {!! BsForm::select('id', 'Stored Addresses', $billingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
 
-                                        {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_contact', 'required' => 'required']) !!}
+                                        {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_phone', 'required' => 'required']) !!}
 
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
 
@@ -252,7 +252,7 @@
         }
     }
 
-    var fields = ['contact', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+    var fields = ['phone', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
 
     function copyAddress()
     {
