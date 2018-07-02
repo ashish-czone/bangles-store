@@ -14,7 +14,7 @@ export function onProductAttributeChanged(variants, attributes){
     _.each(variants, (variant) => {
         let matched = true;
         _.each(variant.attributeValuesRef, (attributeValueRef) => {
-            console.warn(attributeValueRef);
+
             if(attributes[attributeValueRef.attributeValue.attribute_id] !== attributeValueRef.attribute_value_id){
                 matched = false;
             }

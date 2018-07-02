@@ -51,17 +51,21 @@ class ProductScreen extends Component{
                options.push(<Picker.Item key={"option_"+value.id} label={value.title} value={value.id} />)
             })
 
-            attributes.push(<View key={"attribute_"+attribute.id}>
-                <Text>{attribute.title}</Text>
-                <Picker
-                    mode="dropdown"
-                    selectedValue={this.state.attributes[attribute.id]}
-                    style={{ width: "100%" }}
-                    onValueChange={(itemValue, itemIndex) => this.props.onProductAttributeChanged(this.props.product.variants, this.state.attributes)}
-                >
-                    { options }
+            attributes.push(<View key={"attribute_"+attribute.id} style={{flex:1, flexDirection:'row', alignItems:'center'}}>
+                <View style={{flex:.3}}><Text style={{textAlign:'center'}}>{attribute.title}</Text></View>
+                <View style={{flex:.7}}>
+                    <Picker
+                        mode="dropdown"
+                        selectedValue={this.state.attributes[attribute.id]}
+                        placeholder={"Select"}
+                        onValueChange={(itemValue, itemIndex) => this.props.onProductAttributeChanged(this.props.product.variants, this.state.attributes)}
+                        style={customPicker}
+                    >
+                        { options }
 
-                </Picker>
+                    </Picker>
+                </View>
+
 
             </View>)
         })
@@ -137,4 +141,15 @@ function matchDispatchToProps(dispatch, props){
     return bindActionCreators({fetchProductDetail: fetchProductDetail, fetchAttributes: fetchAttributes, onProductAttributeChanged:onProductAttributeChanged}, dispatch)
 }
 
+const customPicker = {
+    borderLeftWidth:1,
+    borderRightWidth:1,
+    borderBottomWidth:1,
+    borderTopWidth:1,
+    borderColor:"#000000",
+    height:30,
+    width:'90%'
+}
+
 export default connect(mapStateToProps, matchDispatchToProps)(ProductScreen);
+
