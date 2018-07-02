@@ -19,9 +19,12 @@
                         <div id="collapseOne" class="panel-collapse collapse in">
                             <div class="panel-body">
                                 {!! BsForm::open(['route' => ['checkout.step1.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
-                                @if($addresses)
-                                    {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address_id, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
+                                @if($shippingAddresses)
+                                    {!! BsForm::select('id', 'Stored Addresses', $shippingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
+
+                                {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_phone', 'required' => 'required']) !!}
+
                                 {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
                                 {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
 
@@ -62,10 +65,14 @@
                                 @endphp
                                 <div id="billing-address" @if(!isset($session['billing_address'])  || $session['billing_address']=='as_shipping') hidden @endif>
 
-                                    @if($addresses)
-                                        {!! BsForm::select('id', 'Stored Addresses', $addresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address_id, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
+                                    @if($billingAddresses)
+                                        {!! BsForm::select('id', 'Stored Addresses', $billingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
+
+                                        {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_phone', 'required' => 'required']) !!}
+
                                     {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
+
                                     {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
                                         {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
 
@@ -167,7 +174,10 @@
         })
 
         $('.panel:not(:last) form').submit(function (evt) {
+
             var _this = $(this);
+
+            $('.form-error').hide()
 
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
@@ -183,7 +193,27 @@
 
                         }
                     })
-                    .fail(function () {
+                    .fail(function (error) {
+
+                        if(error.status==422)
+                        {
+                            var msg = ''
+                            resp = JSON.parse(error.responseText)
+
+                            for(var i in resp.errors)
+                            {
+                                for(var n in resp.errors[i]){
+                                    msg +=  '<span class="help-block form-error req">'+resp.errors[i][n]+'</span>'
+                                }
+                               var name = i.split('.')
+                                if(Array.isArray(name) && name.length==2)
+                                {
+                                    _this.find('[name="'+name[0]+'['+name[1]+']"]').after(msg)
+                                }
+
+                            }
+
+                        }
                         toastr.error('An error occurred, Please try again');
                     })
             evt.preventDefault();
@@ -222,9 +252,10 @@
         }
     }
 
+    var fields = ['phone', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
     function copyAddress()
     {
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
         _.each(fields, function (item) {
             $('#billing_'+item).val($('#shipping_'+item).val());
         })
@@ -253,7 +284,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
         _.each(fields, function (item) {
             $('#shipping_'+item).val(addr?addr[item]:'');
         })
@@ -270,7 +301,7 @@
     {
 
         var addr = addresses[$(ele).val()];
-        let fields = ['address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+
         _.each(fields, function (item) {
             $('#billing_'+item).val(addr?addr[item]:'');
         })
