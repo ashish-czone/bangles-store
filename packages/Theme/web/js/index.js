@@ -1,1 +1,0 @@
-import Multiselect from 'vue-multiselect'

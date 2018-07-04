@@ -1,3 +1,0 @@
-Hello! Dear {{$user->name}}, <br/>
-
-Order # {{$orderConfirmed->order->id}} of Amount {{config('catalog.currency_symbol')}} {{$orderConfirmed->order->total_amount}} is placed by Mr./Miss./ Mrs.  {{$orderConfirmed->order->customer->name}} at <br/> Shipping: {!! $orderConfirmed->order->shippingAddress->formatted_address !!}, and<br/> Billing: {!! $orderConfirmed->order->billingAddress->formatted_address !!}, kindly take appropriate action.

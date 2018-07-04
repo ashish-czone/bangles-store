@@ -1,1 +1,0 @@
-<a href="{{route('product.view', $product->slug)}}"><span>View Details</span></a>

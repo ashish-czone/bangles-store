@@ -1,8 +1,0 @@
-<?php
-
-namespace DummyNamespace\Models;
-
-class DummyModelClass extends \Eloquent
-{
-
-}

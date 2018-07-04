@@ -1,1 +1,0 @@
-Dear {{$user->name}}, the {{str_singular($reportedItem->reportable_type)}} '{{$reportedItem->reportable->title}}' posted by you on {{$reportedItem->reportable->created_at}} has been reported for violation of the site's usage policy.

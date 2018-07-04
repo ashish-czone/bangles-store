@@ -1,1 +1,0 @@
-Dear {{$user->name}}, You did not login for the last {{config('users.threshold_for_notifying_not_logged_in_users')}} days!

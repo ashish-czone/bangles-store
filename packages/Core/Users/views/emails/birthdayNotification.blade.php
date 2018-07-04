@@ -1,1 +1,0 @@
-Dear {{$user->name}}, Wish you a very happy birthday!
