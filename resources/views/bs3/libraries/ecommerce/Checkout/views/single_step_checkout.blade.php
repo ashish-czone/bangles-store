@@ -266,13 +266,13 @@
     var addresses = @json($addresses)
 
     $(function(){
-          if({{isset(\Auth::user()->default_shipping_address_id)?\Auth::user()->default_shipping_address_id:0}})
+          if({{isset(\Auth::user()->default_shipping_address)?\Auth::user()->default_shipping_address->id:0}})
           {
               $('#user-shipping-addresses').trigger('onchange');
               //console.log('event triggered shipping')
           }
 
-          if({{isset(\Auth::user()->default_billing_address_id)?\Auth::user()->default_billing_address_id:0}})
+          if({{isset(\Auth::user()->default_billing_address)?\Auth::user()->default_billing_address->id:0}})
           {
               $('#user-billing-addresses').trigger('onchange');
               //console.log('event triggered billing')
