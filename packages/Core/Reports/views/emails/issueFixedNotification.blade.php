@@ -1,0 +1,1 @@
+Dear {{$user->name}}, the issue with your {{str_singular($reportedItem->reportable_type)}} '{{$reportedItem->reportable->title}}' posted by you on {{$reportedItem->reportable->created_at}} has been fixed.

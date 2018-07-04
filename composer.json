@@ -1,6 +1,6 @@
 {
-    "name": "czone-tech/mystery",
-    "description": "Mystery platform",
+    "name": "czone-tech/project-base",
+    "description": "Base project",
     "license": "proprietary",
     "type": "project",
     "homepage": "http://www.czonetechnologies.com",
@@ -12,22 +12,64 @@
     ],
     "repositories": [
         {
-            "type": "vcs",
-            "url": "git@gitlab.com:czone-tech/packages.git"
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/core.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/cms.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/theme.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/ecommerce.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/attributes.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/sales.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/shipments.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/tax.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/axis-gateway.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab.com:czone-tech-packages/paytm-gateway.git"
         }
     ],
     "require": {
-        "php": ">=7.0.0",
-        "czone-tech/packages": "dev-1.0-dev",
+        "php": "^7.0",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
-        "laravel/tinker": "~1.0"
+        "laravel/tinker": "^1.0",
+        "czone-tech-packages/core": "dev-1.0-dev",
+        "czone-tech-packages/theme": "dev-1.0-dev",
+        "czone-tech-packages/cms": "dev-1.0-dev",
+        "czone-tech-packages/ecommerce": "dev-1.0-dev",
+        "czone-tech-packages/axis-gateway": "dev-1.0-dev",
+        "czone-tech-packages/paytm-gateway": "dev-1.0-dev"
     },
     "require-dev": {
-        "filp/whoops": "~2.0",
-        "fzaninotto/faker": "~1.4",
-        "mockery/mockery": "~1.0",
-        "phpunit/phpunit": "~6.0"
+        "filp/whoops": "^2.0",
+        "fzaninotto/faker": "^1.4",
+        "mockery/mockery": "^1.0",
+        "nunomaduro/collision": "^2.0",
+        "phpunit/phpunit": "^7.0"
     },
     "autoload": {
         "classmap": [
@@ -61,13 +103,17 @@
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover"
+            "@php artisan package:discover",
+            "rm -r database/migrations"
         ]
     },
     "config": {
         "czone-tech/*": "source",
+        "czone-tech-packages/*": "source",
         "preferred-install": "dist",
         "sort-packages": true,
         "optimize-autoloader": true
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

@@ -1,0 +1,49 @@
+<?php
+
+namespace DummyNamespace;
+
+use Czone\Core\Authorization\Classes\Permissions;
+use Czone\Theme\Menus\Menus;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\ServiceProvider;
+use DummyNamespace\Models\DummyModelClass;
+use DummyNamespace\Policies\DummyPolicyClass;
+use Illuminate\Database\Eloquent\Relations\Relation;
+
+class DummyServiceProviderClass extends ServiceProvider
+{
+
+    /**
+     * Bootstrap the application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        Relation::morphMap([
+                DummyClassName::class
+            ]);
+
+        \Gate::policy(DummyModelClass::class, DummyPolicyClass::class);
+
+        $this->loadRoutesFrom(__DIR__.'/routes.php');
+        $this->loadViewsFrom(__DIR__.'/views', 'DummyTableName');
+        $this->loadMigrationsFrom(__DIR__.'/migrations');
+
+    }
+
+
+    /**
+     * Register the application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        Menus::addMenuSegment(7, 'DummyTableName::DummyTableName.menu');
+
+        Permissions::register('DummyTableName',  DummyConstantsClass::getPermissions());
+
+    }
+
+}

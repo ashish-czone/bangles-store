@@ -1,0 +1,214 @@
+
+
+.product-view .product-shop .product-name {
+  margin: 0 0 10px 0!important;
+  width: 60%;
+  float: left;
+}
+
+.product-view .product-shop .product-name h1 {
+  font-size: 24px;
+  font-family: $font-family-headings;
+  font-style: italic;
+  font-weight: 700;
+  color: #000;
+}
+
+.product-view .sku.sku-product {
+  display: inline-block;
+  float: none;
+  width: 100%;
+  overflow: inherit;
+}
+
+.sku-product div {
+  float: left;
+  margin-right: 20px;
+}
+
+.sku-product .sku-availablity {
+  //border-right: 1px solid #aaa;
+  padding-right: 15px;
+}
+
+.product-shop .sku-product .sku-availablity, .product-shop .availability {
+  font-size: 15px;
+  color: #000;
+}
+
+.product-view .sku-availablity .value, .product-view .amstockstatus {
+  color: #4c4c4c;
+}
+
+.product-view .sku .sku-availablity .label {
+  color: #000;
+}
+
+.product-view .sku .label {
+  font-size: inherit;
+  padding: 0;
+  font-weight: 400;
+}
+
+.product-view .sku .value {
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.product-view .sku {
+  margin: 10px 0 20px 0;
+}
+
+.sku-product.availability {
+  clear: both;
+  line-height: 14px;
+  padding-top: 5px;
+}
+
+.old-price {
+  display: inline-block;
+  margin-right: 2%;
+  padding-top: 3px;
+}
+
+.old-price .price {
+  text-decoration: line-through;
+}
+
+.product-view .product-shop .price-box .old-price .price-label {
+  white-space: nowrap;
+  display: none;
+}
+
+.bundle-top-price .old-price .price {
+  color: #000!important;
+  font-size: 15px!important;
+}
+
+.special-price .price, .special-price .price-label {
+  color: #cb4551!important;
+}
+
+.special-price .price-label {
+  display: none;
+}
+
+.product-view .product-shop .price-box .regular-price .price, .product-view .product-shop .price-box .special-price .price, .product-view .product-shop .price-box .special-price .price-label, .product-view .product-shop .price-box .old-price .price, .product-view .product-shop .price-box .old-price .price-label, .product-view .product-shop .price-box .price-including-tax .price, .product-view .product-options-bottom .price-box .regular-price .price, .product-view .price-as-configured .price, .map-popup-price .regular-price .price, .product-view .price-box.map-info .old-price .price{
+  font-size: 20px;
+}
+
+.special-price.off-percent {
+  margin-left: 13px;
+}
+
+.special-price {
+  display: inline-block;
+  padding-top: 3px;
+}
+
+.product-options{
+  border-top:1px solid #b2b2b2;
+  border-bottom: 1px solid #b2b2b2;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.product-options dt{
+
+  padding: 20px 0 0 0;
+}
+
+.product-options dl dt label {
+  font-weight: 700;
+  line-height: 27px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #000;
+  display: inline-block;
+}
+
+.product-options dl dt label em{
+  color: #cb4551;
+}
+
+.view-add-to-cart-wrapper{
+  background: #f7f7f7;
+  padding: 18px;
+  float: right;
+  text-align: center;
+
+  .view-add-to-cart-btn{
+    width: 100%;
+    text-align: center;
+  }
+
+  .product-help{
+    font-size: 13.5px;
+  }
+}
+
+.product-view-sub-container{
+
+  @media (min-width: 1101px){
+    .wrapper-left-box{
+      float: left;
+      width: 50%;
+    }
+
+    .wrapper-right-box{
+      float: right;
+      position: relative;
+      top:-45px;
+      width:45%
+    }
+  }
+
+  @media (max-width: 1100px){
+    .wrapper-left-box, .wrapper-right-box {
+      float: none;
+      width: 100%;
+    }
+  }
+
+}
+
+.add-to-wishlist-wrapper a{
+  color: $color-primary;
+  text-decoration: none;
+  font-size: 15px;
+  text-transform: capitalize;
+  cursor: pointer;
+
+  i:before{
+    margin-right: 5px;
+    content: "\e143";
+  }
+
+  &:hover i:before{
+    content: "\e005";
+  }
+}
+
+.product-description {
+  clear: both;
+  display: inline-block;
+  margin-top: 15px;
+  padding: 0;
+  width: 55%;
+}
+
+.product-description h4 {
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@media (max-width: 1100px){
+  .product-description {
+    width: 100%;
+  }
+}
+
+.btn-attribute-value{
+   outline-color: #9BA2AB !important;
+}

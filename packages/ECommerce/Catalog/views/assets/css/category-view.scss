@@ -1,0 +1,20 @@
+.category-view{
+
+  h1.category-title{
+    font-size: 24px;
+    margin: 0;
+    font-family: $font-family-headings;
+    font-style: italic;
+    font-weight: 700;
+    color: #000;
+    flex: 1;
+  }
+
+  .product-sorting-wrapper{
+    margin:0;
+
+    label{
+      margin:0;
+    }
+  }
+}

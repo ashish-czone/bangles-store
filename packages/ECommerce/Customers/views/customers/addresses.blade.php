@@ -1,0 +1,1 @@
+{{-- this page is required for theme implemented for bangles store--}}

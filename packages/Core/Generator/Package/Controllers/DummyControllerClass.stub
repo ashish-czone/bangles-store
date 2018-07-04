@@ -1,0 +1,12 @@
+<?php
+
+namespace DummyNamespace\Controllers;
+
+use App\Http\Controllers\Controller;
+use Czone\Core\Api\CrudControllerTrait;
+
+class DummyControllerClass extends Controller
+{
+
+    use CrudControllerTrait;
+}

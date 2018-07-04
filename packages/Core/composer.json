@@ -1,0 +1,13 @@
+{
+    "name": "czone/core",
+    "description": "Package contains common files.",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Pramod Kumar",
+            "email": "pramod.kumar@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}
