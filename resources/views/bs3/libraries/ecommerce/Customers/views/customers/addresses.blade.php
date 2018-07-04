@@ -206,7 +206,7 @@
 
                                                             <li class="clearfix"></li>
                                                             <li class="col-md-24 set_default">
-                                                                <input type="checkbox" id="address_default_address_226447297" @if(BsForm::getValueAttribute('address[default]')) checked @endif name="address[default]" value="{{BsForm::getValueAttribute('address[default]')}}"> Set as Default Address?
+                                                                <input type="checkbox" id="address_default_address_226447297" @if(BsForm::getValueAttribute('address[default]')) checked @endif name="address[default]" value="1"> Set as Default Address?
                                                             </li>
                                                             <li class="clearfix"></li>
                                                         </ul>
