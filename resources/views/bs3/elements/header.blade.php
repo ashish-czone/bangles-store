@@ -89,7 +89,7 @@
                 </li>
                 <li class="navigation">
                     <nav class="navbar">
-                        <div class="clearfix">
+                        <div class="clearfix" style="display: flex; justify-content: flex-end;">
                             <div class="navbar-header">
                                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
                                     <span class="sr-only">Toggle main navigation</span>
