@@ -677,13 +677,16 @@ function handleToolTip(){
 /* Handle product quantity */
 function handleQuantity(){
     if($('.quantity-wrapper').length){
-        $('.quantity-wrapper').on(clickEv, '.qty-up', function() {
+
+        console.log($('.quantity-wrapper'))
+
+        $('.quantity-wrapper').off(clickEv+".qty-up").on(clickEv+".qty-up", '.qty-up', function() {
             var $this = $(this);
 
             var qty = $this.data('src');
             $(qty).val(parseInt($(qty).val()) + 1).trigger('change');
         });
-        $('.quantity-wrapper').on(clickEv, '.qty-down', function() {
+        $('.quantity-wrapper').off(clickEv+".qty-down").on(clickEv+".qty-down", '.qty-down', function() {
             var $this = $(this);
 
             var qty = $this.data('src');
