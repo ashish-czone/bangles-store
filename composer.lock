@@ -1,7 +1,7 @@
 {
     "_readme": [
         "This file locks the dependencies of your project to a known state",
-        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
     "content-hash": "2e60e8081d093b136395ff4155981315",
@@ -220,7 +220,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T10:29:43+00:00"
+            "time": "2018-07-03 10:29:43"
         },
         {
             "name": "czone-tech-packages/axis-gateway",
@@ -260,7 +260,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T13:58:25+00:00"
+            "time": "2018-07-03 13:58:25"
         },
         {
             "name": "czone-tech-packages/cms",
@@ -300,7 +300,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T09:51:25+00:00"
+            "time": "2018-07-03 09:51:25"
         },
         {
             "name": "czone-tech-packages/core",
@@ -308,7 +308,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "1c4079c8a608ee2f0881be24b12e17918d1d3164"
+                "reference": "a21047273cc0360184318343bc05ad14a52906b2"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -363,7 +363,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04T11:21:52+00:00"
+            "time": "2018-07-04 12:41:41"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -409,7 +409,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04T11:28:18+00:00"
+            "time": "2018-07-04 11:28:18"
         },
         {
             "name": "czone-tech-packages/paytm-gateway",
@@ -449,7 +449,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T13:58:25+00:00"
+            "time": "2018-07-03 13:58:25"
         },
         {
             "name": "czone-tech-packages/sales",
@@ -489,7 +489,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04T11:28:18+00:00"
+            "time": "2018-07-04 11:28:18"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -529,7 +529,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T13:51:21+00:00"
+            "time": "2018-07-03 13:51:21"
         },
         {
             "name": "czone-tech-packages/tax",
@@ -569,7 +569,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03T13:51:21+00:00"
+            "time": "2018-07-03 13:51:21"
         },
         {
             "name": "czone-tech-packages/theme",
@@ -610,7 +610,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04T11:53:01+00:00"
+            "time": "2018-07-04 11:53:01"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -1813,7 +1813,7 @@
                 {
                     "name": "Luís Otávio Cobucci Oblonczyk",
                     "email": "lcobucci@gmail.com",
-                    "role": "Developer"
+                    "role": "developer"
                 }
             ],
             "description": "A simple library to work with JSON Web Token and JSON Web Signature",
@@ -2185,16 +2185,16 @@
         },
         {
             "name": "paragonie/random_compat",
-            "version": "v2.0.15",
+            "version": "v2.0.17",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/random_compat.git",
-                "reference": "10bcb46e8f3d365170f6de9d05245aa066b81f09"
+                "reference": "29af24f25bab834fcbb38ad2a69fa93b867e070d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/random_compat/zipball/10bcb46e8f3d365170f6de9d05245aa066b81f09",
-                "reference": "10bcb46e8f3d365170f6de9d05245aa066b81f09",
+                "url": "https://api.github.com/repos/paragonie/random_compat/zipball/29af24f25bab834fcbb38ad2a69fa93b867e070d",
+                "reference": "29af24f25bab834fcbb38ad2a69fa93b867e070d",
                 "shasum": ""
             },
             "require": {
@@ -2230,7 +2230,7 @@
                 "pseudorandom",
                 "random"
             ],
-            "time": "2018-06-08T15:26:40+00:00"
+            "time": "2018-07-04T16:31:37+00:00"
         },
         {
             "name": "phenx/php-font-lib",
