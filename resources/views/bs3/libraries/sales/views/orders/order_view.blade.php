@@ -9,7 +9,11 @@
                 <div class="col-md-18">
 
                     <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
-                    <p><a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a></p>
+                    <p>
+                        @if($model->invoice)
+                            <a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a>
+                        @endif
+                    </p>
                     <p>{{$model->created_at}}</p>
                     <table class="table table-bordered table-responsive">
                         <thead>
