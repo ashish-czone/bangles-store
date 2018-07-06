@@ -152,7 +152,13 @@
                                 </ul>
                             </div>
                             <div id="menu-items" class="collapse navbar-collapse">
-                                {!! \Czone\Theme\Themes\ThemeHelper::themePosition('top_menu') !!}
+                                <div class="menu-wrapper">
+                                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                                        Close x
+                                    </button>
+                                    {!! \Czone\Theme\Themes\ThemeHelper::themePosition('top_menu') !!}
+                                </div>
+
                             </div>
                         </div>
                     </nav>
