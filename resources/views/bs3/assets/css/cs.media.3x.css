@@ -344,19 +344,42 @@
     .top .phone-shopping{display:inline-block;*display:block;zoom:1;float:left;}
     .top .text-right{width:auto;}
     .top-navigation{text-align:center;}
-    .top-navigation ul li.navigation{width:100%;text-align:center;}
+    .top-navigation .list-inline{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .top-navigation ul li.navigation{width:auto;text-align:center;}
+    .top-navigation ul li.navigation{
+        flex: 1 0 auto;
+        align-self: center;
+        display: flex;
+        justify-content: flex-end;
+    }
+    .top-navigation .mobile-search{
+        width: 100%;
+    }
+    .navbar-toggle{
+        margin-top: 0;
+    }
     .nav-item .dropdown-menu{visibility:visible;ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";filter:alpha(opacity=100);opacity:1;-webkit-transform:none;-moz-transform:none;-o-transform:none;-ms-transform:none;transform:none;-webkit-transition-delay:0;-moz-transition-delay:0;-o-transition-delay:0;-ms-transition-delay:0;transition-delay:0;}
-    .top-navigation ul li.top-logo{width:auto;display:inline-block;*display:inline;zoom:1;padding:20px 0 10px 0;float:none;}
+    .top-navigation ul li.top-logo{width:auto;display:inline-block;*display:inline;zoom:1;padding:0;float:none;}
     .top-navigation i.fa-user,
     .top-navigation i.fa-heart,
     .top-navigation i.fa-shopping-cart{font-size:25px;padding-left:15px;padding-right:15px;color:#202020;}
     .top-navigation .navbar-header,
-    .top-navigation .is-mobile{display:inline-block !important;*display:inline !important;zoom:1 !important;}
+    .top-navigation .is-mobile{display:flex !important;*display:inline !important;zoom:1 !important;align-items: center}
     .navbar-toggle .icon-bar{background:#202020;width:25px;}
     .navbar-toggle{margin-bottom:0;padding-bottom:0;margin-right:0;}
+    .navbar-toggle{padding-top: 0}
     .top-navigation i.fa-user{vertical-align:5px;}
-    .top-navigation .mobile-search input{width:95%;color:#1e1e1e;padding:5px;border:none;}
+    .top-navigation .mobile-search input{flex:1;color:#1e1e1e;padding:5px;border:none;}
     #mobile-search{border:1px solid #202020;background:#fff;}
+    #mobile-search{
+        display: flex;
+    }
+    nav.navbar{
+        display: flex;
+    }
     #mobile-search button.search-submit{background:transparent;border:transparent;}
     .top-navigation .mobile-search{margin:10px 0 20px;padding-left:0;padding-right:0;}
     #top nav.navbar .nav > li > a{color:#000000;font-size:13px;font-weight:500;text-transform:capitalize;padding-left:10px;padding-right:10px;}
