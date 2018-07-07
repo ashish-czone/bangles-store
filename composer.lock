@@ -1,10 +1,10 @@
 {
     "_readme": [
         "This file locks the dependencies of your project to a known state",
-        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e60e8081d093b136395ff4155981315",
+    "content-hash": "cbf311ec72f59b61e2c35786402f568a",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -183,6 +183,49 @@
             "time": "2017-12-29T09:13:20+00:00"
         },
         {
+            "name": "czone-tech-packages/HR",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/HR.git",
+                "reference": "f203e70f49e2e906dd0e21c26c2ee796b7077693"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2FHR/repository/archive.zip?sha=f203e70f49e2e906dd0e21c26c2ee796b7077693",
+                "reference": "f203e70f49e2e906dd0e21c26c2ee796b7077693",
+                "shasum": ""
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\HR\\HRServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\HR\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "Package",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-07-07T10:05:55+00:00"
+        },
+        {
             "name": "czone-tech-packages/attributes",
             "version": "dev-1.0-dev",
             "source": {
@@ -220,7 +263,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 10:29:43"
+            "time": "2018-07-03T10:29:43+00:00"
         },
         {
             "name": "czone-tech-packages/axis-gateway",
@@ -260,7 +303,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 13:58:25"
+            "time": "2018-07-03T13:58:25+00:00"
         },
         {
             "name": "czone-tech-packages/cms",
@@ -300,7 +343,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 09:51:25"
+            "time": "2018-07-03T09:51:25+00:00"
         },
         {
             "name": "czone-tech-packages/core",
@@ -363,7 +406,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04 12:41:41"
+            "time": "2018-07-04T12:41:41+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -409,7 +452,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04 11:28:18"
+            "time": "2018-07-04T11:28:18+00:00"
         },
         {
             "name": "czone-tech-packages/paytm-gateway",
@@ -449,7 +492,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 13:58:25"
+            "time": "2018-07-03T13:58:25+00:00"
         },
         {
             "name": "czone-tech-packages/sales",
@@ -489,7 +532,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04 11:28:18"
+            "time": "2018-07-04T11:28:18+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -529,7 +572,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 13:51:21"
+            "time": "2018-07-03T13:51:21+00:00"
         },
         {
             "name": "czone-tech-packages/tax",
@@ -569,7 +612,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-03 13:51:21"
+            "time": "2018-07-03T13:51:21+00:00"
         },
         {
             "name": "czone-tech-packages/theme",
@@ -610,7 +653,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-04 11:53:01"
+            "time": "2018-07-04T11:53:01+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -1813,7 +1856,7 @@
                 {
                     "name": "Luís Otávio Cobucci Oblonczyk",
                     "email": "lcobucci@gmail.com",
-                    "role": "developer"
+                    "role": "Developer"
                 }
             ],
             "description": "A simple library to work with JSON Web Token and JSON Web Signature",
@@ -5774,12 +5817,13 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "czone-tech-packages/core": 20,
-        "czone-tech-packages/theme": 20,
-        "czone-tech-packages/cms": 20,
-        "czone-tech-packages/ecommerce": 20,
+        "czone-tech-packages/hr": 20,
         "czone-tech-packages/axis-gateway": 20,
-        "czone-tech-packages/paytm-gateway": 20
+        "czone-tech-packages/cms": 20,
+        "czone-tech-packages/core": 20,
+        "czone-tech-packages/ecommerce": 20,
+        "czone-tech-packages/paytm-gateway": 20,
+        "czone-tech-packages/theme": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
