@@ -164,7 +164,10 @@
 <script type="application/javascript" src="{{asset(theme_url('js/jquery.elevatezoom.js'))}}"></script>
 <script>
     $(function () {
-        $('#big-image').elevateZoom();
+        if($(window).width()>=767)
+        {
+            $('#big-image').elevateZoom();
+        }
     })
 </script>
 <script>
