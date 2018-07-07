@@ -188,12 +188,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/HR.git",
-                "reference": "1d15c84946b74e9a4af7c527406293fcb9af416a"
+                "reference": "79021a3a605cea37dbc923785db42ec0454f3e7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2FHR/repository/archive.zip?sha=1d15c84946b74e9a4af7c527406293fcb9af416a",
-                "reference": "1d15c84946b74e9a4af7c527406293fcb9af416a",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2FHR/repository/archive.zip?sha=79021a3a605cea37dbc923785db42ec0454f3e7f",
+                "reference": "79021a3a605cea37dbc923785db42ec0454f3e7f",
                 "shasum": ""
             },
             "require": {
@@ -226,7 +226,7 @@
             ],
             "description": "Package",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-07T13:05:09+00:00"
+            "time": "2018-07-07T13:43:17+00:00"
         },
         {
             "name": "czone-tech-packages/attributes",
