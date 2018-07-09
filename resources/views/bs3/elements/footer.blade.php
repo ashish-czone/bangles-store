@@ -30,11 +30,13 @@
         <div class="footer-content footer-content-bottom clearfix">
             <div class="container">
                 <div class="copyright col-md-12">
-                    © {{date('Y')}} <a href="{{route('home')}}">{{config('app.name')}}</a>. All Rights Reserved.
+                    <div>
+                        © {{date('Y')}} <a href="{{route('home')}}">{{config('app.name')}}</a>. All Rights Reserved.
+                    </div>
+                    <div style="color: rgba(255,255,255,0.8)">Created by <a style="color: rgba(255,255,255,0.8)" target="_blank" href="http://www.czonetechnologies.com">www.czonetechnologies.com</a></div>
                 </div>
                 <div id="widget-payment" class="col-md-12">
                     {!! \Czone\Theme\Themes\ThemeHelper::themePosition('bottom_right') !!}
-                    <div style="float:right; color: rgba(255,255,255,0.8)">Created by <a style="color: rgba(255,255,255,0.8)" target="_blank" href="http://www.czonetechnologies.com">www.czonetechnologies.com</a></div>
                 </div>
             </div>
         </div>
