@@ -242,104 +242,107 @@
             </ul>
         </div>
         <!--End Navigation-->
-        <script>
 
-            new Vue({
-                el: '#menu-items',
-                data: {
-                    list: []
-                },
-                methods:{
-
-                }
-            })
-
-            new Vue({
-                el:'#cart-overlay',
-                data:{
-                    cart: {!! json_encode(app(\Czone\ECommerce\Cart\Controllers\CartController::class)->blockCart()) !!},
-                    deleteUrl: "{{url('/cart/remove/')}}"
-
-                },
-                mounted: function () {
-                    Vue.EventBus.$on('cart_changed', this.update);
-                },
-                methods:{
-                    update: function (cart) {
-                        this.cart = cart;
-                    },
-                    getTotalQuantity(){
-                        return _.reduce(this.cart.cartItems, function (sum, item) {
-                            return sum + item.quantity;
-                        }, 0);
-                    }
-                }
-            })
-
-            // below lines are by default theme provided
-            function addaffix(scr){
-                if($(window).innerWidth() >= 1024){
-                    if(scr > $('#top').innerHeight()){
-                        if(!$('#top').hasClass('affix')){
-                            $('#top').addClass('affix').addClass('animated');
-
-                        }
-                    }
-                    else{
-                        if($('#top').hasClass('affix')){
-                            $('#top').prev().remove();
-                            $('#top').removeClass('affix').removeClass('animated');
-                            
-                        }
-                    }
-                }
-                else $('#top').removeClass('affix');
-            }
-            $(window).scroll(function() {
-                var scrollTop = $(this).scrollTop();
-                addaffix(scrollTop);
-            });
-            $( window ).resize(function() {
-                var scrollTop = $(this).scrollTop();
-                addaffix(scrollTop);
-            });
-
-            function login()
-            {
-                var form = $('#customer_login_form')
-
-                var spinner = form.find(':submit > .fa-spinner');
-
-                spinner.show()
-
-                $.post(form[0].action, form.serialize())
-                        .done(function(data){
-                            //console.log('success', data)
-                            window.location='{{route('customer.edit')}}'
-                            spinner.hide()
-                        })
-                        .fail(function(error){
-                            var str = ''
-                            if(error.status==422 || error.status==423)
-                            {
-                                var err = JSON.parse(error.responseText)
-                                err = err.errors
-                                for (var key in err) {
-                                    if (err.hasOwnProperty(key)) {
-                                        str+='<span>'+err[key]+'</sapn>';
-                                    }
-                                }
-                            }
-                            $('#errors-pane').html(str)
-                            spinner.hide()
-                            //console.log('fail', error)
-                        })
-
-                return false;
-            }
-
-            //# sourceURL=popupCart.js
-        </script>
     </div>
 </header>
 @endsection
+@push('script')
+    <script>
+
+        new Vue({
+            el: '#menu-items',
+            data: {
+                list: []
+            },
+            methods:{
+
+            }
+        })
+
+        new Vue({
+            el:'#cart-overlay',
+            data:{
+                cart: {!! json_encode(app(\Czone\ECommerce\Cart\Controllers\CartController::class)->blockCart()) !!},
+                deleteUrl: "{{url('/cart/remove/')}}"
+
+            },
+            mounted: function () {
+                Vue.EventBus.$on('cart_changed', this.update);
+            },
+            methods:{
+                update: function (cart) {
+                    this.cart = cart;
+                },
+                getTotalQuantity(){
+                    return _.reduce(this.cart.cartItems, function (sum, item) {
+                        return sum + item.quantity;
+                    }, 0);
+                }
+            }
+        })
+
+        // below lines are by default theme provided
+        function addaffix(scr){
+            if($(window).innerWidth() >= 1024){
+                if(scr > $('#top').innerHeight()){
+                    if(!$('#top').hasClass('affix')){
+                        $('#top').addClass('affix').addClass('animated');
+
+                    }
+                }
+                else{
+                    if($('#top').hasClass('affix')){
+                        $('#top').prev().remove();
+                        $('#top').removeClass('affix').removeClass('animated');
+
+                    }
+                }
+            }
+            else $('#top').removeClass('affix');
+        }
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            addaffix(scrollTop);
+        });
+        $( window ).resize(function() {
+            var scrollTop = $(this).scrollTop();
+            addaffix(scrollTop);
+        });
+
+        function login()
+        {
+            var form = $('#customer_login_form')
+
+            var spinner = form.find(':submit > .fa-spinner');
+
+            spinner.show()
+
+            $.post(form[0].action, form.serialize())
+                .done(function(data){
+                    //console.log('success', data)
+                    window.location='{{route('customer.edit')}}'
+                    spinner.hide()
+                })
+                .fail(function(error){
+                    var str = ''
+                    if(error.status==422 || error.status==423)
+                    {
+                        var err = JSON.parse(error.responseText)
+                        err = err.errors
+                        for (var key in err) {
+                            if (err.hasOwnProperty(key)) {
+                                str+='<span>'+err[key]+'</sapn>';
+                            }
+                        }
+                    }
+                    $('#errors-pane').html(str)
+                    spinner.hide()
+                    //console.log('fail', error)
+                })
+
+            return false;
+        }
+
+        //# sourceURL=popupCart.js
+    </script>
+@endpush

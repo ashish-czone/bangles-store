@@ -55,37 +55,7 @@
 
     @stack('style')
 
-    <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
 
-    <script src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.camera.min.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/cookies.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/modernizr.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/application.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.bxslider.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/skrollr.min.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.fancybox-buttons.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
-    <script src="{{ asset('js/includes.js') }}"></script>
-
-    <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
-    @foreach($jsIncludes  as $key   =>  $value)
-        @if(is_array($value))
-            @foreach($value as $v)
-                <script src="{{$v}}"></script>
-            @endforeach
-        @else
-            <script src="{{$value}}"></script>
-        @endif
-
-    @endforeach
 
 </head>
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
@@ -108,8 +78,43 @@
 @component('elements.popup')
 @endcomponent
 
+
+
+<script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
+
+<script src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
+
+
+
+<script src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.camera.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cookies.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/modernizr.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/application.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.bxslider.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/skrollr.min.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.fancybox-buttons.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
+<script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
+<script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
+<script src="{{ asset('js/includes.js') }}"></script>
+<?php $jsIncludes = view()->shared('jsIncludes', []); ?>
+@foreach($jsIncludes  as $key   =>  $value)
+    @if(is_array($value))
+        @foreach($value as $v)
+            <script src="{{$v}}"></script>
+        @endforeach
+    @else
+        <script src="{{$value}}"></script>
+    @endif
+
+@endforeach
+
 @yield('back_to_top')
 @stack('element')
-
 @stack('script')
 </body>
