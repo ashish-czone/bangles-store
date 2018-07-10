@@ -56,7 +56,7 @@
     @stack('style')
     <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
     <script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
-    <script src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
+
 
 
 </head>
@@ -82,7 +82,7 @@
 @yield('back_to_top')
 @stack('element')
 
-
+<script defer src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
 <script defer src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
 <script defer src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
 <script defer src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
@@ -103,10 +103,10 @@
 @foreach($jsIncludes  as $key   =>  $value)
     @if(is_array($value))
         @foreach($value as $v)
-            <script src="{{$v}}"></script>
+            <script defer src="{{$v}}"></script>
         @endforeach
     @else
-        <script src="{{$value}}"></script>
+        <script defer src="{{$value}}"></script>
     @endif
 
 @endforeach
