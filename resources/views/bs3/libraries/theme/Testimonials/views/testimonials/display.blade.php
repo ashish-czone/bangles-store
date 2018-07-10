@@ -74,25 +74,28 @@
 
     @endif
 
-    $("#home_testimonials").owlCarousel({
-        navigation : @if(isset($options['navigation']) && $options['navigation']) true @else false @endif,
-        pagination: @if(isset($options['pagination']) && $options['pagination']) true @else false @endif,
-        autoPlay: @if(isset($options['autoplay']) && $options['autoplay']) true @else false @endif,
-        stopOnHover: true,
-        items: {{isset($options['items_desktop'])?$options['items_desktop']:4}},
-        itemsDesktop : [1199, {{isset($options['items_desktop'])?$options['items_desktop']:4}}],
-        itemsDesktopSmall : [979,{{isset($options['items_desktop'])?$options['items_desktop']:4}}],
-        itemsTablet: [768,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
-        itemsTabletSmall: [540,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
-        itemsMobile : [360,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
-        scrollPerPage: true,
-        navigationText: ['<span class="btooltip" title="Previous"></span>', '<span class="btooltip" title="Next"></span>'],
-        afterInit: function(elem){
-            if(touch == false){
-                elem.find('.btooltip').tooltip();
+    $(function () {
+        $("#home_testimonials").owlCarousel({
+            navigation : @if(isset($options['navigation']) && $options['navigation']) true @else false @endif,
+            pagination: @if(isset($options['pagination']) && $options['pagination']) true @else false @endif,
+            autoPlay: @if(isset($options['autoplay']) && $options['autoplay']) true @else false @endif,
+            stopOnHover: true,
+            items: {{isset($options['items_desktop'])?$options['items_desktop']:4}},
+            itemsDesktop : [1199, {{isset($options['items_desktop'])?$options['items_desktop']:4}}],
+            itemsDesktopSmall : [979,{{isset($options['items_desktop'])?$options['items_desktop']:4}}],
+            itemsTablet: [768,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
+            itemsTabletSmall: [540,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
+            itemsMobile : [360,{{isset($options['items_mobile'])?$options['items_mobile']:1}}],
+            scrollPerPage: true,
+            navigationText: ['<span class="btooltip" title="Previous"></span>', '<span class="btooltip" title="Next"></span>'],
+            afterInit: function(elem){
+                if(touch == false){
+                    elem.find('.btooltip').tooltip();
+                }
             }
-        }
-    });
+        });
+    })
+
 
     //# sourceURL=testimonial.js
 </script>
