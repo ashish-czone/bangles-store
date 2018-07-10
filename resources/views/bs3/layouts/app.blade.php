@@ -24,9 +24,6 @@
     <link rel="icon" href="{{$favicon->first()->file}}" type="image/x-icon" />
     @endif
 
-    <link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
-
-    <link href="{{ asset( theme_url('css/font-awesome.min.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/jquery.camera.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/jquery.fancybox-buttons.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/cs.animate.css')) }}" rel="stylesheet" type="text/css" media="all">
@@ -39,7 +36,7 @@
     <link href="{{ asset( theme_url('css/cs.global.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/cs.style.css')) }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ asset( theme_url('css/cs.media.3x.css')) }}" rel="stylesheet" type="text/css" media="all">
-    <link href="{{ asset(theme_url('js/toastr/toastr.min.css')) }}" rel="stylesheet"/>
+
 
     <?php $cssIncludes = view()->shared('cssIncludes', []) ?>
     @foreach($cssIncludes  as $key   =>  $value)
@@ -78,7 +75,7 @@
 @component('elements.popup')
 @endcomponent
 @yield('back_to_top')
-
+@stack('element')
 
 <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
 <script src="{{ asset( theme_url('js/jquery-1.9.1.min.js')) }}" type="text/javascript"></script>
@@ -101,7 +98,12 @@
 <script src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
 <script src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
 <script src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
+<link href="{{ asset(theme_url('js/toastr/toastr.min.css')) }}" rel="stylesheet"/>
 <script src="{{ asset('js/includes.js') }}"></script>
+<link href="{{ asset( theme_url('css/font.css')) }}" rel='stylesheet' type='text/css'>
+
+<link href="{{ asset( theme_url('css/font-awesome.min.css')) }}" rel="stylesheet" type="text/css" media="all">
+
 <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
 @foreach($jsIncludes  as $key   =>  $value)
     @if(is_array($value))
@@ -115,6 +117,6 @@
 @endforeach
 
 
-@stack('element')
+
 @stack('script')
 </body>
