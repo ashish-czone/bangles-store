@@ -77,7 +77,7 @@
 
 @component('elements.popup')
 @endcomponent
-
+@yield('back_to_top')
 
 
 <script src="{{ asset( theme_url('js/main.js')) }}" type="text/javascript"></script>
@@ -114,7 +114,7 @@
 
 @endforeach
 
-@yield('back_to_top')
+
 @stack('element')
 @stack('script')
 </body>
