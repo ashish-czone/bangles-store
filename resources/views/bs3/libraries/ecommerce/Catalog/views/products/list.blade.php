@@ -3,7 +3,6 @@
     {{'Collection'}}
 @endsection
 @section('content')
-<?php //var_dump($category->toArray());?>
     <div id="content-wrapper-parent">
     <div id="content-wrapper">
         <!-- Content -->
