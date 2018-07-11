@@ -82,31 +82,31 @@
 @yield('back_to_top')
 @stack('element')
 
-<script defer src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/jquery.camera.min.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/cookies.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/modernizr.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/application.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.owl.carousel.min.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.imagesloaded.min.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/bootstrap.min.3x.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.easing.1.3.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.camera.min.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/cookies.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/modernizr.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/application.js')) }}" type="text/javascript"></script>
 
-<script defer src="{{ asset( theme_url('js/jquery.bxslider.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/skrollr.min.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/jquery.fancybox-buttons.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
-<script defer src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
-<script defer src="{{ asset('js/includes.js') }}"></script>
+<script  src="{{ asset( theme_url('js/jquery.bxslider.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/skrollr.min.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.fancybox-buttons.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/jquery.zoom.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/cs.script.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset( theme_url('js/cs.global.js')) }}" type="text/javascript"></script>
+<script  src="{{ asset(theme_url('js/toastr/toastr.min.js')) }}"></script>
+<script  src="{{ asset('js/includes.js') }}"></script>
 <?php $jsIncludes = view()->shared('jsIncludes', []); ?>
 @foreach($jsIncludes  as $key   =>  $value)
     @if(is_array($value))
         @foreach($value as $v)
-            <script defer src="{{$v}}"></script>
+            <script  src="{{$v}}"></script>
         @endforeach
     @else
-        <script defer src="{{$value}}"></script>
+        <script  src="{{$value}}"></script>
     @endif
 
 @endforeach
