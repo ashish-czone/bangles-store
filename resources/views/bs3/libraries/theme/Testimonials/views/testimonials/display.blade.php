@@ -1,6 +1,10 @@
+@php $options = $widget->options; @endphp
 <div class="container">
-    <h6 class="general-title scrollpoint testimonials-animate">Testimonials</h6>
-    <div id="home_testimonials">
+    @if($widget->title)
+        <h6 class="general-title scrollpoint testimonials-animate">{{$widget->title}}</h6>
+    @endif
+
+    <div id="home_testimonials_{{$widget->id}}">
     @foreach($testimonials as $testimonial)
         <div class="testimonial text-center">
 
@@ -47,14 +51,17 @@
 <script>
     @if($options['animationType'])
     $(function () {
-        var waypoint = new Waypoint({
-            element: $('.scrollpoint.testimonials-animate')[0],
-            handler: function(direction) {
-                $(this.element).toggleClass('active');
-                $(this.element).toggleClass('animated {{$options['animationType']}}');
-            },
-            offset:'100%'
-        })
+        if($('.scrollpoint.testimonials-animate').length){
+            var waypoint = new Waypoint({
+                element: $('.scrollpoint.testimonials-animate')[0],
+                handler: function(direction) {
+                    $(this.element).toggleClass('active');
+                    $(this.element).toggleClass('animated {{$options['animationType']}}');
+                },
+                offset:'100%'
+            })
+
+        }
 
         /*$('.testimonial').each(function (index) {
             var waypoint = new Waypoint({
@@ -75,7 +82,7 @@
     @endif
 
     $(function () {
-        $("#home_testimonials").owlCarousel({
+        $("#home_testimonials_{{$widget->id}}").owlCarousel({
             navigation : @if(isset($options['navigation']) && $options['navigation']) true @else false @endif,
             pagination: @if(isset($options['pagination']) && $options['pagination']) true @else false @endif,
             autoPlay: @if(isset($options['autoplay']) && $options['autoplay']) true @else false @endif,

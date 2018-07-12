@@ -3,7 +3,9 @@
         <div class="group_home_products row">
             <div class="col-md-24">
                 <div class="home_products">
-                    <h6 class="general-title">New Products</h6>
+                    @if($widget->title)
+                    <h6 class="general-title">{{$widget->title}}</h6>
+                    @endif
                     <div class="home_products_wrapper">
                         <div id="home_products">
                             @foreach($products as $product)

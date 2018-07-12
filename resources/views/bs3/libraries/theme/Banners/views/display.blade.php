@@ -1,5 +1,5 @@
 <div class="home-slider-wrapper clearfix">
-    <div class="camera_wrap" id="home-slider-widget-{{$id}}">
+    <div class="camera_wrap" id="home-slider-widget-{{$widget->id}}">
         @foreach($banners as $banner)
             @if(!$banner->image)
                 @continue
@@ -23,9 +23,10 @@
 
 @push('script')
     <script>
+        @php $options = $widget->options; @endphp
         $(function(){
             /* Handle main slideshow */
-            if($('#home-slider-widget-{{$id}}').length){
+            if($('#home-slider-widget-{{$widget->id}}').length){
                 var k;
                 if($(window),innerWidth>=1200)
                     k = $(window).innerHeight()+'px';
@@ -34,7 +35,7 @@
                     k = "50%";
                 else
                     k = "30%";
-                $('#home-slider-widget-{{$id}}').camera({
+                $('#home-slider-widget-{{$widget->id}}').camera({
                     height: k,
                     time:@if(isset($options['slide_interval'])) {{$options['slide_interval']}} @else 2000 @endif,
                     pagination: false,
