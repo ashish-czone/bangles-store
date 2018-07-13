@@ -111,6 +111,8 @@
                                 @endif
 
                                 {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
+
+                                <a class="pull-right" target="_blank" href="{{url('disclaimer')}}">Disclaimer</a>
                                 {!! BsForm::submit('Place Order') !!}
                                 {!! BsForm::close() !!}
                             </div>
