@@ -9,7 +9,7 @@
                         <i class="fa fa-bell"></i>
                     </button>
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        {!! block(\Czone\Core\Notifications\Controllers\NotificationsController::class, 'unread') !!}
+                        {!! block(\Czone\Core\Notifications\Controllers\Admin\NotificationsAdminController::class, 'unread') !!}
                     </div>
                 </div>
                 <div class="dropdown">
