@@ -54,10 +54,15 @@
         "HR": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/HR.git"
+        },
+        "10": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/api-explorer.git"
         }
     },
     "require": {
         "php": "^7.0",
+        "asvae/laravel-api-tester": "^2.0",
         "czone-tech-packages/HR": "dev-master",
         "czone-tech-packages/axis-gateway": "dev-1.0-dev",
         "czone-tech-packages/cms": "dev-1.0-dev",
@@ -65,10 +70,10 @@
         "czone-tech-packages/ecommerce": "dev-1.0-dev",
         "czone-tech-packages/paytm-gateway": "dev-1.0-dev",
         "czone-tech-packages/theme": "dev-1.0-dev",
+        "czone-tech-packages/api-explorer": "dev-1.0-dev",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
-        "laravel/tinker": "^1.0",
-        "mpociot/laravel-apidoc-generator": "^2.0"
+        "laravel/tinker": "^1.0"
     },
     "require-dev": {
         "filp/whoops": "^2.0",
@@ -83,7 +88,8 @@
             "database/factories"
         ],
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Czone\\ApiExplorer\\":"libraries/api-explorer/"
         }
     },
     "autoload-dev": {
