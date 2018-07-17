@@ -87,8 +87,7 @@
             "database/factories"
         ],
         "psr-4": {
-            "App\\": "app/",
-            "Czone\\ApiExplorer\\":"libraries/api-explorer/"
+            "App\\": "app/"
         }
     },
     "autoload-dev": {
