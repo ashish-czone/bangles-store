@@ -17,8 +17,8 @@
                         {{Auth::user()->name}}
                     </button>
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        <a class="dropdown-item" href="{{route('user.edit')}}">My Profile</a>
-                        <a class="dropdown-item" href="{{route('user.logout')}}">Logout</a>
+                        <a class="dropdown-item" href="{{route('admin.edit')}}">My Profile</a>
+                        <a class="dropdown-item" href="{{route('admin.logout')}}">Logout</a>
                     </div>
                 </div>
             </div>
