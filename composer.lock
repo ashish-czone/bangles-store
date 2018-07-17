@@ -4,65 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6523dc1c3f539152a91506e5122e655a",
+    "content-hash": "1877247d37514e0f50044e52b3c43826",
     "packages": [
-        {
-            "name": "asvae/laravel-api-tester",
-            "version": "2.0.10",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/asvae/laravel-api-tester.git",
-                "reference": "7fd5d86bdcfc2b8c2e898c89b41feedf0c1b5e67"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/asvae/laravel-api-tester/zipball/7fd5d86bdcfc2b8c2e898c89b41feedf0c1b5e67",
-                "reference": "7fd5d86bdcfc2b8c2e898c89b41feedf0c1b5e67",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.4.0"
-            },
-            "require-dev": {
-                "laravel/framework": "5.2.*",
-                "mockery/mockery": "^0.9.5",
-                "phpunit/phpunit": "~4.0"
-            },
-            "suggest": {
-                "firebase/token-generator": "Token generator for firebase",
-                "ktamas77/firebase-php": "Keep your requests stored in cloud"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Asvae\\ApiTester\\ServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Asvae\\ApiTester\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Yauheni Prakopchyk",
-                    "email": "ontrew@gmail.com"
-                }
-            ],
-            "description": "Api tester for Laravel Framework",
-            "keywords": [
-                "api",
-                "debug",
-                "laravel"
-            ],
-            "time": "2018-07-06T12:40:29+00:00"
-        },
         {
             "name": "barryvdh/laravel-dompdf",
             "version": "v0.8.2",
@@ -454,7 +397,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "a18f9538247452ecaec75c56dff6413d6d5b6ca3"
+                "reference": "1e376c61d14b122002b7a5c0fcd14c43fc21f291"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -509,7 +452,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-17T06:14:19+00:00"
+            "time": "2018-07-17T07:17:45+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -723,7 +666,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "1c6e5c7ed9787bf962e8aa200ab51aec2ae9ba22"
+                "reference": "fd255bf972a45afa21e75c011d5c721565ac34d5"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -756,7 +699,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-17T07:06:48+00:00"
+            "time": "2018-07-17T07:19:59+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -1959,7 +1902,7 @@
                 {
                     "name": "Luís Otávio Cobucci Oblonczyk",
                     "email": "lcobucci@gmail.com",
-                    "role": "developer"
+                    "role": "Developer"
                 }
             ],
             "description": "A simple library to work with JSON Web Token and JSON Web Signature",
