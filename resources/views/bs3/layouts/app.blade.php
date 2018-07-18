@@ -111,7 +111,5 @@
 
 @endforeach
 
-
-
 @stack('script')
 </body>
