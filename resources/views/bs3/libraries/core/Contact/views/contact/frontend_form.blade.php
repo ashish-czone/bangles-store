@@ -83,47 +83,8 @@
                                     </div>
 
                                     <div class="right-block contact-content col-md-12">
-                                        <h6 class="sb-title"><i class="fa fa-home"></i> Contact Information</h6>
-                                        <div class="row">
-                                            <ul class="right-content col-md-12">
-                                                <li class="title">
-                                                    <h6>Office Address</h6>
-                                                </li>
-                                                <li class="address">
-                                                    <p>
-                                                        249 Ung Van Khiem Street, Binh Thanh Dist, HCM city
-                                                    </p>
-                                                </li>
-                                                <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
-                                            </ul>
-                                            <ul class="right-content col-md-12">
-                                                <li class="title">
-                                                    <h6>Office Address</h6>
-                                                </li>
-                                                <li class="address">
-                                                    <p>
-                                                        249 Ung Van Khiem Street, Binh Thanh Dist, HCM city
-                                                    </p>
-                                                </li>
-                                                <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
-                                            </ul>
-                                        </div>
-                                        <div class="row">
-                                            <ul class="right-content col-md-12">
-                                                <li class="title">
-                                                    <h6>Office Address</h6>
-                                                </li>
-                                                <li class="address">
-                                                    <p>
-                                                        249 Ung Van Khiem Street, Binh Thanh Dist, HCM city
-                                                    </p>
-                                                </li>
-                                                <li class="phone">+84 0123456xxx</li>
-                                                <li class="email"><i class="fa fa-envelope"></i><a href="#">support@designshopify.com</a></li>
-                                            </ul>
-                                        </div>
+
+                                        {!! \Czone\Theme\Themes\ThemeHelper::themePosition('contact_us_address') !!}
 
                                         <ul class="right-content">
                                             <li class="title">
