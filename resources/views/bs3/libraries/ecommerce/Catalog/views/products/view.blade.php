@@ -39,8 +39,9 @@
                                                 <div id="gallery_main" class="product-image-thumb thumbs full_width ">
 
                                                     <ul class="slide-product-image">
+                                                        @php $item = $product->variant?$product->variant:$product @endphp
 
-                                                        @foreach($product->images as $index => $img)
+                                                        @foreach($item->images as $index => $img)
                                                             @if($img)
                                                             <li class="image">
                                                                 <a href="{{$img->file}}" class="cloud-zoom-gallery {{($index == 0)?'active':''}}">
@@ -55,13 +56,13 @@
 
 
                                             <div class="image featured col-smd-18 col-sm-18 fadeInUp not-animated" data-animate="fadeInUp">
-                                                <img id="big-image" :src="product.image?product.image.file_thumbnails['LARGE']:defaultThumbImage" :data-zoom-image="product.image?product.image.file:defaultZoomImage" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
+                                                <img id="big-image" :src="product.image?product.image.file_thumbnails['LARGE']:defaultThumbImage" :data-zoom-image="product.image?product.image.file:defaultZoomImage" alt="{{$item->image && $item->image->alt?$item->image->alt:$product->title}}">
                                             </div>
 
 
                                             <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width col-xs-24">
                                                 <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
-                                                    @foreach($product->images as $index => $img)
+                                                    @foreach($item->images as $index => $img)
                                                         @if(!$img)
                                                             @continue
                                                         @endif
