@@ -12,7 +12,7 @@
                             <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
                             <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
                                 <option value="">Select {{$attr->title}}</option>
-                                @foreach($attr->attributeValues as $index => $attributeValue)
+                                @foreach($attr->attributeValues->sortBy('title') as $index => $attributeValue)
                                     @php
                                         $defaultAttributeValue = $product->variant->attributeValues->where('attribute_id', $attr->id)->first();
                                     //dd($defaultAttributeValue);
