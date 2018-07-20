@@ -1,9 +1,10 @@
+@php $item = $product->variant?$product->variant:$product @endphp
 <ul class="row-container list-unstyled clearfix">
     <li class="row-left">
         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
-            <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
+            <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->image?$item->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$item->image && $item->image->alt?$item->image->alt:$item->title}}">
             <span class="sale_banner">
-                @if($product->compare_at_price)
+                @if($item->compare_at_price)
 				    <span class="sale_text">Sale</span>
                 @endif
 			</span>
@@ -23,7 +24,7 @@
         </div>
         <div class="product-content-right">
             <div class="product-price">
-                <span class="price_sale">{!! $product->formatted_price !!}</span>
+                <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price) }}</span>
                 @if($product->compare_at_price)
                     <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->compare_at_price) }}</del>
                 @endif

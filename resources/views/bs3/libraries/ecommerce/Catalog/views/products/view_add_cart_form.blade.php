@@ -55,8 +55,8 @@
                 product: @json($product->variant?$product->variant:$product),
                 variants: @json(count($product->variants) > 0?$product->variants:[]),
                 quantity:1,
-                defaultThumbImage: '{{$product->image?$product->image->file_thumbnails['LARGE']:\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}',
-                defaultZoomImage: '{{$product->image?$product->image->file:\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}'
+                defaultThumbImage:'{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}',
+                defaultZoomImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}'
             },
 
             methods:{
@@ -71,7 +71,7 @@
                     }));
 
                     var ez = jQuery('#big-image').data('elevateZoom');
-                    ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultImage , this.product.image?this.product.image.file:this.defaultImage);
+                    ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultZoomImage , this.product.image?this.product.image.file:this.defaultZoomImage);
                 }
             }
         });
