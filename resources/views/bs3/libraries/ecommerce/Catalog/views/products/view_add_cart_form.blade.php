@@ -48,6 +48,37 @@
 
 @push('script')
     <script>
+
+        function applyCarusoel() {
+            // below code is from theme provided js function to handle slider
+            /* Handle Moreview in Quickview */
+            var gallerySelector = '#gallery_main_qs_{{$product->id}}';
+
+            if($(gallerySelector).length){
+                imagesLoaded(gallerySelector, function() {
+                    $(gallerySelector).owlCarousel({
+                        navigation : true,
+                        pagination: false,
+                        autoPlay: true,
+                        stopOnHover: true,
+                        items: 4,
+                        itemsDesktop : [1199,4],
+                        itemsDesktopSmall : [979,3],
+                        itemsTablet: [768,3],
+                        itemsTabletSmall: [540,2],
+                        itemsMobile : [360,1],
+                        scrollPerPage: true,
+                        navigationText: ['<span class="btooltip" title="Previous"></span>', '<span class="btooltip" title="Next"></span>'],
+                        afterInit: function(elem){
+                            if(touch == false){
+                                elem.find('.btooltip').tooltip();
+                            }
+                        }
+                    });
+                });
+            }
+        }
+
         var vm = new Vue({
             el: '#{{$id}}',
 
@@ -58,7 +89,9 @@
                 defaultThumbImage:'{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}',
                 defaultZoomImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}'
             },
-
+            mounted: function(){
+                applyCarusoel()
+            },
             methods:{
 
                 setVariantById(variantId){
@@ -71,7 +104,13 @@
                     }));
 
                     var ez = jQuery('#big-image').data('elevateZoom');
-                    ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultZoomImage , this.product.image?this.product.image.file:this.defaultZoomImage);
+                    if(ez)
+                    {
+                        ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultZoomImage , this.product.image?this.product.image.file:this.defaultZoomImage);
+
+                    }
+
+                    applyCarusoel()
                 }
             }
         });
