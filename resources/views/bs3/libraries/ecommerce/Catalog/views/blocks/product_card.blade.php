@@ -25,8 +25,8 @@
         <div class="product-content-right">
             <div class="product-price">
                 <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price) }}</span>
-                @if($product->compare_at_price)
-                    <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->compare_at_price) }}</del>
+                @if($item->compare_at_price)
+                    <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->compare_at_price) }}</del>
                 @endif
             </div>
         </div>
