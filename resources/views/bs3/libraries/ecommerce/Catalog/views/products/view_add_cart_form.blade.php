@@ -48,13 +48,41 @@
 
 @push('script')
     <script>
-
+ var owlCrausoel = null, bxSlider = null;
         function applyCarusoel() {
             // below code is from theme provided js function to handle slider
             /* Handle Moreview in Quickview */
+
+            if(bxSlider){
+                bxSlider.destroySlider();
+            }
+            if($('.full_width .slide-product-image').find('li').length){
+                bxSlider = $('.full_width .slide-product-image').bxSlider({
+                    mode: 'vertical',
+                    slideWidth: 100,
+                    minSlides: 4,
+                    nextText: '<i class="fa fa-chevron-down btooltip" title="down"></i>',
+                    prevText: '<i class="fa fa-chevron-up btooltip" title="up"></i>',
+                    hideControlOnEnd: true,
+                    infiniteLoop: false,
+                    pager: false,
+                    slideMargin: 0,
+                    adaptiveHeight:true
+                });
+            }
+
+
             var gallerySelector = '#gallery_main_qs_{{$product->id}}';
 
-            if($(gallerySelector).length){
+            if(owlCrausoel = $(gallerySelector).data('owlCarousel'))
+            {
+                owlCrausoel.destroy();
+                $(gallerySelector+' .owl-item').each(function(){
+                  this.remove()
+                })
+            }
+
+            if($(gallerySelector).find('.image-thumb').length){
                 imagesLoaded(gallerySelector, function() {
                     $(gallerySelector).owlCarousel({
                         navigation : true,
@@ -90,8 +118,12 @@
                 defaultZoomImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}'
             },
             mounted: function(){
-                applyCarusoel()
+                if(this.product.images)
+                {
+                    applyCarusoel()
+                }
             },
+
             methods:{
 
                 setVariantById(variantId){
@@ -110,7 +142,13 @@
 
                     }
 
-                    applyCarusoel()
+                    this.$nextTick(function () {
+                        if(this.product.images)
+                        {
+                            applyCarusoel()
+
+                        }
+                    })
                 }
             }
         });

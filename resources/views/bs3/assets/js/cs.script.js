@@ -399,18 +399,7 @@ function handleCarousel(){
 
     /* Handle product thumbs */
 
-    $('.full_width .slide-product-image').bxSlider({
-        mode: 'vertical',
-        slideWidth: 100,
-        minSlides: 4,
-        nextText: '<i class="fa fa-chevron-down btooltip" title="down"></i>',
-        prevText: '<i class="fa fa-chevron-up btooltip" title="up"></i>',
-        hideControlOnEnd: true,
-        infiniteLoop: false,
-        pager: false,
-        slideMargin: 0,
-        adaptiveHeight:true
-    });
+
 
     /* Handle gallery products mobile full*/
     if($(".mobile_full_width .slide-product-image").length){
@@ -786,6 +775,16 @@ function top_other(){
     $('.top-other').hide();
 }
 
+/* SwitchImage */
+function productThumbClickHandler(e, ele) {
+    var $this = $(ele);
+    var parent = $this.parents('.product-image');
+    e.preventDefault();
+    parent.find('.cloud-zoom-gallery').removeClass('active');
+    $this.addClass('active');
+    switchImage($this.find('img').attr('data-big-image'), $this.find('img').attr('data-zoom-image'), $('.featured img')[0]);
+}
+
 /* handle when window loaded */
 $(window).load(function() {
     if(touch == false){
@@ -833,15 +832,8 @@ jQuery(document).ready(function($) {
         }
     });
 
-    /* SwitchImage */
-    $('#product .thumbs a').on('click', function(e) {
-        var $this = $(this);
-        var parent = $this.parents('.product-image');
-        e.preventDefault();
-        parent.find('.cloud-zoom-gallery').removeClass('active');
-        $this.addClass('active');
-        switchImage($(this).find('img').attr('data-big-image'), $(this).find('img').attr('data-zoom-image'), $('.featured img')[0]);
-    });
+
+
 
     /* DETECT PLATFORM */
     handleDetectPlatform();

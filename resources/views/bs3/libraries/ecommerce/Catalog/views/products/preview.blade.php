@@ -6,9 +6,8 @@
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
                             <a class="main-image">
-                                <img class="img-zoom img-responsive image-fly" :src="product.image?product.image.file_thumbnails['LARGE']:'{{$product->image ? \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails['LARGE']) : \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL) }}'" :data-zoom-image="product.image?product.image.file_thumbnails['LARGE']:'{{$product->image ? \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image->file_thumbnails['LARGE']) : \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL) }}'"  alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}"/>
+                                <img class="img-zoom img-responsive image-fly" :src="product.image?product.image.file_thumbnails['LARGE']:defaultZoomImage" :data-zoom-image="product.image?product.image.file_thumbnails['LARGE']:defaultZoomImage"  :alt="product.image && product.image.alt?product.image.alt:product.title"/>
                             </a>
-
                             <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">
 
                                 <a v-for="(img, i) in product.images" onclick="return updateMainImage(this)" v-if="img" :href="img.file" :class="i==0 ? 'active image-thumb' : 'image-thumb'" :data-image="img.file_thumbnails.LARGE" :data-zoom-image="img.file" >

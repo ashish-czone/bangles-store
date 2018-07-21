@@ -40,7 +40,7 @@
 
                                                     <ul class="slide-product-image">
                                                         <li v-for="(img, i) in product.images" class="image">
-                                                            <a v-if="img" :href="img.file" :class="i==0 ?'active cloud-zoom-gallery' : 'cloud-zoom-gallery'">
+                                                            <a v-if="img" :href="img.file" :class="i==0 ?'active cloud-zoom-gallery' : 'cloud-zoom-gallery'" onclick="productThumbClickHandler(event, this);">
                                                                <img :data-big-image="img.file_thumbnails.LARGE" :data-zoom-image="img.file" :src="img.file_thumbnails.SMALL" :alt="img.alt?img.alt:product.title">
                                                             </a>
                                                         </li>
