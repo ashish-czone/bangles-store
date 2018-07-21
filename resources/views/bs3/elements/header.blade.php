@@ -201,7 +201,7 @@
                                                 <a class="cart-close" :href="deleteUrl+'/'+item.id" title="Remove This Item" onclick="return confirm('Are you sure you would like to remove this item from the shopping Bag?');"><i class="fa fa-times"></i></a>
                                                 <div class="col-md-8 cart-left">
                                                     <a class="cart-image" :href="item.cartable.product_url" :title="item.cartable.title" >
-                                                        <img :src="item.cartable.image && item.cartable.image.file_thumbnails['SMALL']" :alt="item.cartable.image && item.cartable.image.alt ? item.cartable.image.alt : item.cartable.title" />
+                                                        <img :src="item.cartable.image?item.cartable.image.file_thumbnails['SMALL']:defaultImage" :alt="item.cartable.image && item.cartable.image.alt ? item.cartable.image.alt : item.cartable.title" />
                                                     </a>
                                                 </div>
                                                 <div class="col-md-16 cart-right">
@@ -263,7 +263,8 @@
             el:'#cart-overlay',
             data:{
                 cart: {!! json_encode(app(\Czone\ECommerce\Cart\Controllers\CartController::class)->blockCart()) !!},
-                deleteUrl: "{{url('/cart/remove/')}}"
+                deleteUrl: "{{url('/cart/remove/')}}",
+                defaultImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}'
 
             },
             mounted: function () {
