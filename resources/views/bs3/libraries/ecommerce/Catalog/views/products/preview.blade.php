@@ -10,14 +10,11 @@
                             </a>
 
                             <div id="gallery_main_qs_{{$product->id}}" class="product-image-thumb">
-                                @foreach($product->images as $image)
-                                    @if(!$image)
-                                        @continue
-                                    @endif
-                                <a onclick="updateMainImage(this)" class="image-thumb active" data-image="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails['LARGE']:NULL)}}" data-zoom-image="{{$image->file}}">
-                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($image?$image->file_thumbnails['SMALL']:NULL)}}" alt="{{$image->alt?$image->alt:$product->title}}"/>
+
+                                <a v-for="(img, i) in product.images" onclick="return updateMainImage(this)" v-if="img" :href="img.file" :class="i==0 ? 'active image-thumb' : 'image-thumb'" :data-image="img.file_thumbnails.LARGE" :data-zoom-image="img.file" >
+                                    <img :src="img.file_thumbnails.SMALL" :alt="img.alt?img.alt:product.title">
                                 </a>
-                                @endforeach
+
                             </div>
                         </div>
                     </div>
@@ -95,41 +92,12 @@
                 <script>
                     function updateMainImage(ele)
                     {
-                        var image = $(ele).data('image')
+                        var image = $(ele).attr('data-image')
                         $('.main-image img').attr('src', image)
-
-                        //console.log(ele)
+                        return false;
                     }
+                    
                     $( document ).ajaxStop(function() {
-
-
-// below code is from theme provided js function to handle slider
-                        /* Handle Moreview in Quickview */
-                        var gallerySelector = '#gallery_main_qs_{{$product->id}}';
-
-                        if($(gallerySelector).length){
-                            imagesLoaded(gallerySelector, function() {
-                                $(gallerySelector).owlCarousel({
-                                    navigation : true,
-                                    pagination: false,
-                                    autoPlay: true,
-                                    stopOnHover: true,
-                                    items: 4,
-                                    itemsDesktop : [1199,4],
-                                    itemsDesktopSmall : [979,3],
-                                    itemsTablet: [768,3],
-                                    itemsTabletSmall: [540,2],
-                                    itemsMobile : [360,1],
-                                    scrollPerPage: true,
-                                    navigationText: ['<span class="btooltip" title="Previous"></span>', '<span class="btooltip" title="Next"></span>'],
-                                    afterInit: function(elem){
-                                        if(touch == false){
-                                            elem.find('.btooltip').tooltip();
-                                        }
-                                    }
-                                });
-                            });
-                        }
 
                         handleQuantity()
                     })
