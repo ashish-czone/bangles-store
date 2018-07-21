@@ -1,75 +1,77 @@
+<div>
+    <div id="variant-options">
+        @foreach($product->attrs as $attr)
+            <div class="swatch color clearfix" data-option-index="{{$attr->id}}">
+                <div class="header">
+                    {{$attr->title}}
+                </div>
 
+                <div data-identifier="variant-option" class="item-attributes">
+                    <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
+                    <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
+                        <option value="">Select {{$attr->title}}</option>
+                        @foreach($attr->attributeValues->sortBy('title') as $index => $attributeValue)
+                            @php
+                                $defaultAttributeValue = $product->variant->attributeValues->where('attribute_id', $attr->id)->first();
+                            //dd($defaultAttributeValue);
+                            @endphp
+                            <option
+                                    @if($defaultAttributeValue->id == $attributeValue->id)
+                                    selected="selected"
+                                    @endif
+                                    value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
 
-        <div>
-            <div id="variant-options">
-                @foreach($product->attrs as $attr)
-                    <div class="swatch color clearfix" data-option-index="{{$attr->id}}">
-                        <div class="header">
-                            {{$attr->title}}
+                        @endforeach
+                    </select>
+                    @if(strtolower($attr->title)=='size')
+                        <div id="tabs_detail" style="float: none; text-align: center;margin: 0;">
+                            <a style="text-decoration: underline" class="fancybox" href="#pop-three" >Size Charts</a>
+                            <div id="pop-three" style="display: none;">
+                                <img src="{{asset(theme_url('images/demo_870x580.jpg'))}}" alt="">
+                            </div>
                         </div>
-
-                        <div data-identifier="variant-option" class="item-attributes">
-                            <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
-                            <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
-                                <option value="">Select {{$attr->title}}</option>
-                                @foreach($attr->attributeValues->sortBy('title') as $index => $attributeValue)
-                                    @php
-                                        $defaultAttributeValue = $product->variant->attributeValues->where('attribute_id', $attr->id)->first();
-                                    //dd($defaultAttributeValue);
-                                    @endphp
-                                    <option
-                                            @if($defaultAttributeValue->id == $attributeValue->id)
-                                                    selected="selected"
-                                            @endif
-                                            value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
-
-                                @endforeach
-                            </select>
-                            @if(strtolower($attr->title)=='size')
-                                <div id="tabs_detail" style="float: none; text-align: center;margin: 0;">
-                                    <a style="text-decoration: underline" class="fancybox" href="#pop-three" >Size Charts</a>
-                                    <div id="pop-three" style="display: none;">
-                                        <img src="{{asset(theme_url('images/demo_870x580.jpg'))}}" alt="">
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-
-
-
-                    </div>
-                @endforeach
+                    @endif
+                </div>
             </div>
-
-
-        </div>
+        @endforeach
+    </div>
+</div>
 
 
 
 @push('script')
     <script>
- var owlCrausoel = null, bxSlider = null;
+
+@if($context == 'view')
+ var bxSlider = null;
+ function applyBxSlider() {
+     if(bxSlider){
+         bxSlider.destroySlider();
+     }
+     if($('.full_width .slide-product-image').find('li').length){
+         bxSlider = $('.full_width .slide-product-image').bxSlider({
+             mode: 'vertical',
+             slideWidth: 100,
+             minSlides: 4,
+             nextText: '<i class="fa fa-chevron-down btooltip" title="down"></i>',
+             prevText: '<i class="fa fa-chevron-up btooltip" title="up"></i>',
+             hideControlOnEnd: true,
+             infiniteLoop: false,
+             pager: false,
+             slideMargin: 0,
+             adaptiveHeight:true
+         });
+     }
+ }
+
+ @endif
+
+ var owlCrausoel = null;
         function applyCarusoel() {
             // below code is from theme provided js function to handle slider
             /* Handle Moreview in Quickview */
 
-            if(bxSlider){
-                bxSlider.destroySlider();
-            }
-            if($('.full_width .slide-product-image').find('li').length){
-                bxSlider = $('.full_width .slide-product-image').bxSlider({
-                    mode: 'vertical',
-                    slideWidth: 100,
-                    minSlides: 4,
-                    nextText: '<i class="fa fa-chevron-down btooltip" title="down"></i>',
-                    prevText: '<i class="fa fa-chevron-up btooltip" title="up"></i>',
-                    hideControlOnEnd: true,
-                    infiniteLoop: false,
-                    pager: false,
-                    slideMargin: 0,
-                    adaptiveHeight:true
-                });
-            }
+
 
 
             var gallerySelector = '#gallery_main_qs_{{$product->id}}';
@@ -121,6 +123,10 @@
                 if(this.product.images)
                 {
                     applyCarusoel()
+                    if($(this.$el).find('#big-image').length){
+                        applyBxSlider();
+                    }
+
                 }
             },
 
@@ -135,24 +141,32 @@
                         return variant.id === variantId;
                     }));
 
-                    var ez = jQuery('#big-image').data('elevateZoom');
-                    if(ez)
-                    {
-                        ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultZoomImage , this.product.image?this.product.image.file:this.defaultZoomImage);
+                    if($(this.$el).find('#big-image').length){
+                        var ez = jQuery('#big-image').data('elevateZoom');
+                        if(ez)
+                        {
+                            ez.swaptheimage(this.product.image?this.product.image.file_thumbnails['LARGE']:this.defaultZoomImage , this.product.image?this.product.image.file:this.defaultZoomImage);
 
+                        }
                     }
+
 
                     this.$nextTick(function () {
                         if(this.product.images)
                         {
                             applyCarusoel()
+                            if($(this.$el).find('#big-image').length) {
+                                applyBxSlider();
+                            }
 
                         }
                     })
                 }
             }
-        });
+        })
+        $('#{{$id}}').data('vm', vm);
 
+        //console.log($('#{{$id}}').data('vm'));
         var useSelect = true;
         if(useSelect){
             var selector = 'option:selected[value!=""]';
@@ -160,11 +174,13 @@
             var selector = 'input[type=radio]:checked';
         }
 
-        function updateQty(value){
-            vm.quantity =  parseFloat(value)
+        function updateQty(ele){
+            var vm = $(ele).closest('.vue-instance').data('vm');
+            vm.quantity =  parseFloat($(ele).val())
         }
 
-        function validate() {
+        function validate(vm) {
+
             let passed = true;
             $.each($("*[data-identifier=variant-option]"), function () {
 
@@ -190,8 +206,9 @@
         function addToCart(evt, ele, url) {
             $('#add-to-cart-success').addClass('hidden');
             $('#add-to-cart-failed').addClass('hidden');
+            var vm = $(ele).closest('.vue-instance').data('vm');
             //Check validation
-            if(validate()){
+            if(validate(vm)){
                 $(ele).find('fa-spinner').removeClass('hidden');
                 $.post(url, $(ele).closest('form').serialize(), function (data) {
                     $(ele).find('fa-spinner').addClass('hidden');
@@ -209,9 +226,10 @@
         }
 
         function updateVariant(element) {
+            var vm = $(element).closest('.vue-instance').data('vm');
             $(element).closest('[data-identifier="variant-option"]').find('[data-id="error-message"]').hide();
             let attrCount = {{count($product->attrs)}};
-            let checkedAttrs = $(selector);
+            let checkedAttrs = $(element).closest('form').find(selector);
             if(checkedAttrs.length === attrCount){
                 let variants = _.reduce(checkedAttrs, function (variants, ele) {
                     if(!variants){

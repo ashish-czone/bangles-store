@@ -778,7 +778,7 @@ function top_other(){
 /* SwitchImage */
 function productThumbClickHandler(e, ele) {
     var $this = $(ele);
-    var parent = $this.parents('.product-image');
+    var parent = $this.closest('.product-image');
     e.preventDefault();
     parent.find('.cloud-zoom-gallery').removeClass('active');
     $this.addClass('active');

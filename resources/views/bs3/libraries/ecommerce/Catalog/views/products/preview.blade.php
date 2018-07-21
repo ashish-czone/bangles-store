@@ -2,7 +2,7 @@
 @section('content')
 <div class="quick-shop-modal-bg" style="display: none;">
                 </div>
-                <div class="row" id="product-overview-modal-{{$product->id}}">
+                <div class="row vue-instance" id="productoverviewmodal{{$product->id}}">
                     <div class="col-md-12 product-image">
                         <div id="quick-shop-image" class="product-image-wrapper">
                             <a class="main-image">
@@ -70,7 +70,7 @@
 
                                         <input type="hidden" name="product_id" :value="product.id">
 
-                                            @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product-overview-modal-'.$product->id])
+                                            @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'productoverviewmodal'.$product->id, 'context' => 'preview'])
                                             @endcomponent
 
                                     </div>
@@ -92,7 +92,7 @@
                     function updateMainImage(ele)
                     {
                         var image = $(ele).attr('data-image')
-                        $('.main-image img').attr('src', image)
+                        $(ele).closest('.vue-instance').find('.main-image img').attr('src', image)
                         return false;
                     }
                     

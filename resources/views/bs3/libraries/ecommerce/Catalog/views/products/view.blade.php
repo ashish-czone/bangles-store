@@ -29,7 +29,7 @@
                             <div id="col-main" class="product-page col-xs-24 col-sm-24 ">
                                 <div itemscope="" itemtype="http://schema.org/Product">
                                     <meta itemprop="url" content="/#">
-                                    <div id="product" class="content clearfix">
+                                    <div id="product" class="content clearfix vue-instance">
                                         <h1 id="page-title" class="text-center">
                                             <span itemprop="name">{{$product->title}}</span>
                                         </h1>
@@ -86,12 +86,12 @@
                                                             @endif
 
                                                             <input type="hidden" name="product_id" :value="product.id">
-                                                            @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product'])
+                                                            @component('catalog::products.view_add_cart_form', ['product' => $product, 'id' => 'product', 'context' => 'view'])
                                                             @endcomponent
                                                             <div class="quantity-wrapper clearfix">
                                                                 <label class="wrapper-title">Quantity</label>
                                                                 <div class="wrapper">
-                                                                    <input id="quantity" value="1" name="quantity" onchange="updateQty(this.value)" maxlength="5" size="5" class="item-quantity" type="text" />
+                                                                    <input id="quantity" value="1" name="quantity" onchange="updateQty(this)" maxlength="5" size="5" class="item-quantity" type="text" />
                                                                     <span class="qty-group">
 																		<span class="qty-wrapper">
 																		<span data-original-title="Increase" class="qty-up btooltip" data-toggle="tooltip" data-placement="top" title="" data-src="#quantity">

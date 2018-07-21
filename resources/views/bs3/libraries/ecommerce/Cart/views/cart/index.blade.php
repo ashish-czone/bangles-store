@@ -89,7 +89,7 @@
                                                         {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
                                                     </td>
                                                     <td class="action">
-                                                        <button type="button" onclick="window.location='{{route('cart.remove', $item->id)}}'"><i class="fa fa-times"></i>Remove</button>
+                                                        <a class="cart-close btn btn-default" href="{{route('cart.remove', $item->id)}}" title="Remove This Item" onclick="return confirm('Are you sure you would like to remove this item from the shopping Bag?');"><i class="fa fa-times"></i></a>
                                                     </td>
                                                 </tr>
                                                     @endforeach

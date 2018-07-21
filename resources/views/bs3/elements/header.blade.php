@@ -206,7 +206,7 @@
                                                 </div>
                                                 <div class="col-md-16 cart-right">
                                                     <div class="cart-title">
-                                                        <a :href="item.cartable.product_url">@{{ item.cartable.title }}</a>
+                                                        <a :href="item.cartable.product_url">@{{ item.cartable.product?item.cartable.product.title:item.cartable.title }}</a>
                                                     </div>
                                                     <div class="cart-price">
                                                         {{config('catalog.currency_symbol')}} @{{ item.cartable.price }}<span class="x"> x </span>@{{ item.quantity }}
