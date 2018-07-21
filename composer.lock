@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1877247d37514e0f50044e52b3c43826",
+    "content-hash": "a6bb9291a4f250e0b49d9428b82a9b7e",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -2909,6 +2909,61 @@
                 "uuid"
             ],
             "time": "2018-01-20T00:28:24+00:00"
+        },
+        {
+            "name": "roumen/sitemap",
+            "version": "v2.7.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravelium/laravel-sitemap.git",
+                "reference": "977dda2ff52843e8162a11e5760d04372d0b04f8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravelium/laravel-sitemap/zipball/977dda2ff52843e8162a11e5760d04372d0b04f8",
+                "reference": "977dda2ff52843e8162a11e5760d04372d0b04f8",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "5.5.*",
+                "php": ">=7.0.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "5.4.*"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Roumen\\Sitemap\\SitemapServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-0": {
+                    "Roumen\\Sitemap": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Roumen Damianoff",
+                    "email": "roumen@crimsson.com",
+                    "homepage": "https://damianoff.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A not so simple sitemap generator for Laravel.",
+            "homepage": "https://damianoff.com/en/projects/laravel-sitemap",
+            "keywords": [
+                "Sitemap",
+                "generator",
+                "laravel"
+            ],
+            "time": "2017-09-07T16:19:37+00:00"
         },
         {
             "name": "sabberworm/php-css-parser",
@@ -5864,13 +5919,13 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "czone-tech-packages/hr": 20,
+        "czone-tech-packages/api-explorer": 20,
         "czone-tech-packages/axis-gateway": 20,
         "czone-tech-packages/cms": 20,
         "czone-tech-packages/core": 20,
         "czone-tech-packages/ecommerce": 20,
         "czone-tech-packages/paytm-gateway": 20,
-        "czone-tech-packages/theme": 20,
-        "czone-tech-packages/api-explorer": 20
+        "czone-tech-packages/theme": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

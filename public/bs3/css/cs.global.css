@@ -77,8 +77,7 @@ address .email{color:#505050;font-size:12px;font-family:'Lato', sans-serif;font-
 .address_table .edit_address ul.customer_address_table{margin-left:0;margin-right:0;}
 #address_tables{margin-top:20px;}
 .contact_us i.fa{font-size:14px;margin-right:5px;}
-blockquote{font-style:italic;background:#ffffff url(//cdn.shopify.com/s/files/1/0908/7252/t/2/assets/quote.png?664435031589137957) no-repeat scroll 0 20px;border:none;padding:20px 30px 0px 40px;margin-bottom: 10px;}
-
+blockquote{font-style:italic;background:#ffffff url(//cdn.shopify.com/s/files/1/0908/7252/t/2/assets/quote.png?664435031589137957) no-repeat scroll 0 20px;border:none;padding:20px 10px 0px 22px;margin-bottom: 10px;}
 blockquote p{font-weight:600;margin-bottom:15px;line-height:1.3em;font-size:1em;}
 .action_edit, .action_delete{position:relative;display:inline-block;*display:inline;zoom:1;vertical-align:top;position:relative;padding-left:25px;}
 .action_edit{margin-right:6px;}
