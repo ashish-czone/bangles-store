@@ -17,6 +17,7 @@
     <title>{{config('app.name')}} - @yield('title')</title>
 
     <!-- Google Analytics -->
+    @if(config('google.analytics_key'))
     <script>
         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
                     (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -26,6 +27,7 @@
         ga('create', '{{config('google.analytics_key')}}', 'auto');
         ga('send', 'pageview');
     </script>
+    @endif
     <!-- End Google Analytics -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
