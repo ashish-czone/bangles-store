@@ -76,7 +76,7 @@
                             </tr>
                         <tr>
                             <td colspan="4">Total</td>
-                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$totalTax)}}</td>
+                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}}</td>
                         </tr>
 
                             <tr>
