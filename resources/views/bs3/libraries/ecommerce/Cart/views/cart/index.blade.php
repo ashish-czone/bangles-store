@@ -65,12 +65,12 @@
                                                         <ul class="list-inline">
                                                             <li class="image">
                                                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
+                                                                    <img width="{{config('products.thumbnails.SMALL.width')?config('products.thumbnails.SMALL.width'):100}}" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
                                                                 </a>
                                                             </li>
                                                             <li class="link">
                                                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                                                    <span class="title-5">{{$product->title}}</span>
+                                                                    <span class="title-5">{{$product->product->title}}</span>
                                                                 </a>
                                                                 <br>
                                                                 <span class="variant_title">SKU: {{$product->sku}}</span>
