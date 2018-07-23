@@ -54,7 +54,7 @@
                                                         <ul class="list-inline">
                                                             <li class="image">
                                                                 <a class="image text-left" href="{{route('product.view', $watch->watchable->slug)}}">
-                                                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($watch->watchable->image?$watch->watchable->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$watch->watchable->title}}">
+                                                                    <img width="{{config('products.thumbnails.SMALL.width')?config('products.thumbnails.SMALL.width'):100}}"  src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($watch->watchable->image?$watch->watchable->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$watch->watchable->title}}">
                                                                 </a>
                                                             </li>
                                                             <li class="link">
