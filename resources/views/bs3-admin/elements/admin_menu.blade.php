@@ -1,5 +1,5 @@
 {{-- not in use, instead sidemenu is getting used--}}
-{!! Auth::check()?\Czone\Theme\Menus\Menus::render():'' !!}
+{!! Auth::check()?\Czone\Theme\Menus\Menus::build():NULL !!}
 <?php
 
 

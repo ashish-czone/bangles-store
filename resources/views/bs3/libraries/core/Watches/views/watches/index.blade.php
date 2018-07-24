@@ -3,6 +3,54 @@
     My Wishlist
 @endsection
 @section('content')
+
+    <div class="right-block contact-content col-md-12">
+        <h6 class="sb-title"><i class="fa fa-home"></i> Contact Information</h6>
+        <div class="row">
+            <ul class="right-content col-md-12">
+                <li class="title">
+                    <h6>Head Office</h6>
+                </li>
+                <li class="address">
+                    <p>
+                        5006, Rui Mandi, Sadar Bazaar, Delhi- 110006
+                    </p>
+                </li>
+                <li class="phone">+91-9891062949</li>
+                <li class="email"><i class="fa fa-envelope"></i><a href="mailto:info@tajmahalbangle.com">info@tajmahalbangle.com</a></li>
+            </ul>
+            <ul class="right-content col-md-12">
+                <li class="title">
+                    <h6>Administration Office</h6>
+                </li>
+                <li class="address">
+                    <p>
+                        13, Engineer's Enclave, Ground Floor, Road No. 44, Pitam Pura, New Delhi- 110034
+                    </p>
+                </li>
+                <li class="phone">+91-9891062949</li>
+                <li class="email"><i class="fa fa-envelope"></i><a href="mailto:info@tajmahalbangle.com">info@tajmahalbangle.com</a></li>
+            </ul>
+        </div>
+        <div class="row">
+            <ul class="right-content col-md-12">
+                <li class="title">
+                    <h6>Manufacturing Office</h6>
+                </li>
+                <li class="address">
+                    <p>
+                        Plot No. 90, Pocket- I, Sec- 2, (DSIIDC) Bawana Industrial Area, New Delhi- 110039
+                    </p>
+                </li>
+                <li class="phone">+91-9891062949</li>
+                <li class="email"><i class="fa fa-envelope"></i><a href="mailto:info@tajmahalbangle.com">info@tajmahalbangle.com</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+
+
 <div id="content-wrapper-parent">
     <div id="content-wrapper">
         <!-- Content -->
