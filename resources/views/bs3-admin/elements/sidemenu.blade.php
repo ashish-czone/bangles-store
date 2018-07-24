@@ -1,1 +1,1 @@
-{!! Auth::check()?\Czone\Theme\Menus\Menus::render():'' !!}
+{!! Auth::check()?\Czone\Theme\Menus\Menus::build():NULL !!}
