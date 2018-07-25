@@ -72,6 +72,7 @@
         "czone-tech-packages/theme": "dev-1.0-dev",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
+        "laravel/passport": "~4.0",
         "laravel/tinker": "^1.0",
         "roumen/sitemap": "2.7.*"
     },
