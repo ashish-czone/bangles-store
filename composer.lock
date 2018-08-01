@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99390bdba3e495118aea8dab1347bb91",
+    "content-hash": "1b8523a46b6574469104f9cae476e9dd",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -181,52 +181,6 @@
                 "zikula"
             ],
             "time": "2017-12-29T09:13:20+00:00"
-        },
-        {
-            "name": "czone-tech-packages/HR",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "git@gitlab.com:czone-tech-packages/HR.git",
-                "reference": "79021a3a605cea37dbc923785db42ec0454f3e7f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2FHR/repository/archive.zip?sha=79021a3a605cea37dbc923785db42ec0454f3e7f",
-                "reference": "79021a3a605cea37dbc923785db42ec0454f3e7f",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.0"
-            },
-            "type": "laravel-library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Czone\\HR\\HRServiceProvider"
-                    ]
-                },
-                "branch-alias": {
-                    "dev-master": "1.0-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Czone\\HR\\": ""
-                }
-            },
-            "license": [
-                "proprietary"
-            ],
-            "authors": [
-                {
-                    "name": "Ashish Goel",
-                    "email": "ashish@czonetechnologies.com"
-                }
-            ],
-            "description": "Package",
-            "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-07T13:43:17+00:00"
         },
         {
             "name": "czone-tech-packages/api-explorer",
@@ -6366,7 +6320,6 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "czone-tech-packages/hr": 20,
         "czone-tech-packages/api-explorer": 20,
         "czone-tech-packages/axis-gateway": 20,
         "czone-tech-packages/cms": 20,
