@@ -99,7 +99,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="contact_map_wrapper">
+                            <div id="contact_map_wrapper" style="display: none">
                                 <div id="contact_map" class="map"></div>
                             </div>
                         </div>
@@ -113,7 +113,7 @@
 <script type="text/javascript" src="http://maps.google.com/maps/api/js?{{config('google.map_api_key')?'key='.config('google.map_api_key'):NULL}}&sensor=true"></script>
 <script type="application/javascript" src="{{asset(theme_url('js/jquery.gmap.min.js'))}}"></script>
 <script>
-    if(jQuery().gMap){
+    /*if(jQuery().gMap){
         if($('#contact_map').length){
             $('#contact_map').gMap({
                 zoom: 17,
@@ -127,6 +127,6 @@
                 ]
             });
         }
-    }
+    }*/
 </script>
 @endpush
