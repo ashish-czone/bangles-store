@@ -22,9 +22,11 @@
             <tbody>
 
             @php
-                $sessionData = \Session::get($cart->token);
-                if($sessionData && isset($sessionData['shippingAddress']))
-                $totalTax = \Czone\Tax\TaxHelper::calculateTax($cart, $sessionData['shippingAddress']);
+                $sessionData = Session::get(Request::route('key'));
+
+
+                $totalTax = 0.0;
+
             @endphp
             @foreach($cart->cartItems as $item)
                 @php
@@ -51,7 +53,7 @@
                             </li>
                             <li class="link">
                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                    <span class="title-5">{{$product->title}}</span>
+                                    <span class="title-5">{{$product->product->title}}</span>
                                 </a>
                                 <br>
                                 <span class="variant_title">SKU: {{$product->sku}}</span>
@@ -81,12 +83,17 @@
 
             <tr class="bottom-summary">
                 <td colspan="2">
-                    <p>Taxes:</p>
+                    <div id="taxesName">
+                        <p>Taxes:</p>
+                    </div>
                     <p>Total:</p>
                     <p>Total Amount:</p>
                 </td>
                 <td data-title="Total" colspan="2">
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
+                    <div id="taxesValues">
+                        <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
+                    </div>
+
                     <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}</p>
                     <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount + $totalTax)}} (including tax)</p>
                 </td>
