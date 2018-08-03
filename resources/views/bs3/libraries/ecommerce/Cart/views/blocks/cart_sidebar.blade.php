@@ -20,12 +20,17 @@
 
         @if($cart)
             <tbody>
-            @php $totalTax = 0.0; @endphp
+
+            @php
+                $sessionData = \Session::get($cart->token);
+                if($sessionData && isset($sessionData['shippingAddress']))
+                $totalTax = \Czone\Tax\TaxHelper::calculateTax($cart, $sessionData['shippingAddress']);
+            @endphp
             @foreach($cart->cartItems as $item)
                 @php
                     $product = $item->cartable;
 
-                    $tax = 0.0;
+                    /*$tax = 0.0;
                          if($product->taxClass && !$product->taxClass->taxRules->isEmpty())
                          {
                              foreach($product->taxClass->taxRules as $rule)
@@ -33,7 +38,7 @@
                                 $tax += calculateTax($product->price, $item->quantity, $rule->rate);
                              }
                          }
-                     $totalTax += $tax;
+                     $totalTax += $tax;*/
                         // shows total tax with total amount
                 @endphp
                 <tr class="item donec-condime-fermentum">
@@ -68,6 +73,11 @@
             @endforeach
             </tbody>
             <tfoot>
+            <tr>
+                <td colspan="4">
+                    <p class="text-info">Tax will be shown, after shipping info is submitted.</p>
+                </td>
+            </tr>
 
             <tr class="bottom-summary">
                 <td colspan="2">
