@@ -22,11 +22,7 @@
             <tbody>
 
             @php
-                $sessionData = Session::get(Request::route('key'));
-
-
-                $totalTax = 0.0;
-
+                //$sessionData = Session::get(Request::route('key'));
             @endphp
             @foreach($cart->cartItems as $item)
                 @php
@@ -84,18 +80,18 @@
             <tr class="bottom-summary">
                 <td colspan="2">
                     <div id="taxesName">
-                        <p>Taxes:</p>
+
                     </div>
                     <p>Total:</p>
                     <p>Total Amount:</p>
                 </td>
                 <td data-title="Total" colspan="2">
                     <div id="taxesValues">
-                        <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</p>
+
                     </div>
 
                     <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}</p>
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount + $totalTax)}} (including tax)</p>
+                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}} (including tax)</p>
                 </td>
             </tr>
 
