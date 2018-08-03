@@ -58,6 +58,10 @@
         "10": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/api-explorer.git"
+        },
+        "11": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/comments.git"
         }
     },
     "require": {
@@ -66,6 +70,7 @@
         "czone-tech-packages/axis-gateway": "dev-1.0-dev",
         "czone-tech-packages/cms": "dev-1.0-dev",
         "czone-tech-packages/core": "dev-1.0-dev",
+        "czone-tech-packages/comments": "dev-1.0-dev",
         "czone-tech-packages/ecommerce": "dev-1.0-dev",
         "czone-tech-packages/paytm-gateway": "dev-1.0-dev",
         "czone-tech-packages/theme": "dev-1.0-dev",
