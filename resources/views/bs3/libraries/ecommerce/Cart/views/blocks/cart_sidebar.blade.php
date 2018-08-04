@@ -75,7 +75,7 @@
                     <p v-if="cart.totalTax">Total Amount:</p>
                 </td>
                 <td data-title="Total" colspan="3">
-                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax }}</p>
+                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax.toFixed(2) }}</p>
                     <p>{{config('catalog.currency_symbol')}} @{{ cart.amount}}  (excluding tax)</p>
                     <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
                 </td>
