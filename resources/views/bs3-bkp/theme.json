@@ -1,7 +1,0 @@
-{
-    "name": "bs3-bkp",
-    "extends": "",
-    "asset-path": "bs3-bkp",
-    "positions": ["content"],
-    "area": "frontend"
-}
