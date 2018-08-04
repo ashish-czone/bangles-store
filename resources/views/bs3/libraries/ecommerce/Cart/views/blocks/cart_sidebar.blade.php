@@ -64,7 +64,7 @@
         <tfoot>
             <tr>
                 <td colspan="6">
-                    <p class="text-info">Tax will be shown, after shipping info is submitted.</p>
+                    <p class="text-info">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
                 </td>
             </tr>
 
