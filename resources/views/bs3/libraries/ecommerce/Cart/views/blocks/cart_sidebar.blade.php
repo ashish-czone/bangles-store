@@ -1,6 +1,6 @@
 <div id="cartform">
     {{--<div>Cart</div>--}}
-    <table class="cart-items haft-border">
+    <table class="cart-items haft-border" v-if="cart">
         <thead>
         <tr class="top-labels">
             <th>
@@ -12,16 +12,14 @@
             <th>
                 Quantity
             </th>
-            <th>Tax Rate</th>
-            <th>Tax Type</th>
+            <th>Tax </th>
             <th>Tax Amount</th>
             <th>
                 Sub Total
             </th>
         </tr>
         </thead>
-
-            <tbody v-if="cart">
+        <tbody>
 
                 <tr v-for="(item, index) in cart.cartItems" class="item donec-condime-fermentum">
                     <td class="title text-left" data-title="Item">
@@ -48,43 +46,42 @@
                     <td data-title="Quantity">
                         @{{item.quantity}}
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>
+                        <span v-if="item.taxes" v-for="(tax,index) in item.taxes">
+                            @{{ index }}
+                        </span>
+                    </td>
+                    <td>
+                        <span v-if="item.taxes" v-for="(tax,index) in item.taxes">
+                            @{{ tax }}
+                        </span>
+                    </td>
                     <td class="total title-1" data-title="Total">
-                       {{config('catalog.currency_symbol')}} @{{item.cartable.price*item.quantity}}
+                       {{config('catalog.currency_symbol')}} @{{item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity}}
                     </td>
                 </tr>
             </tbody>
-            <tfoot>
+        <tfoot>
             <tr>
-                <td colspan="4">
+                <td colspan="6">
                     <p class="text-info">Tax will be shown, after shipping info is submitted.</p>
                 </td>
             </tr>
 
             <tr class="bottom-summary">
-                <td colspan="2">
-                    <div id="taxesName">
-
-                    </div>
+                <td colspan="3">
+                    <p v-if="cart.totalTax">Total Tax: </p>
                     <p>Total:</p>
-                    <p>Total Amount:</p>
+                    <p v-if="cart.totalTax">Total Amount:</p>
                 </td>
-                <td data-title="Total" colspan="2">
-                    <div id="taxesValues">
-
-                    </div>
-
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}</p>
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}} (including tax)</p>
+                <td data-title="Total" colspan="3">
+                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax }}</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{ cart.amount}}  (excluding tax)</p>
+                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
                 </td>
             </tr>
 
             </tfoot>
-
-
-
     </table>
 </div>
 
@@ -94,6 +91,7 @@
             var vm = new Vue({
                 el: '#cartform',
                 data: {
+                    totalTax: 0.0,
                     defaultImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}',
                     cart: @json($cart)
                 },
@@ -101,13 +99,24 @@
                         Vue.EventBus.$on('updateCart', this.handleUpdateCart);
                     },
                 methods: {
+                        calculateSubTotal: function(taxes, total)
+                        {
+                            let subTotalTax = 0.0
+
+                            for(let i in taxes)
+                            {
+                                subTotalTax +=  parseFloat(taxes[i])
+                            }
+
+                            return subTotalTax+parseFloat(total)
+                        },
                     handleUpdateCart: function(cart)
                     {
-                        console.log('handle update cart')
                         this.cart = cart
                     }
                 }
             });
         @endif
+        //# sourceURL=cart_sidebar.js
     </script>
 @endpush

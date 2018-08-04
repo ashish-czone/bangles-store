@@ -6,7 +6,7 @@
         <div class="row">
 
 
-            <div class="col-md-14">
+            <div class="col-md-12">
                 <h4>Order details</h4>
                 <div class="panel-group accordion" id="accordion">
                     <div class="panel panel-default">
@@ -122,7 +122,7 @@
 
             </div>
 
-            <div class="col-md-10">
+            <div class="col-md-12">
                 <h4>Review</h4>
                 {!! block(\Czone\ECommerce\Cart\Controllers\CartController::class, 'compactCart') !!}
             </div>
@@ -175,20 +175,6 @@
             }
         })
 
-        function manageTax(data)
-        {
-            $('#taxesName').empty()
-            $('#taxesValues').empty()
-            totalTax = 0.0
-            for (var property in data) {
-                if (data.hasOwnProperty(property)) {
-                    $('#taxesName').append('<p>'+property+'</p>');
-                    $('#taxesValues').append('<p>'+data[property]+'</p>')
-                    totalTax += parseFloat(data[property])
-                }
-            }
-
-        }
 
         $('.panel:not(:last) form').submit(function (evt) {
 
@@ -198,9 +184,13 @@
 
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
-                        console.log(data)
-                        //manageTax(data)
-                        Vue.EventBus.$emit('updateCart', data);
+
+                        if(data.cart)
+                        {
+                            // update side cart bar in single checkout process, updates tax as well
+                           Vue.EventBus.$emit('updateCart', data.cart);
+                        }
+
                         var panel = _this.closest('.panel');
                         panel.find('[data-id=panel-heading-text]').hide();
                         panel.find('[data-id=panel-heading-link]').show();
