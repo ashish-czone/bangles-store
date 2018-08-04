@@ -48,7 +48,7 @@
                                                                     {!! \BsForm::password('registration[password]', 'Password') !!}
                                                                     {!! \BsForm::password('registration[password_confirmation]', 'Confirm Password') !!}
 
-                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->registration->subscriber && Auth::user()->registration->subscriber->status==\Czone\Core\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
+                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->registration->subscriber && Auth::user()->registration->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
                                                                 {!! \BsForm::submit('Submit') !!}
                                                                         {!! BsForm::close() !!}
                                                             </span>

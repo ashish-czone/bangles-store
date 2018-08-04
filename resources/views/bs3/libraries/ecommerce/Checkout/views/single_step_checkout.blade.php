@@ -175,6 +175,21 @@
             }
         })
 
+        function manageTax(data)
+        {
+            $('#taxesName').empty()
+            $('#taxesValues').empty()
+            totalTax = 0.0
+            for (var property in data) {
+                if (data.hasOwnProperty(property)) {
+                    $('#taxesName').append('<p>'+property+'</p>');
+                    $('#taxesValues').append('<p>'+data[property]+'</p>')
+                    totalTax += parseFloat(data[property])
+                }
+            }
+
+        }
+
         $('.panel:not(:last) form').submit(function (evt) {
 
             var _this = $(this);
@@ -184,15 +199,7 @@
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
                         console.log(data)
-                        $('#taxesName').empty()
-                        $('#taxesValues').empty()
-                        for (var property in data) {
-                            if (data.hasOwnProperty(property)) {
-                                $('#taxesName').append('<p>'+property+'</p>');
-                                $('#taxesValues').append('<p>'+data[property]+'</p>')
-                            }
-                        }
-
+                        manageTax(data)
                         var panel = _this.closest('.panel');
                         panel.find('[data-id=panel-heading-text]').hide();
                         panel.find('[data-id=panel-heading-link]').show();
