@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "373317aef5f9e6d30e1b1a791d2455c6",
+    "content-hash": "e329a4edeb1f4c0ec1a227d73c0102ab",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -397,7 +397,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "e151178bcc4442c0ddfe420c37cf93a006c20832"
+                "reference": "1dde06bb831c500e9b4f2134600fb28d4dc98adc"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -454,7 +454,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T11:06:09+00:00"
+            "time": "2018-08-03T12:57:10+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -462,7 +462,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "7520ed3fe7f83ce4f6fa22a25018b437bea00eb4"
+                "reference": "1a703dbf07ca7a2affe11507d1815f60b2cf98dd"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -500,7 +500,53 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-02T13:59:28+00:00"
+            "time": "2018-08-03T12:55:56+00:00"
+        },
+        {
+            "name": "czone-tech-packages/newsletters",
+            "version": "dev-1.0-dev",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/newsletters.git",
+                "reference": "b91df6e812e2c0c34c53ef827ed62e0ddf5614d2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fnewsletters/repository/archive.zip?sha=b91df6e812e2c0c34c53ef827ed62e0ddf5614d2",
+                "reference": "b91df6e812e2c0c34c53ef827ed62e0ddf5614d2",
+                "shasum": ""
+            },
+            "require": {
+                "czone-tech-packages/core": "dev-1.0-dev"
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\Newsletters\\NewslettersServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\Newsletters\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "The platform to make it easier to write complex bespoke applications",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-08-03T11:19:08+00:00"
         },
         {
             "name": "czone-tech-packages/paytm-gateway",
@@ -628,7 +674,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/tax.git",
-                "reference": "50884db186a05059bbc53cbdb3d01aa425a99372"
+                "reference": "15625a514db8439db07921b3067e0921a40766b5"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -660,7 +706,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T07:44:25+00:00"
+            "time": "2018-08-03T12:55:56+00:00"
         },
         {
             "name": "czone-tech-packages/theme",
@@ -668,7 +714,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "6b150e15a9cd7390b18403bd4e07045e573d2bf2"
+                "reference": "5112b6a70c70aeae1bde2402d7055148bb7aa09e"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -701,7 +747,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T11:10:52+00:00"
+            "time": "2018-08-03T12:50:55+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -4674,6 +4720,52 @@
     ],
     "packages-dev": [
         {
+            "name": "czone-tech-packages/generator",
+            "version": "dev-1.0-dev",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/generator.git",
+                "reference": "5826000cc052e9022982be58c17432749e806337"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fgenerator/repository/archive.zip?sha=5826000cc052e9022982be58c17432749e806337",
+                "reference": "5826000cc052e9022982be58c17432749e806337",
+                "shasum": ""
+            },
+            "require": {
+                "czone-tech-packages/core": "dev-1.0-dev"
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\Generator\\GeneratorServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\Generator\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "The platform to make it easier to write complex bespoke applications",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-08-03T11:19:08+00:00"
+        },
+        {
             "name": "doctrine/instantiator",
             "version": "1.1.0",
             "source": {
@@ -6375,9 +6467,11 @@
         "czone-tech-packages/cms": 20,
         "czone-tech-packages/core": 20,
         "czone-tech-packages/comments": 20,
+        "czone-tech-packages/newsletters": 20,
         "czone-tech-packages/ecommerce": 20,
         "czone-tech-packages/paytm-gateway": 20,
-        "czone-tech-packages/theme": 20
+        "czone-tech-packages/theme": 20,
+        "czone-tech-packages/generator": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

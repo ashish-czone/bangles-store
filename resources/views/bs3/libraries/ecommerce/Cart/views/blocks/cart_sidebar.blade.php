@@ -12,63 +12,49 @@
             <th>
                 Quantity
             </th>
+            <th>Tax Rate</th>
+            <th>Tax Type</th>
+            <th>Tax Amount</th>
             <th>
                 Sub Total
             </th>
         </tr>
         </thead>
 
-        @if($cart)
-            <tbody>
+            <tbody v-if="cart">
 
-            @php
-                //$sessionData = Session::get(Request::route('key'));
-            @endphp
-            @foreach($cart->cartItems as $item)
-                @php
-                    $product = $item->cartable;
-
-                    /*$tax = 0.0;
-                         if($product->taxClass && !$product->taxClass->taxRules->isEmpty())
-                         {
-                             foreach($product->taxClass->taxRules as $rule)
-                             {
-                                $tax += calculateTax($product->price, $item->quantity, $rule->rate);
-                             }
-                         }
-                     $totalTax += $tax;*/
-                        // shows total tax with total amount
-                @endphp
-                <tr class="item donec-condime-fermentum">
+                <tr v-for="(item, index) in cart.cartItems" class="item donec-condime-fermentum">
                     <td class="title text-left" data-title="Item">
                         <ul class="list-inline">
                             <li class="image">
-                                <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                    <img src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$product->image && $product->image->alt?$product->image->alt:$product->title}}">
+                                <a :href="item.cartable.product_url">
+                                    <img :src="item.cartable.image?item.cartable.image.file_thumbnails['SMALL']:defaultImage" :alt="item.cartable.image && item.cartable.image.alt?item.cartable.image.alt:item.cartable.title">
                                 </a>
                             </li>
                             <li class="link">
-                                <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                    <span class="title-5">{{$product->product->title}}</span>
+                                <a :href="item.cartable.product_url">
+                                    <span class="title-5">@{{item.cartable.product.title}}</span>
                                 </a>
                                 <br>
-                                <span class="variant_title">SKU: {{$product->sku}}</span>
+                                <span class="variant_title">SKU: @{{item.cartable.sku}}</span>
                                 <br>
                             </li>
                         </ul>
 
                     </td>
                     <td class="title-1" data-title="Price">
-                       {{$product->formatted_price}}
+                       @{{item.cartable.formatted_price}}
                     </td>
                     <td data-title="Quantity">
-                        {{$item->quantity}}
+                        @{{item.quantity}}
                     </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
                     <td class="total title-1" data-title="Total">
-                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
+                       {{config('catalog.currency_symbol')}} @{{item.cartable.price*item.quantity}}
                     </td>
                 </tr>
-            @endforeach
             </tbody>
             <tfoot>
             <tr>
@@ -96,8 +82,32 @@
             </tr>
 
             </tfoot>
-        @endif
+
 
 
     </table>
 </div>
+
+@push('script')
+    <script>
+        @if($cart)
+            var vm = new Vue({
+                el: '#cartform',
+                data: {
+                    defaultImage: '{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl(NULL)}}',
+                    cart: @json($cart)
+                },
+                    mounted: function () {
+                        Vue.EventBus.$on('updateCart', this.handleUpdateCart);
+                    },
+                methods: {
+                    handleUpdateCart: function(cart)
+                    {
+                        console.log('handle update cart')
+                        this.cart = cart
+                    }
+                }
+            });
+        @endif
+    </script>
+@endpush

@@ -199,7 +199,8 @@
             $.post($(this).attr('action'), $(this).serialize())
                     .done(function (data) {
                         console.log(data)
-                        manageTax(data)
+                        //manageTax(data)
+                        Vue.EventBus.$emit('updateCart', data);
                         var panel = _this.closest('.panel');
                         panel.find('[data-id=panel-heading-text]').hide();
                         panel.find('[data-id=panel-heading-link]').show();

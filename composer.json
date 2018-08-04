@@ -62,6 +62,14 @@
         "11": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/comments.git"
+        },
+        "12": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/newsletters.git"
+        },
+        "13": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/generator.git"
         }
     },
     "require": {
@@ -71,6 +79,7 @@
         "czone-tech-packages/cms": "dev-1.0-dev",
         "czone-tech-packages/core": "dev-1.0-dev",
         "czone-tech-packages/comments": "dev-1.0-dev",
+        "czone-tech-packages/newsletters": "dev-1.0-dev",
         "czone-tech-packages/ecommerce": "dev-1.0-dev",
         "czone-tech-packages/paytm-gateway": "dev-1.0-dev",
         "czone-tech-packages/theme": "dev-1.0-dev",
@@ -81,6 +90,7 @@
         "roumen/sitemap": "2.7.*"
     },
     "require-dev": {
+        "czone-tech-packages/generator": "dev-1.0-dev",
         "filp/whoops": "^2.0",
         "fzaninotto/faker": "^1.4",
         "mockery/mockery": "^1.0",
