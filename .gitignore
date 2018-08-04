@@ -18,3 +18,4 @@ yarn-error.log
 /libraries
 
 /public/*.json
+/react-app/
