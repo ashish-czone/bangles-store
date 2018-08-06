@@ -23,17 +23,16 @@
                             <th>SKU</th>
                             <th>Price</th>
                             <th class="text-right">Quantity</th>
+                            <th>Tax </th>
+                            <th>Tax Amount</th>
                             <th class="text-right">Sub Total</th>
                         </tr>
                         </thead>
                         <tbody>
                         @if($model->items)
-                            @php $totalTax = 0.0; @endphp
+
                             @foreach($model->items as $item)
-                                @php
-                                $totalTax += $item->tax_amount;
-                                // shows total tax with total amount
-                                @endphp
+
                                 <tr>
                                     <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
@@ -41,9 +40,25 @@
 
                                     </td>
                                     <td>{{$item->sku}}</td>
-                                    <td><span class="money">{{$item->formatted_price}}</span></td>
+                                    <td><span class="money">{{config('catalog.currency_symbol')}} {{$item->price}}</span></td>
                                     <td class="text-right">{{$item->quantity}}</td>
-                                    <td class="text-right"><span class="money">{{$item->price*$item->quantity}}</span></td>
+                                    <td>
+                                        @if($item->taxes)
+                                            @foreach($item->taxes as $key=>$tax)
+                                                <p>{{$key}}</p>
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @php $subTotalTax = 0.0; @endphp
+                                        @if($item->taxes)
+                                            @foreach($item->taxes as $key=>$tax)
+                                                <p>{{$tax}}</p>
+                                                @php $subTotalTax += $tax; @endphp
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td class="text-right"><span class="money">{{config('catalog.currency_symbol')}} {{($item->price*$item->quantity)+$subTotalTax}}</span></td>
                                 </tr>
                             @endforeach
                         @endif
@@ -71,12 +86,16 @@
                         </tr>--}}
 
                         <tr>
-                            <td colspan="5">Taxes</td>
-                            <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</td>
+                            <td colspan="7">Taxes</td>
+                            <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_tax_amount)}}</td>
                         </tr>
                         <tr>
-                            <td colspan="5"><strong>Total</strong></td>
-                            <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount+$totalTax)}}</span> </strong></td>
+                            <td colspan="7">Total</td>
+                            <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount)}}</span> </strong> (excluding tax)</td>
+                        </tr>
+                        <tr>
+                            <td colspan="7"><strong>Total Amount</strong></td>
+                            <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount+$model->total_tax_amount)}}</span> </strong> (including tax)</td>
                         </tr>
 
                         </tfoot>

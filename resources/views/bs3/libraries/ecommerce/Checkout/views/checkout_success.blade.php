@@ -35,6 +35,8 @@
                         <th>
                             Quantity
                         </th>
+                        <th>Tax </th>
+                        <th>Tax Amount</th>
                         <th>
                             Total
                         </th>
@@ -43,13 +45,9 @@
 
                     @if($order)
                         <tbody>
-                        @php $totalTax = 0.0; @endphp
                         @foreach($order->items as $item)
                             @php
                                 $product = $item->orderable;
-
-                                $totalTax += $item->tax_amount;
-                                // shows total tax with total amount
                             @endphp
                             <tr>
                                 <td>
@@ -57,7 +55,7 @@
                                         <img width="150" class="img-responsive img-thumbnail" id="main-image_{{$product->id}}" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['SMALL']:null)}}" />
                                     </td>
                                     <td>
-                                        {{$product->title}}
+                                        {{$product->product->title}}
                                     </td>
                                     <td>
                                         {{$product->formatted_price}}
@@ -66,22 +64,38 @@
                                         {{$item->quantity}}
                                     </td>
                                     <td>
-                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
+                                        @if($item->taxes)
+                                            @foreach($item->taxes as $key=>$tax)
+                                                <p>{{$key}}</p>
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @php $subTotalTax = 0.0; @endphp
+                                        @if($item->taxes)
+                                            @foreach($item->taxes as $key=>$tax)
+                                                <p>{{$tax}}</p>
+                                                @php $subTotalTax += $tax; @endphp
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td>
+                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice(($product->price*$item->quantity)+$subTotalTax)}}
                                     </td>
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="4">Taxes</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($totalTax)}}</td>
+                                <td colspan="6">Taxes</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
                             </tr>
                         <tr>
-                            <td colspan="4">Total</td>
-                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}}</td>
+                            <td colspan="6">Total</td>
+                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
                         </tr>
 
                             <tr>
-                                <td colspan="4">Total Amount</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$totalTax)}} (including tax)</td>
+                                <td colspan="6">Total Amount</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount)}} (including tax)</td>
                             </tr>
                             </tbody>
                         @endif
