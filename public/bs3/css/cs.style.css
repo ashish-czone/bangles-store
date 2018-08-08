@@ -398,6 +398,9 @@ a,
 .footer-link-list:first-child{padding-left:0;}
 .footer-link-list:last-child{padding-right:0;}
 .footer-content .group ul{margin:10px 0 0;}
+.footer-content .group ul > li{
+    float: none;
+}
 .footer-content .group ul > li a{padding:0;color:#000000;text-transform:capitalize;font-weight:400;}
 .footer-content-bottom{padding:20px 0;background:#21201f;}
 .footer-content-bottom .copyright,
