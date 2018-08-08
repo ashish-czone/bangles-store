@@ -8,7 +8,7 @@
                 <h1>Order #{{$model->id}}</h1>
                 <div class="col-md-18">
 
-                    <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
+                    <button class="btn" onclick="window.location = '{{route('customers.edit')}}'">My Profile</button>
                     <p>
                         @if($model->invoice)
                             <a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a>

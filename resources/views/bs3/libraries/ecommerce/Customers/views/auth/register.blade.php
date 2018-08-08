@@ -26,7 +26,7 @@
                                 <h1 id="page-title">Register</h1>
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
-                                {!! \BsForm::open(['route' => 'customer.postRegister']) !!}
+                                {!! \BsForm::open(['route' => 'customers.postRegister']) !!}
                                     <ul id="register-form" class="row list-unstyled">
                                         <li id="first_namef">
                                             <label class="control-label" for="first_name">Name <span class="req">*</span></label>
@@ -60,7 +60,7 @@
                                             <button class="btn" type="submit">Create an Account</button>
                                         </li>
                                         <li>
-                                            <a class="action" href="{{route('customer.login')}}">Return to login?</a>
+                                            <a class="action" href="{{route('customers.login')}}">Return to login?</a>
                                         </li>
                                     </ul>
                                 {!! BsForm::close() !!}

@@ -40,7 +40,7 @@
                                                         <span>
                                                             <i onclick="accountUpdate()" class="fa fa-pencil"></i>
                                                             <span id="account-update" style="@if(!old('name'))display: none"@endif>
-                                                                {!! \BsForm::open(['route' => 'customer.update', 'model' => Auth::user()]) !!}
+                                                                {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
                                                                     {!! \BsForm::text('name', 'Name') !!}
 
                                                                     {!! BsForm::hidden('registration['.Auth::user()->registration->getKeyName().']', Auth::user()->registration->getKey()) !!}

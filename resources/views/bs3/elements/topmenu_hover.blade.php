@@ -17,17 +17,17 @@
             @endcomponent
             <ul class="nav navbar-nav navbar-right">
                 @guest
-                <li><a href="{{route('customer.register')}}">Register</a></li>
-                <li><a href="{{route('customer.login')}}">Login</a></li>
+                <li><a href="{{route('customers.register')}}">Register</a></li>
+                <li><a href="{{route('customers.login')}}">Login</a></li>
                 @else
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Welcome {{Auth::user()->name}}<span class="caret"></span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('customer.edit')}}">My Account</a></li>
+                        <li><a href="{{route('customers.edit')}}">My Account</a></li>
                         <li><a href="{{route('watches.index')}}">My Wishlist</a></li>
                         <li><a href="{{route('orders.index')}}">My Orders</a></li>
                         <li role="separator" class="divider"></li>
-                        <li><a href="{{route('customer.logout')}}">Logout</a></li>
+                        <li><a href="{{route('customers.logout')}}">Logout</a></li>
                     </ul>
                 </li>
                 @endguest

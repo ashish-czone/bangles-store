@@ -10,24 +10,24 @@
                 <ul class="text-right" style="display: flex">
                     <li class="customer-links hidden-xs" style="flex: 1">
                         <ul id="accounts" class="list-inline">
-                            @auth('customer')
+                            @auth('customers')
                                 <li class="my-account">
-                                    <a href="{{route('customer.edit')}}">My Account</a>
+                                    <a href="{{route('customers.edit')}}">My Account</a>
                                 </li>
                                 <li class="my-account">
-                                    <a href="{{route('customer.logout')}}">Logout</a>
+                                    <a href="{{route('customers.logout')}}">Logout</a>
                                 </li>
                             @endauth
-                            @guest('customer')
+                            @guest('customers')
                                 <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
-								<a href="{{route('customer.login')}}">Login</a>
+								<a href="{{route('customers.login')}}">Login</a>
 								<i class="sub-dropdown1"></i>
 								<i class="sub-dropdown"></i>
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                        {!! BsForm::open(['route' => 'customer.login', 'id' => "customer_login_form", 'onsubmit' => "return login()"]) !!}
+                                        {!! BsForm::open(['route' => 'customers.login', 'id' => "customer_login_form", 'onsubmit' => "return login()"]) !!}
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li id="errors-pane" class="clearfix text-danger">
@@ -45,7 +45,7 @@
                                                     <button class="action btn btn-1" type="submit">Login <i class="fa fa-spinner fa-spin" style="font-size:18px; display:none;"></i></button>
                                                 </li>
                                                 <li class="clearfix">
-                                                    <a class="action btn btn-1" href="{{route('customer.forgotPasswordForm')}}">Forgot Password</a>
+                                                    <a class="action btn btn-1" href="{{route('customers.forgotPasswordForm')}}">Forgot Password</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -55,7 +55,7 @@
 
                                 <li>/</li>
                                 <li class="register">
-                                    <a href="{{route('customer.register')}}" id="customer_register_link">Create an account</a>
+                                    <a href="{{route('customers.register')}}" id="customer_register_link">Create an account</a>
                                 </li>
                             @endguest
                         </ul>
@@ -109,7 +109,7 @@
 											</span>
                                         </div>
                                     </li>
-                                    @auth('customer')
+                                    @auth('customers')
                                     <li class="is-mobile-login">
                                         <div class="btn-group">
                                             <div class="dropdown-toggle" data-toggle="dropdown">
@@ -117,16 +117,16 @@
                                             </div>
                                             <ul class="customer dropdown-menu">
                                                 <li class="my-account">
-                                                    <a href="{{route('customer.edit')}}">My Account</a>
+                                                    <a href="{{route('customers.edit')}}">My Account</a>
                                                 </li>
                                                 <li class="my-account">
-                                                    <a href="{{route('customer.logout')}}">Logout</a>
+                                                    <a href="{{route('customers.logout')}}">Logout</a>
                                                 </li>
                                             </ul>
                                         </div>
                                     </li>
                                     @endauth
-                                    @guest('customer')
+                                    @guest('customers')
                                     <li class="is-mobile-login">
                                         <div class="btn-group">
                                             <div class="dropdown-toggle" data-toggle="dropdown">
@@ -134,10 +134,10 @@
                                             </div>
                                             <ul class="customer dropdown-menu">
                                                 <li class="logout">
-                                                    <a href="{{route('customer.login')}}">Login</a>
+                                                    <a href="{{route('customers.login')}}">Login</a>
                                                 </li>
                                                 <li class="account last">
-                                                    <a href="{{route('customer.register')}}">Register</a>
+                                                    <a href="{{route('customers.register')}}">Register</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -321,7 +321,7 @@
             $.post(form[0].action, form.serialize())
                 .done(function(data){
                     //console.log('success', data)
-                    window.location='{{route('customer.edit')}}'
+                    window.location='{{route('customers.edit')}}'
                     spinner.hide()
                 })
                 .fail(function(error){

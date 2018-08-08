@@ -258,7 +258,7 @@
                             </div>
                             <div class="clearfix col-md-24">
                                 <button id="new-address" class="btn" onclick="HTML.CustomerAddress.toggleNewForm();return false">Add New Address</button>
-                                <button class="btn" onclick="window.location = '{{route('customer.edit')}}'">My Profile</button>
+                                <button class="btn" onclick="window.location = '{{route('customers.edit')}}'">My Profile</button>
                             </div>
                             <script type="text/javascript">
                                 function validate(submittedForm) {

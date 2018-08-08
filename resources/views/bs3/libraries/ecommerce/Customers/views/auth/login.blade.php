@@ -34,7 +34,7 @@
 
                                             <span>{{session('message')}}</span>
                                         </div>
-                                            {!! \BsForm::open(['route' => 'customer.postLogin', 'id' =>"customer_login"]) !!}
+                                            {!! \BsForm::open(['route' => 'customers.postLogin', 'id' =>"customer_login"]) !!}
 
                                         @if($errors->has('email') || $errors->has('password'))
                                             <div class="col-md-21 login-alert ">
@@ -74,10 +74,10 @@
                                                             <button class="btn" type="submit">Login</button>
                                                         </li>
                                                         <li>
-                                                            <a class="action" href="{{route('customer.forgotPasswordForm')}}">Forgot your password?</a>
+                                                            <a class="action" href="{{route('customers.forgotPasswordForm')}}">Forgot your password?</a>
                                                         </li>
                                                         <li>
-                                                            or <a class="return" href="{{route('customer.register')}}">Create Account</a>
+                                                            or <a class="return" href="{{route('customers.register')}}">Create Account</a>
                                                         </li>
                                                     </ul>
                                                 </li>

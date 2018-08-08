@@ -37,7 +37,7 @@
                                             <p class="note">
                                                 We will send you an email to reset your password.
                                             </p>
-                                            {!! \BsForm::open(['route' => 'customer.forgotPassword']) !!}
+                                            {!! \BsForm::open(['route' => 'customers.forgotPassword']) !!}
                                                 <ul id="recover-form" class="list-unstyled clearfix">
                                                     <li class="clearfix"></li>
                                                     <li id="recover_email" class="col-md-21">
@@ -48,7 +48,7 @@
                                                     <li class="col-md-21 unpadding-top">
                                                         <ul class="login-wrapper list-unstyled">
                                                             <li>
-                                                                <a class="action" href="{{route('customer.login')}}">Return to login?</a>
+                                                                <a class="action" href="{{route('customers.login')}}">Return to login?</a>
                                                                 or <a class="return" href="{{route('home')}}">Return to store</a>
                                                             </li>
                                                             <li>
