@@ -47,14 +47,14 @@
                         @{{item.quantity}}
                     </td>
                     <td>
-                        <span v-if="item.taxes" v-for="(tax,index) in item.taxes">
+                        <div v-if="item.taxes" v-for="(tax,index) in item.taxes">
                             @{{ index }}
-                        </span>
+                        </div>
                     </td>
                     <td>
-                        <span v-if="item.taxes" v-for="(tax,index) in item.taxes">
+                        <div v-if="item.taxes" v-for="(tax,index) in item.taxes">
                             @{{ tax }}
-                        </span>
+                        </div>
                     </td>
                     <td class="total title-1" data-title="Total">
                        {{config('catalog.currency_symbol')}} @{{item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity}}
