@@ -397,7 +397,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "1dde06bb831c500e9b4f2134600fb28d4dc98adc"
+                "reference": "fd67726ba958ab4049260c86c0f2f010d0435c5d"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -454,7 +454,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T12:57:10+00:00"
+            "time": "2018-08-04T05:44:14+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -462,7 +462,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "1a703dbf07ca7a2affe11507d1815f60b2cf98dd"
+                "reference": "79d0f5b3c9b52dbd868d301bb3d42552e56c30ec"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -500,7 +500,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T12:55:56+00:00"
+            "time": "2018-08-04T08:51:42+00:00"
         },
         {
             "name": "czone-tech-packages/newsletters",
@@ -674,7 +674,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/tax.git",
-                "reference": "15625a514db8439db07921b3067e0921a40766b5"
+                "reference": "b0d52c5c80fc421ec6611e0ddea53599fd0ed3cd"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -706,7 +706,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T12:55:56+00:00"
+            "time": "2018-08-04T08:51:42+00:00"
         },
         {
             "name": "czone-tech-packages/theme",
@@ -714,7 +714,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "5112b6a70c70aeae1bde2402d7055148bb7aa09e"
+                "reference": "24003c8f1ae1fe05899d1ea544217f309091c092"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -747,7 +747,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T12:50:55+00:00"
+            "time": "2018-08-03T13:19:27+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
