@@ -40,20 +40,20 @@
                                                 </li>
                                                 <li class="">
                                                     <label class="control-label" for="name">Your Name<span class="req">*</span></label>
-                                                    <input type="text" id="name" value="{{old('name')}}" class="form-control" name="name">
-                                                    @include('elements.form_element_error', ['attribute' => 'name'])
+                                                    <input type="text" id="name" value="{{old('extra_params.name')}}" class="form-control" name="extra_params[name]">
+                                                    @include('elements.form_element_error', ['attribute' => 'extra_params.name'])
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
                                                     <label class="control-label" for="email">Your Email<span class="req">*</span></label>
-                                                    <input type="email" id="email" value="{{old('email')}}" class="form-control email" name="email">
-                                                    @include('elements.form_element_error', ['attribute' => 'email'])
+                                                    <input type="email" id="email" value="{{old('extra_params.email')}}" class="form-control email" name="extra_params[email]">
+                                                    @include('elements.form_element_error', ['attribute' => 'extra_params.email'])
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li class="">
                                                     <label class="control-label" for="contact">Your Phone Number<span class="req">*</span></label>
-                                                    <input type="text" id="contact" value="{{old('phone')}}" class="form-control contact" name="phone">
-                                                    @include('elements.form_element_error', ['attribute' => 'phone'])
+                                                    <input type="text" id="contact" value="{{old('extra_params.phone')}}" class="form-control contact" name="extra_params[phone]">
+                                                    @include('elements.form_element_error', ['attribute' => 'extra_params.phone'])
                                                 </li>
 
                                                 <li class="clearfix"></li>
