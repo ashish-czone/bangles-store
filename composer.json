@@ -70,6 +70,10 @@
         "13": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/generator.git"
+        },
+        "14": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/shipping.git"
         }
     },
     "require": {
