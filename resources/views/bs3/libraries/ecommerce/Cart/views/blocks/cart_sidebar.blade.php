@@ -75,7 +75,7 @@
                     <p>Shipping Amount:</p>
                     <p v-if="cart.totalTax">Total Amount:</p>
                 </td>
-                {{$cart}}
+
                 <td data-title="Total" colspan="3">
                     <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax.toFixed(2) }}</p>
                     <p>999</p>
