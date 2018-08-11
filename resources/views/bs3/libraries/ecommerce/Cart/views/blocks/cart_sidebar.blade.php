@@ -73,7 +73,7 @@
                     <p v-if="cart.totalTax">Total Tax: </p>
                     <p>Total:</p>
                     <p v-if="cart.totalTax">Total Amount:</p>
-                    <p v-if="cart.shippingAmount">Shipping Amount</p>
+                    <p v-if="cart.shippingAmount">Shipping Charges</p>
                     <p v-if="cart.shippingAmount">Amount Payable</p>
                 </td>
                 <td data-title="Total" colspan="3">
