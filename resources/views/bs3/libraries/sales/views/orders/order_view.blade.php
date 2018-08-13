@@ -93,10 +93,12 @@
                             <td colspan="7">Total</td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount)}}</span> </strong> (excluding tax)</td>
                         </tr>
+                        @if($model->total_shipping_amount)
                         <tr>
                             <td colspan="7">Shipping Charges</td>
                             <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_shipping_amount)}}</td>
                         </tr>
+                        @endif
                         <tr>
                             <td colspan="7"><strong>Total Amount</strong></td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount+$model->total_tax_amount+$model->total_shipping_amount)}}</span> </strong> (including tax)</td>
