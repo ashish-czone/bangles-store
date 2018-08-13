@@ -1,4 +1,10 @@
-@php $options = $widget->options; @endphp
+@php
+    $options = array_merge([
+        'animation' => true,
+        'animationType' => 'fadeInDown',
+
+    ], $widget->options);
+@endphp
 <div class="container">
     @if($widget->title)
         <h6 class="general-title scrollpoint testimonials-animate">{{$widget->title}}</h6>
@@ -35,17 +41,10 @@
 </div>
 
 @php
-    $options = array_merge([
-        'animation' => true,
-        'animationType' => 'fadeInDown',
-
-    ]);
     if($options['animation']){
         \Czone\Theme\ThemeHelper::enableCssAnimations();
     }
 @endphp
-
-
 
 @push('script')
 <script>
