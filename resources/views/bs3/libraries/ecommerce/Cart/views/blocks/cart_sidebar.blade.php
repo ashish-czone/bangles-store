@@ -48,7 +48,7 @@
                     </td>
                     <td>
                         <div v-if="item.taxes" v-for="(tax,index) in item.taxes">
-                            @{{ tax.title + ': '+tax.rate+'%' }}
+                            @{{ tax.title + ' '+tax.rate+'%' }}
                         </div>
                     </td>
                     <td>
