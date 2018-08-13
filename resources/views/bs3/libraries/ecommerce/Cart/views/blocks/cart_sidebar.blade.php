@@ -47,13 +47,13 @@
                         @{{item.quantity}}
                     </td>
                     <td>
-                        <div v-if="item.taxes" v-for="(tax,index) in item.taxes">
-                            @{{ tax.title + ' '+tax.rate+'%' }}
+                        <div v-if="item.taxes" v-for="(itemTax) in item.taxes">
+                            @{{ itemTax.title + ' '+itemTax.rate+'%' }}
                         </div>
                     </td>
                     <td>
-                        <div v-if="item.taxes" v-for="(tax,index) in item.taxes">
-                            @{{ tax.tax }}
+                        <div v-if="item.taxes" v-for="(itemTax) in item.taxes">
+                            @{{ itemTax.tax }}
                         </div>
                     </td>
                     <td class="total title-1" data-title="Total">
