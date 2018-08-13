@@ -65,17 +65,17 @@
                                     </td>
                                     <td>
                                         @if($item->taxes)
-                                            @foreach($item->taxes as $key=>$tax)
-                                                <p>{{$key}}</p>
+                                            @foreach($item->taxes as $key=>$itemTax)
+                                                <p>{{$itemTax['title'].' '.$itemTax['rate'].'%'}}</p>
                                             @endforeach
                                         @endif
                                     </td>
                                     <td>
                                         @php $subTotalTax = 0.0; @endphp
                                         @if($item->taxes)
-                                            @foreach($item->taxes as $key=>$tax)
-                                                <p>{{$tax}}</p>
-                                                @php $subTotalTax += $tax; @endphp
+                                            @foreach($item->taxes as $key=>$itemTax)
+                                                <p>{{$itemTax['tax']}}</p>
+                                                @php $subTotalTax += $itemTax['tax']; @endphp
                                             @endforeach
                                         @endif
                                     </td>
