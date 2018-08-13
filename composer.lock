@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e329a4edeb1f4c0ec1a227d73c0102ab",
+    "content-hash": "71d8134060c9d89726d4e0d47a079579",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -667,6 +667,52 @@
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
             "time": "2018-07-30T06:53:25+00:00"
+        },
+        {
+            "name": "czone-tech-packages/shipping",
+            "version": "dev-1.0-dev",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/shipping.git",
+                "reference": "f5940278d1b375603144566c58734fc74249d20e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fshipping/repository/archive.zip?sha=f5940278d1b375603144566c58734fc74249d20e",
+                "reference": "f5940278d1b375603144566c58734fc74249d20e",
+                "shasum": ""
+            },
+            "require": {
+                "czone-tech-packages/core": "dev-1.0-dev"
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\Shipping\\ShippingServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\Shipping\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "The platform to make it easier to write complex bespoke applications",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-08-10T07:01:56+00:00"
         },
         {
             "name": "czone-tech-packages/tax",
@@ -6465,11 +6511,12 @@
         "czone-tech-packages/api-explorer": 20,
         "czone-tech-packages/axis-gateway": 20,
         "czone-tech-packages/cms": 20,
-        "czone-tech-packages/core": 20,
         "czone-tech-packages/comments": 20,
-        "czone-tech-packages/newsletters": 20,
+        "czone-tech-packages/core": 20,
         "czone-tech-packages/ecommerce": 20,
+        "czone-tech-packages/newsletters": 20,
         "czone-tech-packages/paytm-gateway": 20,
+        "czone-tech-packages/shipping": 20,
         "czone-tech-packages/theme": 20,
         "czone-tech-packages/generator": 20
     },

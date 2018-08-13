@@ -70,6 +70,10 @@
         "13": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/generator.git"
+        },
+        "14": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/shipping.git"
         }
     },
     "require": {
@@ -77,11 +81,12 @@
         "czone-tech-packages/api-explorer": "dev-1.0-dev",
         "czone-tech-packages/axis-gateway": "dev-1.0-dev",
         "czone-tech-packages/cms": "dev-1.0-dev",
-        "czone-tech-packages/core": "dev-1.0-dev",
         "czone-tech-packages/comments": "dev-1.0-dev",
-        "czone-tech-packages/newsletters": "dev-1.0-dev",
+        "czone-tech-packages/core": "dev-1.0-dev",
         "czone-tech-packages/ecommerce": "dev-1.0-dev",
+        "czone-tech-packages/newsletters": "dev-1.0-dev",
         "czone-tech-packages/paytm-gateway": "dev-1.0-dev",
+        "czone-tech-packages/shipping": "dev-1.0-dev",
         "czone-tech-packages/theme": "dev-1.0-dev",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
