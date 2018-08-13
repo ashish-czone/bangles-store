@@ -88,14 +88,19 @@
                                 <td colspan="6">Taxes</td>
                                 <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
                             </tr>
-                        <tr>
-                            <td colspan="6">Total</td>
-                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
-                        </tr>
-
+                            <tr>
+                                <td colspan="6">Total</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
+                            </tr>
+                            @if($order->total_shipping_amount)
+                            <tr>
+                                <td colspan="6">Shipping Charges</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_shipping_amount)}}</td>
+                            </tr>
+                            @endif
                             <tr>
                                 <td colspan="6">Total Amount</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount)}} (including tax)</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}} (including tax)</td>
                             </tr>
                             </tbody>
                         @endif
