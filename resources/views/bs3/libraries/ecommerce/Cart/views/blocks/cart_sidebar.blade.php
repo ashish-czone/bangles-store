@@ -109,7 +109,8 @@
 
                             for(let i in taxes)
                             {
-                                subTotalTax +=  parseFloat(taxes[i])
+                                //subTotalTax +=  parseFloat(taxes[i])
+                                subTotalTax +=  parseFloat(taxes[i].tax)
                             }
 
                             return subTotalTax+parseFloat(total)
