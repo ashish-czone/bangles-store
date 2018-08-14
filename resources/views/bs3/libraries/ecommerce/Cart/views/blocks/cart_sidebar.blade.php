@@ -70,18 +70,18 @@
 
             <tr class="bottom-summary">
                 <td colspan="3">
-                    <p v-if="cart.totalTax">Total Tax: </p>
+                    <p>Total Tax: </p>
                     <p>Total:</p>
-                    <p v-if="cart.totalTax">Total Amount:</p>
-                    <p v-if="cart.shippingAmount">Shipping Charges</p>
-                    <p v-if="cart.shippingAmount">Amount Payable</p>
+                    <p>Total Amount:</p>
+                    <p>Shipping Charges</p>
+                    <p>Amount Payable</p>
                 </td>
                 <td data-title="Total" colspan="3">
-                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax.toFixed(2) }}</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.totalTax.toFixed(2):0 }}</p>
                     <p>{{config('catalog.currency_symbol')}} @{{ cart.amount}}  (excluding tax)</p>
-                    <p v-if="cart.totalTax">{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
-                    <p v-if="cart.shippingAmount">{{config('catalog.currency_symbol')}} @{{cart.shippingAmount.toFixed(2)}}</p>
-                    <p v-if="cart.shippingAmount">{{config('catalog.currency_symbol')}} @{{(cart.amount+cart.totalTax+cart.shippingAmount).toFixed(2)}}</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount?cart.shippingAmount.toFixed(2):0}}</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount).toFixed(2):cart.amount}}</p>
                 </td>
             </tr>
 
