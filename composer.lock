@@ -271,7 +271,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/axis-gateway.git",
-                "reference": "deeb67b3ee6fffb16847692dbd4db8bc23d76323"
+                "reference": "7f418814e93ce2c04d450228913d62dea389e06c"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -303,7 +303,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-30T06:53:25+00:00"
+            "time": "2018-08-09T05:45:40+00:00"
         },
         {
             "name": "czone-tech-packages/cms",
@@ -351,12 +351,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/comments.git",
-                "reference": "4a3cddcc46b9e36676b7c71a58299e10bb3900d6"
+                "reference": "3b0a0a23f667d2e269142e7bcd33489ba584a7a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fcomments/repository/archive.zip?sha=4a3cddcc46b9e36676b7c71a58299e10bb3900d6",
-                "reference": "4a3cddcc46b9e36676b7c71a58299e10bb3900d6",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fcomments/repository/archive.zip?sha=3b0a0a23f667d2e269142e7bcd33489ba584a7a7",
+                "reference": "3b0a0a23f667d2e269142e7bcd33489ba584a7a7",
                 "shasum": ""
             },
             "require": {
@@ -389,7 +389,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T11:11:40+00:00"
+            "time": "2018-08-08T09:44:22+00:00"
         },
         {
             "name": "czone-tech-packages/core",
@@ -397,7 +397,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "fd67726ba958ab4049260c86c0f2f010d0435c5d"
+                "reference": "9d73240b7f059b9946b4b5d43d0a96c748d110bd"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -454,7 +454,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-04T05:44:14+00:00"
+            "time": "2018-08-14T07:48:25+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -462,7 +462,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "79d0f5b3c9b52dbd868d301bb3d42552e56c30ec"
+                "reference": "8d5870fb4ae3f18f3c213933be9d12b42fdeb01f"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -500,7 +500,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-04T08:51:42+00:00"
+            "time": "2018-08-13T12:43:19+00:00"
         },
         {
             "name": "czone-tech-packages/newsletters",
@@ -554,7 +554,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/paytm-gateway.git",
-                "reference": "7d2688117e16afbb3558b711a9f751738c92bf68"
+                "reference": "a1ad106f34b293e5ab34555cb718822d72529fa3"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -586,7 +586,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-07-30T06:53:25+00:00"
+            "time": "2018-08-09T05:45:40+00:00"
         },
         {
             "name": "czone-tech-packages/sales",
@@ -594,7 +594,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/sales.git",
-                "reference": "29405487c678bf1f9aa858be932268aa9551c533"
+                "reference": "af4a06d73ff07935f998065de53df8c8ff8e4aa2"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -626,7 +626,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-02T13:59:28+00:00"
+            "time": "2018-08-14T07:59:32+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -674,12 +674,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/shipping.git",
-                "reference": "f5940278d1b375603144566c58734fc74249d20e"
+                "reference": "2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fshipping/repository/archive.zip?sha=f5940278d1b375603144566c58734fc74249d20e",
-                "reference": "f5940278d1b375603144566c58734fc74249d20e",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fshipping/repository/archive.zip?sha=2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0",
+                "reference": "2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0",
                 "shasum": ""
             },
             "require": {
@@ -712,7 +712,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-10T07:01:56+00:00"
+            "time": "2018-08-11T11:30:25+00:00"
         },
         {
             "name": "czone-tech-packages/tax",
@@ -720,7 +720,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/tax.git",
-                "reference": "b0d52c5c80fc421ec6611e0ddea53599fd0ed3cd"
+                "reference": "91ed2b14632ba395b2c7d3265b58b817276e8e80"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -752,7 +752,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-04T08:51:42+00:00"
+            "time": "2018-08-13T09:22:11+00:00"
         },
         {
             "name": "czone-tech-packages/theme",
@@ -760,7 +760,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "24003c8f1ae1fe05899d1ea544217f309091c092"
+                "reference": "d76999403f51417473d7cb1d889dbe69eceabc7b"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -793,7 +793,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T13:19:27+00:00"
+            "time": "2018-08-08T11:48:34+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -1794,16 +1794,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v5.5.41",
+            "version": "v5.5.42",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "a2c54e6e69035111fa2709f9cdac55be811feb6b"
+                "reference": "6550ae917b0c49a5915a52cd7c7eafd16fc0b538"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/a2c54e6e69035111fa2709f9cdac55be811feb6b",
-                "reference": "a2c54e6e69035111fa2709f9cdac55be811feb6b",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/6550ae917b0c49a5915a52cd7c7eafd16fc0b538",
+                "reference": "6550ae917b0c49a5915a52cd7c7eafd16fc0b538",
                 "shasum": ""
             },
             "require": {
@@ -1924,7 +1924,7 @@
                 "framework",
                 "laravel"
             ],
-            "time": "2018-08-01T13:48:57+00:00"
+            "time": "2018-08-08T18:22:44+00:00"
         },
         {
             "name": "laravel/passport",
@@ -2128,16 +2128,16 @@
         },
         {
             "name": "lcobucci/jwt",
-            "version": "3.2.3",
+            "version": "3.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lcobucci/jwt.git",
-                "reference": "01da822b3c2982ca9f2a1234f802a3ec001527ec"
+                "reference": "c9704b751315d21735dc98d78d4f37bd73596da7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/01da822b3c2982ca9f2a1234f802a3ec001527ec",
-                "reference": "01da822b3c2982ca9f2a1234f802a3ec001527ec",
+                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/c9704b751315d21735dc98d78d4f37bd73596da7",
+                "reference": "c9704b751315d21735dc98d78d4f37bd73596da7",
                 "shasum": ""
             },
             "require": {
@@ -2182,7 +2182,7 @@
                 "JWS",
                 "jwt"
             ],
-            "time": "2018-07-29T14:38:43+00:00"
+            "time": "2018-08-03T11:23:50+00:00"
         },
         {
             "name": "league/event",
@@ -2510,16 +2510,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "1.32.0",
+            "version": "1.33.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/briannesbitt/Carbon.git",
-                "reference": "64563e2b9f69e4db1b82a60e81efa327a30ff343"
+                "reference": "55667c1007a99e82030874b1bb14d24d07108413"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/64563e2b9f69e4db1b82a60e81efa327a30ff343",
-                "reference": "64563e2b9f69e4db1b82a60e81efa327a30ff343",
+                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/55667c1007a99e82030874b1bb14d24d07108413",
+                "reference": "55667c1007a99e82030874b1bb14d24d07108413",
                 "shasum": ""
             },
             "require": {
@@ -2561,7 +2561,7 @@
                 "datetime",
                 "time"
             ],
-            "time": "2018-07-05T06:59:26+00:00"
+            "time": "2018-08-07T08:39:47+00:00"
         },
         {
             "name": "nexmo/client",
@@ -3242,20 +3242,22 @@
         },
         {
             "name": "psy/psysh",
-            "version": "v0.9.6",
+            "version": "v0.9.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bobthecow/psysh.git",
-                "reference": "4a2ce86f199d51b6e2524214dc06835e872f4fce"
+                "reference": "4f5b6c090948773a8bfeea6a0f07ab7d0b24e932"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/4a2ce86f199d51b6e2524214dc06835e872f4fce",
-                "reference": "4a2ce86f199d51b6e2524214dc06835e872f4fce",
+                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/4f5b6c090948773a8bfeea6a0f07ab7d0b24e932",
+                "reference": "4f5b6c090948773a8bfeea6a0f07ab7d0b24e932",
                 "shasum": ""
             },
             "require": {
                 "dnoegel/php-xdg-base-dir": "0.1",
+                "ext-json": "*",
+                "ext-tokenizer": "*",
                 "jakub-onderka/php-console-highlighter": "0.3.*",
                 "nikic/php-parser": "~1.3|~2.0|~3.0|~4.0",
                 "php": ">=5.4.0",
@@ -3310,7 +3312,7 @@
                 "interactive",
                 "shell"
             ],
-            "time": "2018-06-10T17:57:20+00:00"
+            "time": "2018-08-11T15:54:43+00:00"
         },
         {
             "name": "ramsey/uuid",
@@ -3987,25 +3989,28 @@
         },
         {
             "name": "symfony/polyfill-ctype",
-            "version": "v1.8.0",
+            "version": "v1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-ctype.git",
-                "reference": "7cc359f1b7b80fc25ed7796be7d96adc9b354bae"
+                "reference": "e3d826245268269cd66f8326bd8bc066687b4a19"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/7cc359f1b7b80fc25ed7796be7d96adc9b354bae",
-                "reference": "7cc359f1b7b80fc25ed7796be7d96adc9b354bae",
+                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/e3d826245268269cd66f8326bd8bc066687b4a19",
+                "reference": "e3d826245268269cd66f8326bd8bc066687b4a19",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.3.3"
             },
+            "suggest": {
+                "ext-ctype": "For best performance"
+            },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.8-dev"
+                    "dev-master": "1.9-dev"
                 }
             },
             "autoload": {
@@ -4038,20 +4043,20 @@
                 "polyfill",
                 "portable"
             ],
-            "time": "2018-04-30T19:57:29+00:00"
+            "time": "2018-08-06T14:22:27+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.8.0",
+            "version": "v1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "3296adf6a6454a050679cde90f95350ad604b171"
+                "reference": "d0cd638f4634c16d8df4508e847f14e9e43168b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/3296adf6a6454a050679cde90f95350ad604b171",
-                "reference": "3296adf6a6454a050679cde90f95350ad604b171",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/d0cd638f4634c16d8df4508e847f14e9e43168b8",
+                "reference": "d0cd638f4634c16d8df4508e847f14e9e43168b8",
                 "shasum": ""
             },
             "require": {
@@ -4063,7 +4068,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.8-dev"
+                    "dev-master": "1.9-dev"
                 }
             },
             "autoload": {
@@ -4097,30 +4102,30 @@
                 "portable",
                 "shim"
             ],
-            "time": "2018-04-26T10:06:28+00:00"
+            "time": "2018-08-06T14:22:27+00:00"
         },
         {
             "name": "symfony/polyfill-php70",
-            "version": "v1.8.0",
+            "version": "v1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-php70.git",
-                "reference": "77454693d8f10dd23bb24955cffd2d82db1007a6"
+                "reference": "1e24b0c4a56d55aaf368763a06c6d1c7d3194934"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php70/zipball/77454693d8f10dd23bb24955cffd2d82db1007a6",
-                "reference": "77454693d8f10dd23bb24955cffd2d82db1007a6",
+                "url": "https://api.github.com/repos/symfony/polyfill-php70/zipball/1e24b0c4a56d55aaf368763a06c6d1c7d3194934",
+                "reference": "1e24b0c4a56d55aaf368763a06c6d1c7d3194934",
                 "shasum": ""
             },
             "require": {
-                "paragonie/random_compat": "~1.0|~2.0",
+                "paragonie/random_compat": "~1.0|~2.0|~9.99",
                 "php": ">=5.3.3"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.8-dev"
+                    "dev-master": "1.9-dev"
                 }
             },
             "autoload": {
@@ -4156,7 +4161,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2018-04-26T10:06:28+00:00"
+            "time": "2018-08-06T14:22:27+00:00"
         },
         {
             "name": "symfony/process",
@@ -4702,16 +4707,16 @@
         },
         {
             "name": "zendframework/zend-diactoros",
-            "version": "1.8.4",
+            "version": "1.8.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zendframework/zend-diactoros.git",
-                "reference": "736ffa7c2bfa4a60e8a10acb316fa2ac456c5fba"
+                "reference": "3e4edb822c942f37ade0d09579cfbab11e2fee87"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zendframework/zend-diactoros/zipball/736ffa7c2bfa4a60e8a10acb316fa2ac456c5fba",
-                "reference": "736ffa7c2bfa4a60e8a10acb316fa2ac456c5fba",
+                "url": "https://api.github.com/repos/zendframework/zend-diactoros/zipball/3e4edb822c942f37ade0d09579cfbab11e2fee87",
+                "reference": "3e4edb822c942f37ade0d09579cfbab11e2fee87",
                 "shasum": ""
             },
             "require": {
@@ -4761,7 +4766,7 @@
                 "psr",
                 "psr-7"
             ],
-            "time": "2018-08-01T13:47:49+00:00"
+            "time": "2018-08-10T14:16:32+00:00"
         }
     ],
     "packages-dev": [
@@ -4771,12 +4776,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/generator.git",
-                "reference": "5826000cc052e9022982be58c17432749e806337"
+                "reference": "d049bf706128a5120fa1924e0f7dcacc07541aa4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fgenerator/repository/archive.zip?sha=5826000cc052e9022982be58c17432749e806337",
-                "reference": "5826000cc052e9022982be58c17432749e806337",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fgenerator/repository/archive.zip?sha=d049bf706128a5120fa1924e0f7dcacc07541aa4",
+                "reference": "d049bf706128a5120fa1924e0f7dcacc07541aa4",
                 "shasum": ""
             },
             "require": {
@@ -4809,7 +4814,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T11:19:08+00:00"
+            "time": "2018-08-09T10:19:38+00:00"
         },
         {
             "name": "doctrine/instantiator",
@@ -5457,16 +5462,16 @@
         },
         {
             "name": "phpspec/prophecy",
-            "version": "1.7.6",
+            "version": "1.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpspec/prophecy.git",
-                "reference": "33a7e3c4fda54e912ff6338c48823bd5c0f0b712"
+                "reference": "4ba436b55987b4bf311cb7c6ba82aa528aac0a06"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpspec/prophecy/zipball/33a7e3c4fda54e912ff6338c48823bd5c0f0b712",
-                "reference": "33a7e3c4fda54e912ff6338c48823bd5c0f0b712",
+                "url": "https://api.github.com/repos/phpspec/prophecy/zipball/4ba436b55987b4bf311cb7c6ba82aa528aac0a06",
+                "reference": "4ba436b55987b4bf311cb7c6ba82aa528aac0a06",
                 "shasum": ""
             },
             "require": {
@@ -5478,12 +5483,12 @@
             },
             "require-dev": {
                 "phpspec/phpspec": "^2.5|^3.2",
-                "phpunit/phpunit": "^4.8.35 || ^5.7 || ^6.5"
+                "phpunit/phpunit": "^4.8.35 || ^5.7 || ^6.5 || ^7.1"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.7.x-dev"
+                    "dev-master": "1.8.x-dev"
                 }
             },
             "autoload": {
@@ -5516,7 +5521,7 @@
                 "spy",
                 "stub"
             ],
-            "time": "2018-04-18T13:57:24+00:00"
+            "time": "2018-08-05T17:53:17+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -5769,16 +5774,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "7.3.0",
+            "version": "7.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "0b6b29faf95c03fd7867e866438b78d5692b6f03"
+                "reference": "f9b14c17860eccb440a0352a117a81eb754cff5a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/0b6b29faf95c03fd7867e866438b78d5692b6f03",
-                "reference": "0b6b29faf95c03fd7867e866438b78d5692b6f03",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/f9b14c17860eccb440a0352a117a81eb754cff5a",
+                "reference": "f9b14c17860eccb440a0352a117a81eb754cff5a",
                 "shasum": ""
             },
             "require": {
@@ -5849,7 +5854,7 @@
                 "testing",
                 "xunit"
             ],
-            "time": "2018-08-03T06:02:45+00:00"
+            "time": "2018-08-07T06:44:28+00:00"
         },
         {
             "name": "sebastian/code-unit-reverse-lookup",
