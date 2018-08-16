@@ -462,7 +462,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "8d5870fb4ae3f18f3c213933be9d12b42fdeb01f"
+                "reference": "5fc141ee74146c5967ec3689f8e95e096cb46c7e"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -500,7 +500,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-13T12:43:19+00:00"
+            "time": "2018-08-14T08:19:15+00:00"
         },
         {
             "name": "czone-tech-packages/newsletters",
@@ -594,7 +594,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/sales.git",
-                "reference": "af4a06d73ff07935f998065de53df8c8ff8e4aa2"
+                "reference": "8fffc93700c4aea1199e06f23c9259fc677b7cfe"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -626,7 +626,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-14T07:59:32+00:00"
+            "time": "2018-08-14T09:56:59+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -674,12 +674,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/shipping.git",
-                "reference": "2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0"
+                "reference": "24e0e7c32d8f672e386bceb61c671e9f7b138f62"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fshipping/repository/archive.zip?sha=2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0",
-                "reference": "2a1abf7077a9f543e6b6f9ebd3c3dff345f65de0",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fshipping/repository/archive.zip?sha=24e0e7c32d8f672e386bceb61c671e9f7b138f62",
+                "reference": "24e0e7c32d8f672e386bceb61c671e9f7b138f62",
                 "shasum": ""
             },
             "require": {
@@ -712,7 +712,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-11T11:30:25+00:00"
+            "time": "2018-08-14T09:21:38+00:00"
         },
         {
             "name": "czone-tech-packages/tax",
