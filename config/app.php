@@ -176,7 +176,7 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-	    //Czone\Blog\BlogServiceProvider::class
+	    Czone\Blog\BlogServiceProvider::class
 
     ],
 
