@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'templateBlog notouch'])
 @section('title')
-    Blogs
+    Blog
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
@@ -35,13 +35,13 @@
                                                             <div>
                                                                 @component('Blog::blog.elements.date', ['post' => $post])
                                                                 @endcomponent
-                                                                <h4><a href="{{ route('blogs.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
+                                                                <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                             </div>
 
                                                             <div class="blogs-image">
                                                                 @if($post->featured)
                                                                     <ul class="list-inline">
-                                                                        <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->featured->alt}}"></a></li>
+                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->featured->alt}}"></a></li>
                                                                     </ul>
                                                                 @endif
                                                             </div>
@@ -57,7 +57,7 @@
                                                                         <span>10</span> Comment </a>
                                                                 </li>
                                                                 <li class="post-action">
-                                                                    <a class="btn btn-1 enable hidden-xs" href="{{ route('blogs.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
+                                                                    <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
                                                                 </li>
                                                             </ul>
                                                         </div>

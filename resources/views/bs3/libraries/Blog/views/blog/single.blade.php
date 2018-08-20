@@ -9,8 +9,8 @@
             <div id="content" class="clearfix">
                 {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                        [
-                           'title' =>  'Blogs',
-                           'href'  =>  route('blogs.index')
+                           'title' =>  'Blog',
+                           'href'  =>  route('blog.index')
                        ],
                        [
                            'title' => $post->title,
@@ -38,7 +38,7 @@
                                                     <div class="blogs-image">
                                                         @if($post->featured)
                                                         <ul class="list-inline">
-                                                            <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->title}}"></a></li>
+                                                            <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->title}}"></a></li>
                                                         </ul>
                                                         @endif
                                                     </div>
@@ -52,8 +52,8 @@
                                                         <li class="author">{{$post->author->name}}</li>
                                                         <li>/</li>
                                                         <li class="comment">
-                                                            <a href="#">
-                                                                <span>3</span> Comment </a>
+                                                            <a href="#comments">
+                                                                <span>{{$post->comments->count()}}</span> Comment </a>
                                                         </li>
                                                         <li class="post-action hidden-xs">
                                                             <a class="btn btn-prev br" href="#" title="Previous Article"><i class="fa fa-chevron-left"></i></a>
@@ -72,17 +72,19 @@
                                                     <div id="comment-form" class="comments">
                                                         <h6 class="general-title">Leave a comment</h6>
                                                         <ul class="contact-form row list-unstyled">
-                                                           {{-- <li class="col-md-24">
-                                                                <label for="comment_author" class="control-label">Your name <span class="req">*</span></label>
-                                                                <input id="comment_author" name="comment[author]" class="form-control" type="text">
-                                                            </li>
-                                                            <li class="clearfix"></li>
+                                                            @if(!Auth::check('customers'))
+                                                                <li class="col-md-24">
+                                                                    <label for="comment_author" class="control-label">Your name <span class="req">*</span></label>
+                                                                    <input id="comment_author" name="name" class="form-control" type="text">
+                                                                </li>
+                                                                <li class="clearfix"></li>
 
-                                                            <li class="col-md-24">
-                                                                <label for="comment_email" class="control-label">Your email <span class="req">*</span></label>
-                                                                <input id="comment_email" name="comment[email]" class="form-control" type="text">
-                                                            </li>
-                                                            <li class="clearfix"></li>--}}
+                                                                <li class="col-md-24">
+                                                                    <label for="comment_email" class="control-label">Your email <span class="req">*</span></label>
+                                                                    <input id="comment_email" name="email" class="form-control" type="text">
+                                                                </li>
+                                                                <li class="clearfix"></li>
+                                                            @endif
 
                                                             <li class="col-md-24">
                                                                 <label for="comment_body" class="control-label">Your comment <span class="req">*</span></label>
@@ -105,49 +107,27 @@
                                     </article>
                                 </div>
                                 <div id="comments" class="comments">
-                                    <h6 class="title-comment">Comments (3)</h6>
-                                    <div class="row">
+                                    @if($post->comments->count())
+                                        <h6 class="title-comment">Comments ({{$post->comments->count()}})</h6>
+                                        @foreach($post->comments as $comment)
+                                        <div class="row">
                                         <div class="comment-head clearfix">
                                             <div class="post">
-                                                <span class="author">Post by <span class="bold">Jin 01</span></span>
-                                                <span class="date">on 30 Jun, 2015</span>
+                                                <span class="author">Post by <span class="bold">{{$comment->author?$comment->author->name:$comment->name}}</span></span>
+                                                <span class="date">on {{date('d M, Y', strtotime($comment->created_at))}}</span>
                                             </div>
                                             <div class="post-reply">
                                                 <button class="btn enable" onclick="window.location='#'" title="Add your thoughts">Reply</button>
                                             </div>
                                         </div>
                                         <div class="comment-content">
-                                            <p>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo dolore voluptas nulla pariatur ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+                                           {!! $comment->comment !!}
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="comment-head clearfix">
-                                            <div class="post">
-                                                <span class="author">Post by <span class="bold">Jin 01</span></span>
-                                                <span class="date">on 30 Jun, 2015</span>
-                                            </div>
-                                            <div class="post-reply">
-                                                <button class="btn enable" onclick="window.location='#'" title="Add your thoughts">Reply</button>
-                                            </div>
-                                        </div>
-                                        <div class="comment-content">
-                                            <p>Shoe street style leather tote oversized sweatshirt A.P.C. Prada Saffiano crop slipper denim shorts spearmint. Braid skirt round sunglasses seam.</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="comment-head clearfix">
-                                            <div class="post">
-                                                <span class="author">Post by <span class="bold">Jin 01</span></span>
-                                                <span class="date">on 30 Jun, 2015</span>
-                                            </div>
-                                            <div class="post-reply">
-                                                <button class="btn enable" onclick="window.location='#'" title="Add your thoughts">Reply</button>
-                                            </div>
-                                        </div>
-                                        <div class="comment-content">
-                                            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-                                        </div>
-                                    </div>
+                                        @endforeach
+                                    @else
+                                        <h6 class="title-comment">No Comments Yet</h6>
+                                    @endif
                                 </div>
                             </div>
                         </div>
