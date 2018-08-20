@@ -33,30 +33,31 @@
                                                     <div class="article-content col-md-24">
                                                         <div class="article-content-inner">
                                                             <div>
-                                                                <div class="date">
-                                                                    <p>
-                                                                        <small>{{date('M', strtotime($post->created_at))}}</small><span>{{date('j', strtotime($post->created_at))}}</span>
-                                                                    </p>
-                                                                </div>
-                                                                <h4><a href="{{url('/blogs/'.$post->slug)}}">{{$post->title}}</a></h4>
+                                                                @component('Blog::blog.elements.date', ['post' => $post])
+                                                                @endcomponent
+                                                                <h4><a href="{{ route('blogs.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                             </div>
+
                                                             <div class="blogs-image">
-                                                                <ul class="list-inline">
-                                                                    <li><a href="{{url('/blogs/'.$post->slug)}}"><img src="./assets/images/demo_870x580.png" alt=""></a></li>
-                                                                </ul>
+                                                                @if($post->featured)
+                                                                    <ul class="list-inline">
+                                                                        <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt=""></a></li>
+                                                                    </ul>
+                                                                @endif
                                                             </div>
+
                                                             <div class="intro">
                                                                 {!! $post->description !!}
                                                             </div>
                                                             <ul class="post list-inline">
-                                                                <li class="author">Jin Alkaid</li>
+                                                                <li class="author">{{$post->author->name}}</li>
                                                                 <li>/</li>
                                                                 <li class="comment">
                                                                     <a href="#">
                                                                         <span>10</span> Comment </a>
                                                                 </li>
                                                                 <li class="post-action">
-                                                                    <a class="btn btn-1 enable hidden-xs" href="#" title="Add your thoughts">Post Comment</a>
+                                                                    <a class="btn btn-1 enable hidden-xs" href="{{ route('blogs.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -71,6 +72,7 @@
 
 
                                 </div>
+                                {{--pagination--}}
                                 <div class="pagination clearfix">
                                     <ul class="list-inline">
                                         <li class="prev"><a class="disabled" href="javascript:;"><i class="fa fa-angle-double-left"></i>Previous</a></li>
@@ -80,6 +82,7 @@
                                         Showing 1 - 2 of 5 total
                                     </p>
                                 </div>
+                                {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
                             <div class="col-xs-24 col-sm-6 sidebar right-slidebar">
