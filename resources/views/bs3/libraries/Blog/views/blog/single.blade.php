@@ -64,40 +64,11 @@
                                                 @if(config('comments.allow'))
 
                                                     @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
-                                                   {!! BsForm::open(['route' => 'comments.add']) !!}
 
-                                                    {!! BsForm::hidden('commentable_id', $post->id) !!}
-                                                    {!! BsForm::hidden('commentable_type', $post->getTable()) !!}
+                                                    @component('Blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form', 'title' => 'Leave a comment'])
+                                                    @endcomponent
 
-                                                    <div id="comment-form" class="comments">
-                                                        <h6 class="general-title">Leave a comment</h6>
-                                                        <ul class="contact-form row list-unstyled">
-                                                            @if(!Auth::check('customers'))
-                                                                <li class="col-md-24">
-                                                                    <label for="comment_author" class="control-label">Your name <span class="req">*</span></label>
-                                                                    <input id="comment_author" name="name" class="form-control" type="text">
-                                                                </li>
-                                                                <li class="clearfix"></li>
 
-                                                                <li class="col-md-24">
-                                                                    <label for="comment_email" class="control-label">Your email <span class="req">*</span></label>
-                                                                    <input id="comment_email" name="email" class="form-control" type="text">
-                                                                </li>
-                                                                <li class="clearfix"></li>
-                                                            @endif
-
-                                                            <li class="col-md-24">
-                                                                <label for="comment_body" class="control-label">Your comment <span class="req">*</span></label>
-                                                                <textarea id="comment_body" name="comment" cols="40" rows="5" class="form-control"></textarea>
-                                                            </li>
-                                                            <li class="clearfix"></li>
-
-                                                            <li class="col-md-24 unpadding-top unpadding-bottom">
-                                                                <button type="submit" id="comment-submit" class="btn btn-1 unmargin">Post Comment</button>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    {!! BsForm::close() !!}
                                                     @else
                                                         You must be <a href="{{route('customers.login')}}">logged</a> in to post a comment.
                                                     @endif
@@ -117,7 +88,11 @@
                                                 <span class="date">on {{date('d M, Y', strtotime($comment->created_at))}}</span>
                                             </div>
                                             <div class="post-reply">
-                                                <button class="btn enable" onclick="window.location='#'" title="Add your thoughts">Reply</button>
+                                                <button class="btn enable" onclick="toggleCommentForm({{$comment->id}})" title="Add your thoughts">Reply</button>
+                                                @component('Blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable(), 'id' => 'comment-form-'.$comment->id, 'class' => 'hidden'])
+                                                @endcomponent
+
+
                                             </div>
                                         </div>
                                         <div class="comment-content">
@@ -137,3 +112,12 @@
         </div>
     </div>
 @endsection
+
+@push('script')
+<script>
+    function toggleCommentForm(id) {
+        console.log(id)
+        $('#comment-form-'+id).toggleClass('hidden')
+    }
+</script>
+@endpush
