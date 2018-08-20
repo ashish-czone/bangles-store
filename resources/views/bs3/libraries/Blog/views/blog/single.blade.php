@@ -38,7 +38,7 @@
                                                     <div class="blogs-image">
                                                         @if($post->featured)
                                                         <ul class="list-inline">
-                                                            <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt=""></a></li>
+                                                            <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->title}}"></a></li>
                                                         </ul>
                                                         @endif
                                                     </div>
@@ -61,32 +61,45 @@
                                                         </li>
                                                     </ul>
                                                 </footer>
-                                                <form method="post" action="/blogs/blogs/44831939-vel-illum-qui-dolorem-eum-fugiat/comments" id="article-44831939-comment-form" class="comment-form" accept-charset="UTF-8">
-                                                    <input value="new_comment" name="form_type" type="hidden"><input name="utf8" value="✓" type="hidden">
+                                                @if(config('comments.allow'))
+
+                                                    @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
+                                                   {!! BsForm::open(['route' => 'comments.add']) !!}
+
+                                                    {!! BsForm::hidden('commentable_id', $post->id) !!}
+                                                    {!! BsForm::hidden('commentable_type', $post->getTable()) !!}
+
                                                     <div id="comment-form" class="comments">
                                                         <h6 class="general-title">Leave a comment</h6>
                                                         <ul class="contact-form row list-unstyled">
-                                                            <li class="col-md-24">
+                                                           {{-- <li class="col-md-24">
                                                                 <label for="comment_author" class="control-label">Your name <span class="req">*</span></label>
                                                                 <input id="comment_author" name="comment[author]" class="form-control" type="text">
                                                             </li>
                                                             <li class="clearfix"></li>
+
                                                             <li class="col-md-24">
                                                                 <label for="comment_email" class="control-label">Your email <span class="req">*</span></label>
                                                                 <input id="comment_email" name="comment[email]" class="form-control" type="text">
                                                             </li>
-                                                            <li class="clearfix"></li>
+                                                            <li class="clearfix"></li>--}}
+
                                                             <li class="col-md-24">
                                                                 <label for="comment_body" class="control-label">Your comment <span class="req">*</span></label>
-                                                                <textarea id="comment_body" name="comment[body]" cols="40" rows="5" class="form-control"></textarea>
+                                                                <textarea id="comment_body" name="comment" cols="40" rows="5" class="form-control"></textarea>
                                                             </li>
                                                             <li class="clearfix"></li>
+
                                                             <li class="col-md-24 unpadding-top unpadding-bottom">
                                                                 <button type="submit" id="comment-submit" class="btn btn-1 unmargin">Post Comment</button>
                                                             </li>
                                                         </ul>
                                                     </div>
-                                                </form>
+                                                    {!! BsForm::close() !!}
+                                                    @else
+                                                        You must be <a href="{{route('customers.login')}}">logged</a> in to post a comment.
+                                                    @endif
+                                                @endif
                                             </div>
                                         </div>
                                     </article>

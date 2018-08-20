@@ -41,7 +41,7 @@
                                                             <div class="blogs-image">
                                                                 @if($post->featured)
                                                                     <ul class="list-inline">
-                                                                        <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt=""></a></li>
+                                                                        <li><a href="{{ route('blogs.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->featured->alt}}"></a></li>
                                                                     </ul>
                                                                 @endif
                                                             </div>
