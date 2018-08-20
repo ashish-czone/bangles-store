@@ -13,7 +13,7 @@
                            'href'  =>  route('home')
                        ],
                        [
-                           'title' => 'Blogs',
+                           'title' => 'Blog',
                            'href'  =>  '#'
                        ]
                ]) !!}
@@ -54,7 +54,7 @@
                                                                 <li>/</li>
                                                                 <li class="comment">
                                                                     <a href="#">
-                                                                        <span>10</span> Comment </a>
+                                                                        <span>{{$post->comments_count}}</span> Comment </a>
                                                                 </li>
                                                                 <li class="post-action">
                                                                     <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
@@ -73,15 +73,18 @@
 
                                 </div>
                                 {{--pagination--}}
-                                <div class="pagination clearfix">
-                                    <ul class="list-inline">
-                                        <li class="prev"><a class="disabled" href="javascript:;"><i class="fa fa-angle-double-left"></i>Previous</a></li>
-                                        <li class="next"><a href="#">Next<i class="fa fa-angle-double-right"></i></a></li>
-                                    </ul>
-                                    <p class="pagination-num-showing hidden-xs">
-                                        Showing 1 - 2 of 5 total
-                                    </p>
-                                </div>
+                                @if($posts->hasPages())
+                                    <div class="pagination clearfix">
+                                        <ul class="list-inline">
+                                            <li class="prev"><a class="disabled" href="{{$posts->previousPageUrl()}}"><i class="fa fa-angle-double-left"></i>Previous</a></li>
+                                            <li class="next"><a href="{{$posts->nextPageUrl()}}">Next<i class="fa fa-angle-double-right"></i></a></li>
+                                        </ul>
+                                        <p class="pagination-num-showing hidden-xs">
+                                            Showing {{$posts->currentPage()}} of {{$posts->total()}} total
+                                        </p>
+                                    </div>
+                                @endif
+
                                 {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
