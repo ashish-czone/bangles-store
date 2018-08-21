@@ -74,6 +74,10 @@
         "14": {
             "type": "vcs",
             "url": "git@gitlab.com:czone-tech-packages/shipping.git"
+        },
+        "15": {
+            "type": "vcs",
+            "url": "git@gitlab.com:czone-tech-packages/mobile-app.git"
         }
     },
     "require": {
@@ -88,6 +92,7 @@
         "czone-tech-packages/paytm-gateway": "dev-1.0-dev",
         "czone-tech-packages/shipping": "dev-1.0-dev",
         "czone-tech-packages/theme": "dev-1.0-dev",
+        "czone-tech-packages/mobile-app": "dev-1.0-dev",
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
         "laravel/passport": "~4.0",
