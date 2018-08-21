@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'templateBlog notouch'])
 @section('title')
-    Blogs
+    Blog
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
@@ -13,7 +13,7 @@
                            'href'  =>  route('home')
                        ],
                        [
-                           'title' => 'Blogs',
+                           'title' => 'Blog',
                            'href'  =>  '#'
                        ]
                ]) !!}
@@ -33,30 +33,31 @@
                                                     <div class="article-content col-md-24">
                                                         <div class="article-content-inner">
                                                             <div>
-                                                                <div class="date">
-                                                                    <p>
-                                                                        <small>{{date('M', strtotime($post->created_at))}}</small><span>{{date('j', strtotime($post->created_at))}}</span>
-                                                                    </p>
-                                                                </div>
-                                                                <h4><a href="{{url('/blogs/'.$post->slug)}}">{{$post->title}}</a></h4>
+                                                                @component('Blog::blog.elements.date', ['post' => $post])
+                                                                @endcomponent
+                                                                <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                             </div>
+
                                                             <div class="blogs-image">
-                                                                <ul class="list-inline">
-                                                                    <li><a href="{{url('/blogs/'.$post->slug)}}"><img src="./assets/images/demo_870x580.png" alt=""></a></li>
-                                                                </ul>
+                                                                @if($post->featured)
+                                                                    <ul class="list-inline">
+                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->featured->alt}}"></a></li>
+                                                                    </ul>
+                                                                @endif
                                                             </div>
+
                                                             <div class="intro">
                                                                 {!! $post->description !!}
                                                             </div>
                                                             <ul class="post list-inline">
-                                                                <li class="author">Jin Alkaid</li>
+                                                                <li class="author">{{$post->author->name}}</li>
                                                                 <li>/</li>
                                                                 <li class="comment">
                                                                     <a href="#">
-                                                                        <span>10</span> Comment </a>
+                                                                        <span>{{$post->comments_count}}</span> Comment </a>
                                                                 </li>
                                                                 <li class="post-action">
-                                                                    <a class="btn btn-1 enable hidden-xs" href="#" title="Add your thoughts">Post Comment</a>
+                                                                    <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -71,15 +72,20 @@
 
 
                                 </div>
-                                <div class="pagination clearfix">
-                                    <ul class="list-inline">
-                                        <li class="prev"><a class="disabled" href="javascript:;"><i class="fa fa-angle-double-left"></i>Previous</a></li>
-                                        <li class="next"><a href="#">Next<i class="fa fa-angle-double-right"></i></a></li>
-                                    </ul>
-                                    <p class="pagination-num-showing hidden-xs">
-                                        Showing 1 - 2 of 5 total
-                                    </p>
-                                </div>
+                                {{--pagination--}}
+                                @if($posts->hasPages())
+                                    <div class="pagination clearfix">
+                                        <ul class="list-inline">
+                                            <li class="prev"><a class="disabled" href="{{$posts->previousPageUrl()}}"><i class="fa fa-angle-double-left"></i>Previous</a></li>
+                                            <li class="next"><a href="{{$posts->nextPageUrl()}}">Next<i class="fa fa-angle-double-right"></i></a></li>
+                                        </ul>
+                                        <p class="pagination-num-showing hidden-xs">
+                                            Showing {{$posts->currentPage()}} of {{$posts->total()}} total
+                                        </p>
+                                    </div>
+                                @endif
+
+                                {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
                             <div class="col-xs-24 col-sm-6 sidebar right-slidebar">
