@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "71d8134060c9d89726d4e0d47a079579",
+    "content-hash": "bf1ef78868c5db4ac6c4c0890d27603b",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -397,7 +397,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "9d73240b7f059b9946b4b5d43d0a96c748d110bd"
+                "reference": "2c303e459df0d2ff4b63c7f593c55792a78fe598"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -454,7 +454,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-14T07:48:25+00:00"
+            "time": "2018-08-21T09:03:25+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -462,7 +462,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "5fc141ee74146c5967ec3689f8e95e096cb46c7e"
+                "reference": "27849a7229be885ab9912345df94093cf6526a8a"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -500,7 +500,53 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-14T08:19:15+00:00"
+            "time": "2018-08-21T09:03:25+00:00"
+        },
+        {
+            "name": "czone-tech-packages/mobile-app",
+            "version": "dev-1.0-dev",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/mobile-app.git",
+                "reference": "7372f5bb0a7a5e8439fd36271443e96fddef3c69"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fmobile-app/repository/archive.zip?sha=7372f5bb0a7a5e8439fd36271443e96fddef3c69",
+                "reference": "7372f5bb0a7a5e8439fd36271443e96fddef3c69",
+                "shasum": ""
+            },
+            "require": {
+                "czone-tech-packages/core": "dev-1.0-dev"
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\MobileApp\\MobileAppServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\MobileApp\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "The platform to make it easier to write complex bespoke applications",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-08-21T09:27:04+00:00"
         },
         {
             "name": "czone-tech-packages/newsletters",
@@ -1135,16 +1181,16 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "2.1.4",
+            "version": "2.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "8790f594151ca6a2010c6218e09d96df67173ad3"
+                "reference": "54859fabea8b3beecbb1a282888d5c990036b9e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/8790f594151ca6a2010c6218e09d96df67173ad3",
-                "reference": "8790f594151ca6a2010c6218e09d96df67173ad3",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/54859fabea8b3beecbb1a282888d5c990036b9e3",
+                "reference": "54859fabea8b3beecbb1a282888d5c990036b9e3",
                 "shasum": ""
             },
             "require": {
@@ -1188,7 +1234,7 @@
                 "validation",
                 "validator"
             ],
-            "time": "2018-04-10T10:11:19+00:00"
+            "time": "2018-08-16T20:49:45+00:00"
         },
         {
             "name": "elibyy/tcpdf-laravel",
@@ -6523,6 +6569,7 @@
         "czone-tech-packages/paytm-gateway": 20,
         "czone-tech-packages/shipping": 20,
         "czone-tech-packages/theme": 20,
+        "czone-tech-packages/mobile-app": 20,
         "czone-tech-packages/generator": 20
     },
     "prefer-stable": true,
