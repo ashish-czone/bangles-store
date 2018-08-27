@@ -519,12 +519,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/comments.git",
-                "reference": "3b0a0a23f667d2e269142e7bcd33489ba584a7a7"
+                "reference": "65d029985a26ee67cecde9da0c76864b24c10125"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fcomments/repository/archive.zip?sha=3b0a0a23f667d2e269142e7bcd33489ba584a7a7",
-                "reference": "3b0a0a23f667d2e269142e7bcd33489ba584a7a7",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fcomments/repository/archive.zip?sha=65d029985a26ee67cecde9da0c76864b24c10125",
+                "reference": "65d029985a26ee67cecde9da0c76864b24c10125",
                 "shasum": ""
             },
             "require": {
@@ -557,7 +557,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-08T09:44:22+00:00"
+            "time": "2018-08-27T11:56:34+00:00"
         },
         {
             "name": "czone-tech-packages/core",

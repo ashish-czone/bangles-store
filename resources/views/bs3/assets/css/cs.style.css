@@ -191,7 +191,7 @@ header#top.affix #umbrella .cart-link:after{margin-top:17px;}
 .home-slider-wrapper .camera_cta_2 a,
 .home-slider-wrapper .camera_cta_3 a,
 .home-slider-wrapper .camera_cta_4 a,
-.home-slider-wrapper .camera_cta_5 a{font-size:15px;font-family:'Lato', sans-serif;font-weight:400;text-transform:uppercase;border:1px solid #362f2d;border-radius:3px;padding:0 35px;height:50px;color:#ffffff;background-color:#362f2d;line-height:50px;letter-spacing:0.05em;}
+.home-slider-wrapper .camera_cta_5 a{font-size:13px;font-family:'Lato', sans-serif;font-weight:400;text-transform:uppercase;border:1px solid #362f2d;border-radius:3px;padding:0 15px;height:35px;color:#ffffff;background-color:#362f2d;line-height:35px;letter-spacing:0.05em;}
 .home-slider-wrapper .camera_title_4,
 .home-slider-wrapper .camera_caption_4{top:75%;width:100%;text-align:center;left:0;right:0;}
 .home-slider-wrapper .camera_caption_4 div{margin:0 auto;text-align:center;width:54%;font-weight:500;}
