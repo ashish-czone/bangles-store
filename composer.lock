@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "754cc0e2cdc8cc7e6312681b1531add3",
+    "content-hash": "2f499545a0530620aa2f15e06a7f1f4f",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -428,12 +428,58 @@
             "time": "2018-08-09T05:45:40+00:00"
         },
         {
+            "name": "czone-tech-packages/blog",
+            "version": "dev-1.0-dev",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:czone-tech-packages/blog.git",
+                "reference": "eb27c479a0f6f8219a1eaae8f4442e3ed36af46f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fblog/repository/archive.zip?sha=eb27c479a0f6f8219a1eaae8f4442e3ed36af46f",
+                "reference": "eb27c479a0f6f8219a1eaae8f4442e3ed36af46f",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.0"
+            },
+            "type": "laravel-library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Czone\\Blog\\BlogServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Czone\\Blog\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Ashish Goel",
+                    "email": "ashish@czonetechnologies.com"
+                }
+            ],
+            "description": "Package",
+            "homepage": "http://www.czonetechnologies.com",
+            "time": "2018-08-27T11:30:42+00:00"
+        },
+        {
             "name": "czone-tech-packages/cms",
             "version": "dev-1.0-dev",
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/cms.git",
-                "reference": "060665f661070d4faaed7347087958403b273e17"
+                "reference": "d0c0589f9eddbfd82809aa50f3ceae11988e6cbc"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -465,7 +511,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-03T11:10:52+00:00"
+            "time": "2018-08-22T11:25:47+00:00"
         },
         {
             "name": "czone-tech-packages/comments",
@@ -519,7 +565,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "2c303e459df0d2ff4b63c7f593c55792a78fe598"
+                "reference": "8a75ebf8ebe5879a4a1aa0b527a8bcee22fdf0c1"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -576,7 +622,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-21T09:03:25+00:00"
+            "time": "2018-08-27T11:14:15+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -584,7 +630,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "27849a7229be885ab9912345df94093cf6526a8a"
+                "reference": "3d226ef9f51433c0596e8e206bd4a2c33f768b23"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -622,7 +668,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-21T09:03:25+00:00"
+            "time": "2018-08-27T11:09:42+00:00"
         },
         {
             "name": "czone-tech-packages/mobile-app",
@@ -762,7 +808,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/sales.git",
-                "reference": "8fffc93700c4aea1199e06f23c9259fc677b7cfe"
+                "reference": "b2bf02452a815174c22d67909d37360f6055e10d"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -794,7 +840,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-14T09:56:59+00:00"
+            "time": "2018-08-27T11:09:44+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -928,7 +974,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "d76999403f51417473d7cb1d889dbe69eceabc7b"
+                "reference": "7c89e0384981d87687127350cb7aaab3833c6184"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -961,7 +1007,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-08T11:48:34+00:00"
+            "time": "2018-08-27T09:41:01+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",
@@ -2404,16 +2450,16 @@
         },
         {
             "name": "league/flysystem",
-            "version": "1.0.45",
+            "version": "1.0.46",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/flysystem.git",
-                "reference": "a99f94e63b512d75f851b181afcdf0ee9ebef7e6"
+                "reference": "f3e0d925c18b92cf3ce84ea5cc58d62a1762a2b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/a99f94e63b512d75f851b181afcdf0ee9ebef7e6",
-                "reference": "a99f94e63b512d75f851b181afcdf0ee9ebef7e6",
+                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/f3e0d925c18b92cf3ce84ea5cc58d62a1762a2b2",
+                "reference": "f3e0d925c18b92cf3ce84ea5cc58d62a1762a2b2",
                 "shasum": ""
             },
             "require": {
@@ -2425,7 +2471,7 @@
             "require-dev": {
                 "ext-fileinfo": "*",
                 "phpspec/phpspec": "^3.4",
-                "phpunit/phpunit": "^5.7"
+                "phpunit/phpunit": "^5.7.10"
             },
             "suggest": {
                 "ext-fileinfo": "Required for MimeType",
@@ -2484,7 +2530,7 @@
                 "sftp",
                 "storage"
             ],
-            "time": "2018-05-07T08:44:23+00:00"
+            "time": "2018-08-22T07:45:22+00:00"
         },
         {
             "name": "league/oauth2-server",
@@ -5998,16 +6044,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "7.3.1",
+            "version": "7.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "f9b14c17860eccb440a0352a117a81eb754cff5a"
+                "reference": "34705f81bddc3f505b9599a2ef96e2b4315ba9b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/f9b14c17860eccb440a0352a117a81eb754cff5a",
-                "reference": "f9b14c17860eccb440a0352a117a81eb754cff5a",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/34705f81bddc3f505b9599a2ef96e2b4315ba9b8",
+                "reference": "34705f81bddc3f505b9599a2ef96e2b4315ba9b8",
                 "shasum": ""
             },
             "require": {
@@ -6078,7 +6124,7 @@
                 "testing",
                 "xunit"
             ],
-            "time": "2018-08-07T06:44:28+00:00"
+            "time": "2018-08-22T06:39:21+00:00"
         },
         {
             "name": "sebastian/code-unit-reverse-lookup",
@@ -6748,6 +6794,7 @@
         "czone-tech-packages/paytm-gateway": 20,
         "czone-tech-packages/shipping": 20,
         "czone-tech-packages/theme": 20,
+        "czone-tech-packages/blog": 20,
         "czone-tech-packages/generator": 20
     },
     "prefer-stable": true,

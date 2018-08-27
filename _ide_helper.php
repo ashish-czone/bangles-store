@@ -1,7 +1,7 @@
 <?php
 /**
  * A helper file for Laravel 5, to provide autocomplete information to your IDE
- * Generated for Laravel 5.5.39 on 2018-07-02 11:54:28.
+ * Generated for Laravel 5.5.42 on 2018-08-27 12:11:27.
  *
  * This file should not be included in your code, only analyzed by your IDE!
  *
@@ -7877,7 +7877,7 @@ namespace Illuminate\Support\Facades {
          * Gets the mime type associated with the format.
          *
          * @param string $format The format
-         * @return string The associated mime type (null if not found)
+         * @return string|null The associated mime type (null if not found)
          * @static 
          */ 
         public static function getMimeType($format)
@@ -14406,60 +14406,934 @@ namespace Czone\Core\Api {
  
 }
 
-namespace Intervention\Image\Facades { 
+namespace Elibyy\TCPDF\Facades { 
 
-    class Image {
+    class TCPDF {
         
         /**
-         * Overrides configuration settings
+         * 
          *
-         * @param array $config
          * @static 
          */ 
-        public static function configure($config = array())
+        public static function reset()
         {
-            return \Intervention\Image\ImageManager::configure($config);
+            return \Elibyy\TCPDF\TCPDF::reset();
         }
         
         /**
-         * Initiates an Image instance from different input types
+         * 
          *
-         * @param mixed $data
-         * @return \Intervention\Image\Image 
          * @static 
          */ 
-        public static function make($data)
+        public static function changeFormat($format)
         {
-            return \Intervention\Image\ImageManager::make($data);
+            return \Elibyy\TCPDF\TCPDF::changeFormat($format);
         }
         
         /**
-         * Creates an empty image canvas
+         * 
          *
-         * @param integer $width
-         * @param integer $height
-         * @param mixed $background
-         * @return \Intervention\Image\Image 
          * @static 
          */ 
-        public static function canvas($width, $height, $background = null)
+        public static function setHeaderCallback($headerCallback)
         {
-            return \Intervention\Image\ImageManager::canvas($width, $height, $background);
+            return \Elibyy\TCPDF\TCPDF::setHeaderCallback($headerCallback);
         }
         
         /**
-         * Create new cached image and run callback
-         * (requires additional package intervention/imagecache)
+         * 
          *
-         * @param \Closure $callback
-         * @param integer $lifetime
-         * @param boolean $returnObj
-         * @return \Image 
          * @static 
          */ 
-        public static function cache($callback, $lifetime = null, $returnObj = false)
+        public static function setFooterCallback($footerCallback)
         {
-            return \Intervention\Image\ImageManager::cache($callback, $lifetime, $returnObj);
+            return \Elibyy\TCPDF\TCPDF::setFooterCallback($footerCallback);
+        }
+         
+    }
+ 
+}
+
+namespace Czone\Core\Api\Facades { 
+
+    class BootstrapForm {
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function dateTimePicker($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::dateTimePicker($name, $label, $value, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function datePicker($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::datePicker($name, $label, $value, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @author https://github.com/blueimp/jQuery-File-Upload
+         * @static 
+         */ 
+        public static function fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData = null, $galleryOptions = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData, $galleryOptions);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function autocomplete($name, $label, $value, $dataSource, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::autocomplete($name, $label, $value, $dataSource, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function editableSelect($name, $list, $selected, $url, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::editableSelect($name, $list, $selected, $url, $options);
+        }
+        
+        /**
+         * Create an addon text element.
+         *
+         * @param string $text
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonSelect($name, $list = array(), $selected = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::addonSelect($name, $list, $selected, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function range($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::range($name, $label, $value, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function numericStepper($name, $value = 1, $min = 1, $max = 10, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::numericStepper($name, $value, $min, $max, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function editor($name, $label = null, $value = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::editor($name, $label, $value, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function morphableSelect()
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::morphableSelect();
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function select2($name, $label, $list, $selected, $optionAttributes, $select2Attributes = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::select2($name, $label, $list, $selected, $optionAttributes, $select2Attributes);
+        }
+        
+        /**
+         * Create a select box field.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $list
+         * @param string $selected
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function select($name, $label = null, $list = array(), $selected = null, $selectAttributes = array(), $optionAttributes = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::select($name, $label, $list, $selected, $selectAttributes, $optionAttributes);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function hierarchicalCheckboxes($name, $label, $choices, $checkedValues = array(), $inline = false, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::hierarchicalCheckboxes($name, $label, $choices, $checkedValues, $inline, $options);
+        }
+        
+        /**
+         * Create a collection of Bootstrap checkboxes with label and checkbox as siblings
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $choices
+         * @param array $checkedValues
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxes2($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array(), $labelOptions = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::checkboxes2($name, $label, $choices, $checkedValues, $inline, $options, $labelOptions);
+        }
+        
+        /**
+         * Create a single Bootstrap checkbox element.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxElement2($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array(), $labelOptions = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::checkboxElement2($name, $label, $value, $checked, $inline, $options, $labelOptions);
+        }
+        
+        /**
+         * Create a single Bootstrap checkbox element.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxElement($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::checkboxElement($name, $label, $value, $checked, $inline, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function checkbox($name, $label = null, $value = 1, $checked = null, $options = array())
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::checkbox($name, $label, $value, $checked, $options);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function address($prefix = null, $label = null)
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::address($prefix, $label);
+        }
+        
+        /**
+         * Get the first error for a given field, using the provided
+         * format, defaulting to the normal Bootstrap 3 format.
+         *
+         * @param string $field
+         * @param string $format
+         * @return mixed 
+         * @static 
+         */ 
+        public static function getFieldError($field, $format = '<span class="invalid-feedback text-danger">:message</span>')
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::getFieldError($field, $format);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function getFieldClass($name, $class = '')
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::getFieldClass($name, $class);
+        }
+        
+        /**
+         * 
+         *
+         * @static 
+         */ 
+        public static function getValueAttribute($name, $value = null)
+        {
+            return \Czone\Core\Api\Classes\BootstrapForm::getValueAttribute($name, $value);
+        }
+        
+        /**
+         * Open a form while passing a model and the routes for storing or updating
+         * the model. This will set the correct route along with the correct
+         * method.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function open($options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::open($options);
+        }
+        
+        /**
+         * Reset and close the form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function close()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::close();
+        }
+        
+        /**
+         * Open a vertical (standard) Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function vertical($options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::vertical($options);
+        }
+        
+        /**
+         * Open an inline Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function inline($options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::inline($options);
+        }
+        
+        /**
+         * Open a horizontal Bootstrap form.
+         *
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function horizontal($options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::horizontal($options);
+        }
+        
+        /**
+         * Create a Bootstrap static field.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function staticField($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::staticField($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap text field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function text($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::text($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap email field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function email($name = 'email', $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::email($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap URL field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function url($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::url($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap tel field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function tel($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::tel($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap number field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function number($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::number($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap date field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function date($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::date($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap email time input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function time($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::time($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap textarea field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function textarea($name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::textarea($name, $label, $value, $options);
+        }
+        
+        /**
+         * Create a Bootstrap password field input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function password($name = 'password', $label = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::password($name, $label, $options);
+        }
+        
+        /**
+         * Create a collection of Bootstrap checkboxes.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $choices
+         * @param array $checkedValues
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function checkboxes($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::checkboxes($name, $label, $choices, $checkedValues, $inline, $options);
+        }
+        
+        /**
+         * Create a Bootstrap radio input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radio($name, $label = null, $value = null, $checked = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::radio($name, $label, $value, $checked, $options);
+        }
+        
+        /**
+         * Create a single Bootstrap radio input.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param bool $checked
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radioElement($name, $label = null, $value = null, $checked = null, $inline = false, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::radioElement($name, $label, $value, $checked, $inline, $options);
+        }
+        
+        /**
+         * Create a collection of Bootstrap radio inputs.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $choices
+         * @param string $checkedValue
+         * @param bool $inline
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function radios($name, $label = null, $choices = array(), $checkedValue = null, $inline = false, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::radios($name, $label, $choices, $checkedValue, $inline, $options);
+        }
+        
+        /**
+         * Create a Bootstrap label.
+         *
+         * @param string $name
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function label($name, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::label($name, $value, $options);
+        }
+        
+        /**
+         * Create a Boostrap submit button.
+         *
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function submit($value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::submit($value, $options);
+        }
+        
+        /**
+         * Create a Boostrap button.
+         *
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function button($value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::button($value, $options);
+        }
+        
+        /**
+         * Create a Boostrap file upload button.
+         *
+         * @param string $name
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function file($name, $label = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::file($name, $label, $options);
+        }
+        
+        /**
+         * Create the input group for an element with the correct classes for errors.
+         *
+         * @param string $type
+         * @param string $name
+         * @param string $label
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function input($type, $name, $label = null, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::input($type, $name, $label, $value, $options);
+        }
+        
+        /**
+         * Create an addon button element.
+         *
+         * @param string $label
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonButton($label, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::addonButton($label, $options);
+        }
+        
+        /**
+         * Create an addon text element.
+         *
+         * @param string $text
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonText($text, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::addonText($text, $options);
+        }
+        
+        /**
+         * Create an addon icon element.
+         *
+         * @param string $icon
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function addonIcon($icon, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::addonIcon($icon, $options);
+        }
+        
+        /**
+         * Create a hidden field.
+         *
+         * @param string $name
+         * @param string $value
+         * @param array $options
+         * @return string 
+         * @static 
+         */ 
+        public static function hidden($name, $value = null, $options = array())
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::hidden($name, $value, $options);
+        }
+        
+        /**
+         * Get a form group with or without a label.
+         *
+         * @param string $name
+         * @param string $label
+         * @param string $element
+         * @return string 
+         * @static 
+         */ 
+        public static function getFormGroup($name, $label, $wrapperElement)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getFormGroup($name, $label, $wrapperElement);
+        }
+        
+        /**
+         * Get the form type.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getType()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getType();
+        }
+        
+        /**
+         * Determine if the form is of a horizontal type.
+         *
+         * @return bool 
+         * @static 
+         */ 
+        public static function isHorizontal()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::isHorizontal();
+        }
+        
+        /**
+         * Set the form type.
+         *
+         * @param string $type
+         * @return void 
+         * @static 
+         */ 
+        public static function setType($type)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::setType($type);
+        }
+        
+        /**
+         * Get the column class for the left column of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getLeftColumnClass()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getLeftColumnClass();
+        }
+        
+        /**
+         * Set the column class for the left column of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setLeftColumnClass($class)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::setLeftColumnClass($class);
+        }
+        
+        /**
+         * Get the column class for the left column offset of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getLeftColumnOffsetClass()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getLeftColumnOffsetClass();
+        }
+        
+        /**
+         * Set the column class for the left column offset of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setLeftColumnOffsetClass($class)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::setLeftColumnOffsetClass($class);
+        }
+        
+        /**
+         * Get the column class for the right column of a horizontal form.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getRightColumnClass()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getRightColumnClass();
+        }
+        
+        /**
+         * Set the column class for the right column of a horizontal form.
+         *
+         * @param string $class
+         * @return void 
+         * @static 
+         */ 
+        public static function setRightColumnClass($class)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::setRightColumnClass($class);
+        }
+        
+        /**
+         * Get the icon prefix.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getIconPrefix()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getIconPrefix();
+        }
+        
+        /**
+         * Get the error class.
+         *
+         * @return string 
+         * @static 
+         */ 
+        public static function getErrorClass()
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::getErrorClass();
+        }
+        
+        /**
+         * Flatten arrayed field names to work with the validator, including removing "[]",
+         * and converting nested arrays like "foo[bar][baz]" to "foo.bar.baz".
+         *
+         * @param string $field
+         * @return string 
+         * @static 
+         */ 
+        public static function flattenFieldName($field)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::flattenFieldName($field);
+        }
+        
+        /**
+         * Register a custom macro.
+         *
+         * @param string $name
+         * @param object|callable $macro
+         * @return void 
+         * @static 
+         */ 
+        public static function macro($name, $macro)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::macro($name, $macro);
+        }
+        
+        /**
+         * Mix another object into the class.
+         *
+         * @param object $mixin
+         * @return void 
+         * @static 
+         */ 
+        public static function mixin($mixin)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            \Czone\Core\Api\Classes\BootstrapForm::mixin($mixin);
+        }
+        
+        /**
+         * Checks if macro is registered.
+         *
+         * @param string $name
+         * @return bool 
+         * @static 
+         */ 
+        public static function hasMacro($name)
+        {
+            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
+            return \Czone\Core\Api\Classes\BootstrapForm::hasMacro($name);
         }
          
     }
@@ -14651,54 +15525,6 @@ namespace DaveJamesMiller\Breadcrumbs\Facades {
         public static function hasMacro($name)
         {
             return \DaveJamesMiller\Breadcrumbs\BreadcrumbsManager::hasMacro($name);
-        }
-         
-    }
- 
-}
-
-namespace Elibyy\TCPDF\Facades { 
-
-    class TCPDF {
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function reset()
-        {
-            return \Elibyy\TCPDF\TCPDF::reset();
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function changeFormat($format)
-        {
-            return \Elibyy\TCPDF\TCPDF::changeFormat($format);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function setHeaderCallback($headerCallback)
-        {
-            return \Elibyy\TCPDF\TCPDF::setHeaderCallback($headerCallback);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function setFooterCallback($footerCallback)
-        {
-            return \Elibyy\TCPDF\TCPDF::setFooterCallback($footerCallback);
         }
          
     }
@@ -14922,548 +15748,61 @@ namespace Igaster\LaravelTheme\Facades {
  
 }
 
-namespace Barryvdh\Debugbar { 
+namespace Intervention\Image\Facades { 
 
-    class Facade {
+    class Image {
         
         /**
-         * Enable the Debugbar and boot, if not already booted.
+         * Overrides configuration settings
          *
+         * @param array $config
+         * @return self 
          * @static 
          */ 
-        public static function enable()
+        public static function configure($config = array())
         {
-            return \Barryvdh\Debugbar\LaravelDebugbar::enable();
+            return \Intervention\Image\ImageManager::configure($config);
         }
         
         /**
-         * Boot the debugbar (add collectors, renderer and listener)
+         * Initiates an Image instance from different input types
          *
+         * @param mixed $data
+         * @return \Intervention\Image\Image 
          * @static 
          */ 
-        public static function boot()
+        public static function make($data)
         {
-            return \Barryvdh\Debugbar\LaravelDebugbar::boot();
+            return \Intervention\Image\ImageManager::make($data);
         }
         
         /**
-         * 
+         * Creates an empty image canvas
          *
+         * @param int $width
+         * @param int $height
+         * @param mixed $background
+         * @return \Intervention\Image\Image 
          * @static 
          */ 
-        public static function shouldCollect($name, $default = false)
+        public static function canvas($width, $height, $background = null)
         {
-            return \Barryvdh\Debugbar\LaravelDebugbar::shouldCollect($name, $default);
+            return \Intervention\Image\ImageManager::canvas($width, $height, $background);
         }
         
         /**
-         * Adds a data collector
+         * Create new cached image and run callback
+         * (requires additional package intervention/imagecache)
          *
-         * @param \Barryvdh\Debugbar\DataCollectorInterface $collector
-         * @throws DebugBarException
-         * @return $this 
+         * @param \Closure $callback
+         * @param int $lifetime
+         * @param boolean $returnObj
+         * @return \Image 
          * @static 
          */ 
-        public static function addCollector($collector)
+        public static function cache($callback, $lifetime = null, $returnObj = false)
         {
-            return \Barryvdh\Debugbar\LaravelDebugbar::addCollector($collector);
-        }
-        
-        /**
-         * Handle silenced errors
-         *
-         * @param $level
-         * @param $message
-         * @param string $file
-         * @param int $line
-         * @param array $context
-         * @throws \ErrorException
-         * @static 
-         */ 
-        public static function handleError($level, $message, $file = '', $line = 0, $context = array())
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::handleError($level, $message, $file, $line, $context);
-        }
-        
-        /**
-         * Starts a measure
-         *
-         * @param string $name Internal name, used to stop the measure
-         * @param string $label Public name
-         * @static 
-         */ 
-        public static function startMeasure($name, $label = null)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::startMeasure($name, $label);
-        }
-        
-        /**
-         * Stops a measure
-         *
-         * @param string $name
-         * @static 
-         */ 
-        public static function stopMeasure($name)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::stopMeasure($name);
-        }
-        
-        /**
-         * Adds an exception to be profiled in the debug bar
-         *
-         * @param \Exception $e
-         * @deprecated in favor of addThrowable
-         * @static 
-         */ 
-        public static function addException($e)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::addException($e);
-        }
-        
-        /**
-         * Adds an exception to be profiled in the debug bar
-         *
-         * @param \Exception $e
-         * @static 
-         */ 
-        public static function addThrowable($e)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::addThrowable($e);
-        }
-        
-        /**
-         * Returns a JavascriptRenderer for this instance
-         *
-         * @param string $baseUrl
-         * @param string $basePathng
-         * @return \Barryvdh\Debugbar\JavascriptRenderer 
-         * @static 
-         */ 
-        public static function getJavascriptRenderer($baseUrl = null, $basePath = null)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::getJavascriptRenderer($baseUrl, $basePath);
-        }
-        
-        /**
-         * Modify the response and inject the debugbar (or data in headers)
-         *
-         * @param \Symfony\Component\HttpFoundation\Request $request
-         * @param \Symfony\Component\HttpFoundation\Response $response
-         * @return \Symfony\Component\HttpFoundation\Response 
-         * @static 
-         */ 
-        public static function modifyResponse($request, $response)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::modifyResponse($request, $response);
-        }
-        
-        /**
-         * Check if the Debugbar is enabled
-         *
-         * @return boolean 
-         * @static 
-         */ 
-        public static function isEnabled()
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::isEnabled();
-        }
-        
-        /**
-         * Collects the data from the collectors
-         *
-         * @return array 
-         * @static 
-         */ 
-        public static function collect()
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::collect();
-        }
-        
-        /**
-         * Injects the web debug toolbar into the given Response.
-         *
-         * @param \Symfony\Component\HttpFoundation\Response $response A Response instance
-         * Based on https://github.com/symfony/WebProfilerBundle/blob/master/EventListener/WebDebugToolbarListener.php
-         * @static 
-         */ 
-        public static function injectDebugbar($response)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::injectDebugbar($response);
-        }
-        
-        /**
-         * Disable the Debugbar
-         *
-         * @static 
-         */ 
-        public static function disable()
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::disable();
-        }
-        
-        /**
-         * Adds a measure
-         *
-         * @param string $label
-         * @param float $start
-         * @param float $end
-         * @static 
-         */ 
-        public static function addMeasure($label, $start, $end)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::addMeasure($label, $start, $end);
-        }
-        
-        /**
-         * Utility function to measure the execution of a Closure
-         *
-         * @param string $label
-         * @param \Closure $closure
-         * @static 
-         */ 
-        public static function measure($label, $closure)
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::measure($label, $closure);
-        }
-        
-        /**
-         * Collect data in a CLI request
-         *
-         * @return array 
-         * @static 
-         */ 
-        public static function collectConsole()
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::collectConsole();
-        }
-        
-        /**
-         * Adds a message to the MessagesCollector
-         * 
-         * A message can be anything from an object to a string
-         *
-         * @param mixed $message
-         * @param string $label
-         * @static 
-         */ 
-        public static function addMessage($message, $label = 'info')
-        {
-            return \Barryvdh\Debugbar\LaravelDebugbar::addMessage($message, $label);
-        }
-        
-        /**
-         * Checks if a data collector has been added
-         *
-         * @param string $name
-         * @return boolean 
-         * @static 
-         */ 
-        public static function hasCollector($name)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::hasCollector($name);
-        }
-        
-        /**
-         * Returns a data collector
-         *
-         * @param string $name
-         * @return \DebugBar\DataCollectorInterface 
-         * @throws DebugBarException
-         * @static 
-         */ 
-        public static function getCollector($name)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getCollector($name);
-        }
-        
-        /**
-         * Returns an array of all data collectors
-         *
-         * @return \DebugBar\array[DataCollectorInterface] 
-         * @static 
-         */ 
-        public static function getCollectors()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getCollectors();
-        }
-        
-        /**
-         * Sets the request id generator
-         *
-         * @param \DebugBar\RequestIdGeneratorInterface $generator
-         * @return $this 
-         * @static 
-         */ 
-        public static function setRequestIdGenerator($generator)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::setRequestIdGenerator($generator);
-        }
-        
-        /**
-         * 
-         *
-         * @return \DebugBar\RequestIdGeneratorInterface 
-         * @static 
-         */ 
-        public static function getRequestIdGenerator()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getRequestIdGenerator();
-        }
-        
-        /**
-         * Returns the id of the current request
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getCurrentRequestId()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getCurrentRequestId();
-        }
-        
-        /**
-         * Sets the storage backend to use to store the collected data
-         *
-         * @param \DebugBar\StorageInterface $storage
-         * @return $this 
-         * @static 
-         */ 
-        public static function setStorage($storage = null)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::setStorage($storage);
-        }
-        
-        /**
-         * 
-         *
-         * @return \DebugBar\StorageInterface 
-         * @static 
-         */ 
-        public static function getStorage()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getStorage();
-        }
-        
-        /**
-         * Checks if the data will be persisted
-         *
-         * @return boolean 
-         * @static 
-         */ 
-        public static function isDataPersisted()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::isDataPersisted();
-        }
-        
-        /**
-         * Sets the HTTP driver
-         *
-         * @param \DebugBar\HttpDriverInterface $driver
-         * @return $this 
-         * @static 
-         */ 
-        public static function setHttpDriver($driver)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::setHttpDriver($driver);
-        }
-        
-        /**
-         * Returns the HTTP driver
-         * 
-         * If no http driver where defined, a PhpHttpDriver is automatically created
-         *
-         * @return \DebugBar\HttpDriverInterface 
-         * @static 
-         */ 
-        public static function getHttpDriver()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getHttpDriver();
-        }
-        
-        /**
-         * Returns collected data
-         * 
-         * Will collect the data if none have been collected yet
-         *
-         * @return array 
-         * @static 
-         */ 
-        public static function getData()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getData();
-        }
-        
-        /**
-         * Returns an array of HTTP headers containing the data
-         *
-         * @param string $headerName
-         * @param integer $maxHeaderLength
-         * @return array 
-         * @static 
-         */ 
-        public static function getDataAsHeaders($headerName = 'phpdebugbar', $maxHeaderLength = 4096, $maxTotalHeaderLength = 250000)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getDataAsHeaders($headerName, $maxHeaderLength, $maxTotalHeaderLength);
-        }
-        
-        /**
-         * Sends the data through the HTTP headers
-         *
-         * @param bool $useOpenHandler
-         * @param string $headerName
-         * @param integer $maxHeaderLength
-         * @return $this 
-         * @static 
-         */ 
-        public static function sendDataInHeaders($useOpenHandler = null, $headerName = 'phpdebugbar', $maxHeaderLength = 4096)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::sendDataInHeaders($useOpenHandler, $headerName, $maxHeaderLength);
-        }
-        
-        /**
-         * Stacks the data in the session for later rendering
-         *
-         * @static 
-         */ 
-        public static function stackData()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::stackData();
-        }
-        
-        /**
-         * Checks if there is stacked data in the session
-         *
-         * @return boolean 
-         * @static 
-         */ 
-        public static function hasStackedData()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::hasStackedData();
-        }
-        
-        /**
-         * Returns the data stacked in the session
-         *
-         * @param boolean $delete Whether to delete the data in the session
-         * @return array 
-         * @static 
-         */ 
-        public static function getStackedData($delete = true)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getStackedData($delete);
-        }
-        
-        /**
-         * Sets the key to use in the $_SESSION array
-         *
-         * @param string $ns
-         * @return $this 
-         * @static 
-         */ 
-        public static function setStackDataSessionNamespace($ns)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::setStackDataSessionNamespace($ns);
-        }
-        
-        /**
-         * Returns the key used in the $_SESSION array
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getStackDataSessionNamespace()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::getStackDataSessionNamespace();
-        }
-        
-        /**
-         * Sets whether to only use the session to store stacked data even
-         * if a storage is enabled
-         *
-         * @param boolean $enabled
-         * @return $this 
-         * @static 
-         */ 
-        public static function setStackAlwaysUseSessionStorage($enabled = true)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::setStackAlwaysUseSessionStorage($enabled);
-        }
-        
-        /**
-         * Checks if the session is always used to store stacked data
-         * even if a storage is enabled
-         *
-         * @return boolean 
-         * @static 
-         */ 
-        public static function isStackAlwaysUseSessionStorage()
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::isStackAlwaysUseSessionStorage();
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function offsetSet($key, $value)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::offsetSet($key, $value);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function offsetGet($key)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::offsetGet($key);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function offsetExists($key)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::offsetExists($key);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function offsetUnset($key)
-        {
-            //Method inherited from \DebugBar\DebugBar            
-            return \Barryvdh\Debugbar\LaravelDebugbar::offsetUnset($key);
+            return \Intervention\Image\ImageManager::cache($callback, $lifetime, $returnObj);
         }
          
     }
@@ -17163,873 +17502,6 @@ namespace Watson\BootstrapForm\Facades {
  
 }
 
-namespace Czone\Core\Api\Facades { 
-
-    class BootstrapForm {
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function dateTimePicker($name, $label = null, $value = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::dateTimePicker($name, $label, $value, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function datePicker($name, $label = null, $value = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::datePicker($name, $label, $value, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @author https://github.com/blueimp/jQuery-File-Upload
-         * @static 
-         */ 
-        public static function fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData = null, $galleryOptions = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::fileupload($name, $label, $value, $options, $uploadUrl, $deleteUrl, $formData, $galleryOptions);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function autocomplete($name, $label, $value, $dataSource, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::autocomplete($name, $label, $value, $dataSource, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function editableSelect($name, $list, $selected, $url, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::editableSelect($name, $list, $selected, $url, $options);
-        }
-        
-        /**
-         * Create an addon text element.
-         *
-         * @param string $text
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonSelect($name, $list = array(), $selected = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::addonSelect($name, $list, $selected, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function range($name, $label = null, $value = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::range($name, $label, $value, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function numericStepper($name, $value = 1, $min = 1, $max = 10, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::numericStepper($name, $value, $min, $max, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function editor($name, $label = null, $value = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::editor($name, $label, $value, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function morphableSelect()
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::morphableSelect();
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function select2($name, $label, $list, $selected, $optionAttributes, $select2Attributes = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::select2($name, $label, $list, $selected, $optionAttributes, $select2Attributes);
-        }
-        
-        /**
-         * Create a select box field.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $list
-         * @param string $selected
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function select($name, $label = null, $list = array(), $selected = null, $selectAttributes = array(), $optionAttributes = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::select($name, $label, $list, $selected, $selectAttributes, $optionAttributes);
-        }
-        
-        /**
-         * Create a collection of Bootstrap checkboxes with label and checkbox as siblings
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $choices
-         * @param array $checkedValues
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxes2($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array(), $labelOptions = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::checkboxes2($name, $label, $choices, $checkedValues, $inline, $options, $labelOptions);
-        }
-        
-        /**
-         * Create a single Bootstrap checkbox element.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxElement2($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array(), $labelOptions = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::checkboxElement2($name, $label, $value, $checked, $inline, $options, $labelOptions);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function checkbox($name, $label = null, $value = 1, $checked = null, $options = array())
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::checkbox($name, $label, $value, $checked, $options);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function address($prefix = null, $label = null)
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::address($prefix, $label);
-        }
-        
-        /**
-         * Get the first error for a given field, using the provided
-         * format, defaulting to the normal Bootstrap 3 format.
-         *
-         * @param string $field
-         * @param string $format
-         * @return mixed 
-         * @static 
-         */ 
-        public static function getFieldError($field, $format = '<span class="invalid-feedback">:message</span>')
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::getFieldError($field, $format);
-        }
-        
-        /**
-         * 
-         *
-         * @static 
-         */ 
-        public static function getValueAttribute($name, $value = null)
-        {
-            return \Czone\Core\Api\Classes\BootstrapForm::getValueAttribute($name, $value);
-        }
-        
-        /**
-         * Open a form while passing a model and the routes for storing or updating
-         * the model. This will set the correct route along with the correct
-         * method.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function open($options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::open($options);
-        }
-        
-        /**
-         * Reset and close the form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function close()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::close();
-        }
-        
-        /**
-         * Open a vertical (standard) Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function vertical($options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::vertical($options);
-        }
-        
-        /**
-         * Open an inline Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function inline($options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::inline($options);
-        }
-        
-        /**
-         * Open a horizontal Bootstrap form.
-         *
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function horizontal($options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::horizontal($options);
-        }
-        
-        /**
-         * Create a Bootstrap static field.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function staticField($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::staticField($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap text field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function text($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::text($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap email field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function email($name = 'email', $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::email($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap URL field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function url($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::url($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap tel field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function tel($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::tel($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap number field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function number($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::number($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap date field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function date($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::date($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap email time input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function time($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::time($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap textarea field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function textarea($name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::textarea($name, $label, $value, $options);
-        }
-        
-        /**
-         * Create a Bootstrap password field input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function password($name = 'password', $label = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::password($name, $label, $options);
-        }
-        
-        /**
-         * Create a single Bootstrap checkbox element.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxElement($name, $label = null, $value = 1, $checked = null, $inline = false, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::checkboxElement($name, $label, $value, $checked, $inline, $options);
-        }
-        
-        /**
-         * Create a collection of Bootstrap checkboxes.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $choices
-         * @param array $checkedValues
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function checkboxes($name, $label = null, $choices = array(), $checkedValues = array(), $inline = false, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::checkboxes($name, $label, $choices, $checkedValues, $inline, $options);
-        }
-        
-        /**
-         * Create a Bootstrap radio input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radio($name, $label = null, $value = null, $checked = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::radio($name, $label, $value, $checked, $options);
-        }
-        
-        /**
-         * Create a single Bootstrap radio input.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param bool $checked
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radioElement($name, $label = null, $value = null, $checked = null, $inline = false, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::radioElement($name, $label, $value, $checked, $inline, $options);
-        }
-        
-        /**
-         * Create a collection of Bootstrap radio inputs.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $choices
-         * @param string $checkedValue
-         * @param bool $inline
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function radios($name, $label = null, $choices = array(), $checkedValue = null, $inline = false, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::radios($name, $label, $choices, $checkedValue, $inline, $options);
-        }
-        
-        /**
-         * Create a Bootstrap label.
-         *
-         * @param string $name
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function label($name, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::label($name, $value, $options);
-        }
-        
-        /**
-         * Create a Boostrap submit button.
-         *
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function submit($value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::submit($value, $options);
-        }
-        
-        /**
-         * Create a Boostrap button.
-         *
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function button($value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::button($value, $options);
-        }
-        
-        /**
-         * Create a Boostrap file upload button.
-         *
-         * @param string $name
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function file($name, $label = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::file($name, $label, $options);
-        }
-        
-        /**
-         * Create the input group for an element with the correct classes for errors.
-         *
-         * @param string $type
-         * @param string $name
-         * @param string $label
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function input($type, $name, $label = null, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::input($type, $name, $label, $value, $options);
-        }
-        
-        /**
-         * Create an addon button element.
-         *
-         * @param string $label
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonButton($label, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::addonButton($label, $options);
-        }
-        
-        /**
-         * Create an addon text element.
-         *
-         * @param string $text
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonText($text, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::addonText($text, $options);
-        }
-        
-        /**
-         * Create an addon icon element.
-         *
-         * @param string $icon
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function addonIcon($icon, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::addonIcon($icon, $options);
-        }
-        
-        /**
-         * Create a hidden field.
-         *
-         * @param string $name
-         * @param string $value
-         * @param array $options
-         * @return string 
-         * @static 
-         */ 
-        public static function hidden($name, $value = null, $options = array())
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::hidden($name, $value, $options);
-        }
-        
-        /**
-         * Get a form group with or without a label.
-         *
-         * @param string $name
-         * @param string $label
-         * @param string $element
-         * @return string 
-         * @static 
-         */ 
-        public static function getFormGroup($name, $label, $wrapperElement)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getFormGroup($name, $label, $wrapperElement);
-        }
-        
-        /**
-         * Get the form type.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getType()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getType();
-        }
-        
-        /**
-         * Determine if the form is of a horizontal type.
-         *
-         * @return bool 
-         * @static 
-         */ 
-        public static function isHorizontal()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::isHorizontal();
-        }
-        
-        /**
-         * Set the form type.
-         *
-         * @param string $type
-         * @return void 
-         * @static 
-         */ 
-        public static function setType($type)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::setType($type);
-        }
-        
-        /**
-         * Get the column class for the left column of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getLeftColumnClass()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getLeftColumnClass();
-        }
-        
-        /**
-         * Set the column class for the left column of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setLeftColumnClass($class)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::setLeftColumnClass($class);
-        }
-        
-        /**
-         * Get the column class for the left column offset of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getLeftColumnOffsetClass()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getLeftColumnOffsetClass();
-        }
-        
-        /**
-         * Set the column class for the left column offset of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setLeftColumnOffsetClass($class)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::setLeftColumnOffsetClass($class);
-        }
-        
-        /**
-         * Get the column class for the right column of a horizontal form.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getRightColumnClass()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getRightColumnClass();
-        }
-        
-        /**
-         * Set the column class for the right column of a horizontal form.
-         *
-         * @param string $class
-         * @return void 
-         * @static 
-         */ 
-        public static function setRightColumnClass($class)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::setRightColumnClass($class);
-        }
-        
-        /**
-         * Get the icon prefix.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getIconPrefix()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getIconPrefix();
-        }
-        
-        /**
-         * Get the error class.
-         *
-         * @return string 
-         * @static 
-         */ 
-        public static function getErrorClass()
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::getErrorClass();
-        }
-        
-        /**
-         * Flatten arrayed field names to work with the validator, including removing "[]",
-         * and converting nested arrays like "foo[bar][baz]" to "foo.bar.baz".
-         *
-         * @param string $field
-         * @return string 
-         * @static 
-         */ 
-        public static function flattenFieldName($field)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::flattenFieldName($field);
-        }
-        
-        /**
-         * Register a custom macro.
-         *
-         * @param string $name
-         * @param object|callable $macro
-         * @return void 
-         * @static 
-         */ 
-        public static function macro($name, $macro)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::macro($name, $macro);
-        }
-        
-        /**
-         * Mix another object into the class.
-         *
-         * @param object $mixin
-         * @return void 
-         * @static 
-         */ 
-        public static function mixin($mixin)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            \Czone\Core\Api\Classes\BootstrapForm::mixin($mixin);
-        }
-        
-        /**
-         * Checks if macro is registered.
-         *
-         * @param string $name
-         * @return bool 
-         * @static 
-         */ 
-        public static function hasMacro($name)
-        {
-            //Method inherited from \Watson\BootstrapForm\BootstrapForm            
-            return \Czone\Core\Api\Classes\BootstrapForm::hasMacro($name);
-        }
-         
-    }
- 
-}
-
 
 namespace  { 
 
@@ -18097,23 +17569,21 @@ namespace  {
 
     class View extends \Illuminate\Support\Facades\View {}
 
-    class Image extends \Intervention\Image\Facades\Image {}
+    class PDF extends \Elibyy\TCPDF\Facades\TCPDF {}
+
+    class BsForm extends \Czone\Core\Api\Facades\BootstrapForm {}
 
     class Breadcrumbs extends \DaveJamesMiller\Breadcrumbs\Facades\Breadcrumbs {}
 
-    class PDF extends \Elibyy\TCPDF\Facades\TCPDF {}
-
     class Theme extends \Igaster\LaravelTheme\Facades\Theme {}
 
-    class Debugbar extends \Barryvdh\Debugbar\Facade {}
+    class Image extends \Intervention\Image\Facades\Image {}
 
     class Form extends \Collective\Html\FormFacade {}
 
     class Html extends \Collective\Html\HtmlFacade {}
 
     class BootForm extends \Watson\BootstrapForm\Facades\BootstrapForm {}
-
-    class BsForm extends \Czone\Core\Api\Facades\BootstrapForm {}
  
 }
 
