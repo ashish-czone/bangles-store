@@ -49,7 +49,7 @@
                                                 </div>
                                                 <footer class="article-extras clearfix">
                                                     <ul class="post list-inline">
-                                                        <li class="author">{{$post->author->name}}</li>
+                                                        <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
                                                         <li>/</li>
                                                         <li class="comment">
                                                             <a href="#comments">
@@ -106,7 +106,9 @@
                                     </div>
                                         @endforeach
                                     @else
-                                        <h6 class="title-comment">No Comments Yet</h6>
+                                        @if(config('comments.allow'))
+                                            <h6 class="title-comment">No Comments Yet</h6>
+                                        @endif
                                     @endif
                                 </div>
                             </div>
