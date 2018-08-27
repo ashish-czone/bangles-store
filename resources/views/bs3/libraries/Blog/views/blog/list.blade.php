@@ -50,15 +50,18 @@
                                                                 {!! $post->description !!}
                                                             </div>
                                                             <ul class="post list-inline">
-                                                                <li class="author">{{$post->author->name}}</li>
-                                                                <li>/</li>
-                                                                <li class="comment">
-                                                                    <a href="#">
-                                                                        <span>{{$post->comments_count}}</span> Comment </a>
-                                                                </li>
-                                                                <li class="post-action">
-                                                                    <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}" title="Add your thoughts">Post Comment</a>
-                                                                </li>
+                                                                <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
+
+                                                                    <li>/</li>
+                                                                    <li class="comment">
+                                                                        <a href="{{ route('blog.view', ['post' => $post->slug])}}#comment-form">
+                                                                            <span>{{$post->comments_count}}</span> Comment </a>
+                                                                    </li>
+                                                                @if(config('comments.allow'))
+                                                                    <li class="post-action">
+                                                                        <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}#comment-form" title="Add your thoughts">Post Comment</a>
+                                                                    </li>
+                                                                @endif
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -88,71 +91,15 @@
                                 {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
-                            <div class="col-xs-24 col-sm-6 sidebar right-slidebar">
-                                <div class="group_sidebar">
-                                    <div class="sb-wrapper">
-                                        <h6 class="sb-title"><i class="fa fa-pencil-square-o"></i> Recent Articles</h6>
-                                        <div class="blogs sb-content">
-                                            <div class="blogs-item">
-                                                <h4><a href="./article-left.html">sample blog post with left...</a></h4>
-                                                <ul class="post list-inline">
-                                                    <li class="author">Jin Alkaid</li>
-                                                    <li>/</li>
-                                                    <li class="comment">
-                                                        <a href="#">
-                                                            <span>10</span> Comments </a>
-                                                    </li>
-                                                </ul>
-                                                <div class="intro">
-                                                    Shoe street style leather tote oversized sweatshirt A.P.C. Prada Saffiano crop slipper denim shorts spearmint. Braid skirt round sunglasses seam...
-                                                </div>
-                                            </div>
-                                            <div class="blogs-item">
-                                                <h4><a href="./article.html">vel illum qui dolorem eum...</a></h4>
-                                                <ul class="post list-inline">
-                                                    <li class="author">Jin Alkaid</li>
-                                                    <li>/</li>
-                                                    <li class="comment">
-                                                        <a href="#">
-                                                            <span>7</span> Comment </a>
-                                                    </li>
-                                                </ul>
-                                                <div class="intro">
-                                                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab...
-                                                </div>
-                                            </div>
-                                            <div class="blogs-item">
-                                                <h4><a href="./article.html">sample blog post full width...</a></h4>
-                                                <ul class="post list-inline">
-                                                    <li class="author">Jin Alkaid</li>
-                                                    <li>/</li>
-                                                    <li class="comment">
-                                                        <a href="#">
-                                                            <span>5</span> Comments </a>
-                                                    </li>
-                                                </ul>
-                                                <div class="intro">
-                                                    Shoe street style leather tote oversized sweatshirt A.P.C. Prada Saffiano crop slipper denim shorts spearmint. Braid skirt round sunglasses seam...
-                                                </div>
-                                            </div>
-                                            <div class="blogs-item">
-                                                <h4><a href="./article.html">Respond transformative practices</a></h4>
-                                                <ul class="post list-inline">
-                                                    <li class="author">Jin Alkaid</li>
-                                                    <li>/</li>
-                                                    <li class="comment">
-                                                        <a href="#">
-                                                            <span>3</span> Comments </a>
-                                                    </li>
-                                                </ul>
-                                                <div class="intro">
-                                                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab...
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @component('Blog::blog.elements.right_sidebar', ['posts' => Czone\Blog\Models\Post::published()
+                                            ->withCount(['comments' => function($query){
+                                                $query->where('publish_status',  \Eloquent::PUBLISH_STATUS_PUBLISHED);
+                                            }])
+                                            ->orderBy('created_at', 'desc')
+                                            ->limit(6)
+                                            ->get()
+					            ])
+                            @endcomponent
                         {{-- RIGHT SIDEBAR --}}
                             <!-- End of layout -->
                         </div>

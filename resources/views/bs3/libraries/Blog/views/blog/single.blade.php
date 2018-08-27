@@ -49,15 +49,20 @@
                                                 </div>
                                                 <footer class="article-extras clearfix">
                                                     <ul class="post list-inline">
-                                                        <li class="author">{{$post->author->name}}</li>
+                                                        <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
                                                         <li>/</li>
                                                         <li class="comment">
                                                             <a href="#comments">
                                                                 <span>{{$post->comments->count()}}</span> Comment </a>
                                                         </li>
+
                                                         <li class="post-action hidden-xs">
-                                                            <a class="btn btn-prev br" href="#" title="Previous Article"><i class="fa fa-chevron-left"></i></a>
-                                                            <a class="btn btn-next" href="#" title="Next Article"><i class="fa fa-chevron-right"></i></a>
+                                                            @if($post->previousPost)
+                                                            <a class="btn btn-prev br" href="{{ route('blog.view', ['post' => $post->previousPost->slug])}}" title="Previous Article"><i class="fa fa-chevron-left"></i></a>
+                                                            @endif
+                                                            @if($post->nextPost)
+                                                            <a class="btn btn-next" href="{{ route('blog.view', ['post' => $post->nextPost->slug])}}" title="Next Article"><i class="fa fa-chevron-right"></i></a>
+                                                             @endif
                                                         </li>
                                                     </ul>
                                                 </footer>
@@ -101,7 +106,9 @@
                                     </div>
                                         @endforeach
                                     @else
-                                        <h6 class="title-comment">No Comments Yet</h6>
+                                        @if(config('comments.allow'))
+                                            <h6 class="title-comment">No Comments Yet</h6>
+                                        @endif
                                     @endif
                                 </div>
                             </div>
@@ -116,7 +123,7 @@
 @push('script')
 <script>
     function toggleCommentForm(id) {
-        console.log(id)
+        //console.log(id)
         $('#comment-form-'+id).toggleClass('hidden')
     }
 </script>
