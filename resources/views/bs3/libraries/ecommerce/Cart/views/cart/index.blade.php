@@ -84,6 +84,7 @@
                                                     <td data-title="Quantity">
                                                         {!! BsForm::hidden('cartItems['.$item->id.'][id]', $item->id) !!}
                                                         <input class="form-control input-1 replace" maxlength="5" size="5" id="updates_3947646083" name="cartItems[{{$item->id}}][quantity]" value="{{$item->quantity}}">
+                                                        @include('elements.form_element_error', ['attribute' => 'quantity'])
                                                     </td>
                                                     <td class="total title-1" data-title="Total">
                                                         {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}

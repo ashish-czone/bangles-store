@@ -91,10 +91,6 @@
 
                                                             <div class="quantity-wrapper clearfix">
 
-                                                                @if(config('catalog.manage_inventory'))
-                                                                    <p>Quantity Available: @{{product.quantity}}</p>
-                                                                @endif
-
                                                                 <label class="wrapper-title">Quantity</label>
                                                                 <div class="wrapper">
                                                                     <input id="quantity" value="1" name="quantity" onchange="updateQty(this)" maxlength="5" size="5" class="item-quantity" type="text" />

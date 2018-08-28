@@ -42,10 +42,6 @@
                                 </div>
                             {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
 
-                            @if(config('catalog.manage_inventory'))
-                            <p>Quantity Available: @{{product.quantity}}</p>
-                            @endif
-
                                 <div class="quantity-wrapper clearfix">
 
                                     <label class="wrapper-title">Quantity</label>

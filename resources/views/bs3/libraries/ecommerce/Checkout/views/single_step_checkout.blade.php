@@ -5,6 +5,7 @@
 
         <div class="row">
 
+            <div class="text-warning">{{$reviewCartMessage}}</div>
 
             <div class="col-md-12">
                 <h4>Order details</h4>
