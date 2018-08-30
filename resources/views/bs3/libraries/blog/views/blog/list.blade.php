@@ -36,6 +36,13 @@
                                                                 @component('Blog::blog.elements.date', ['post' => $post])
                                                                 @endcomponent
                                                                 <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
+                                                               <div>
+                                                                   <ul class="list-inline">
+                                                                       @foreach($post->categories as $category)
+                                                                           <li><a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a></li>
+                                                                       @endforeach
+                                                                   </ul>
+                                                               </div>
                                                             </div>
 
                                                             <div class="blogs-image">
@@ -47,7 +54,7 @@
                                                             </div>
 
                                                             <div class="intro">
-                                                                {!! $post->description !!}
+                                                                {!! $post->sort_description !!}
                                                             </div>
                                                             <ul class="post list-inline">
                                                                 <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
@@ -62,6 +69,13 @@
                                                                         <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}#comment-form" title="Add your thoughts">Post Comment</a>
                                                                     </li>
                                                                 @endif
+                                                            </ul>
+
+                                                            <ul class="post list-inline">
+                                                                <li>Tags: </li>
+                                                                @foreach($post->post_tags as $tag)
+                                                                    <li><a href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a></li>
+                                                                @endforeach
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -91,13 +105,16 @@
                                 {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
-                            @component('Blog::blog.elements.right_sidebar', ['posts' => Czone\Blog\Models\Post::published()
+                            @component('Blog::blog.elements.right_sidebar', [
+                            'posts' => Czone\Blog\Models\Post::published()
                                             ->withCount(['comments' => function($query){
                                                 $query->where('publish_status',  \Eloquent::PUBLISH_STATUS_PUBLISHED);
                                             }])
                                             ->orderBy('created_at', 'desc')
                                             ->limit(6)
                                             ->get()
+					            ,
+					         'categories' => Czone\Core\Categories\Models\Category::published()->where('type', 'posts')->get()
 					            ])
                             @endcomponent
                         {{-- RIGHT SIDEBAR --}}

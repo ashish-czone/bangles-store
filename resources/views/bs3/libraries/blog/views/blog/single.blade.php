@@ -32,6 +32,13 @@
                                                     @component('Blog::blog.elements.date', ['post' => $post])
                                                     @endcomponent
                                                     <h4 class="blog-title">{{$post->title}}</h4>
+                                                    <div>
+                                                        <ul class="list-inline">
+                                                            @foreach($post->categories as $category)
+                                                                <li><a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a></li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
                                                 </div>
 
 
@@ -45,7 +52,7 @@
 
 
                                                 <div class="intro">
-                                                    {!! $post->description !!}
+                                                    {!! \Czone\Core\Api\Utils::convertHashTagsToLinks($post->description) !!}
                                                 </div>
                                                 <footer class="article-extras clearfix">
                                                     <ul class="post list-inline">
@@ -64,6 +71,13 @@
                                                             <a class="btn btn-next" href="{{ route('blog.view', ['post' => $post->nextPost->slug])}}" title="Next Article"><i class="fa fa-chevron-right"></i></a>
                                                              @endif
                                                         </li>
+                                                    </ul>
+
+                                                    <ul class="post list-inline">
+                                                        <li>Tags: </li>
+                                                        @foreach($post->post_tags as $tag)
+                                                            <li><a href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a></li>
+                                                        @endforeach
                                                     </ul>
                                                 </footer>
                                                 @if(config('comments.allow'))
