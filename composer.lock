@@ -433,12 +433,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/blog.git",
-                "reference": "eb27c479a0f6f8219a1eaae8f4442e3ed36af46f"
+                "reference": "e415e766b13eeb9a2a5b7f218467dcc886485ae6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fblog/repository/archive.zip?sha=eb27c479a0f6f8219a1eaae8f4442e3ed36af46f",
-                "reference": "eb27c479a0f6f8219a1eaae8f4442e3ed36af46f",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fblog/repository/archive.zip?sha=e415e766b13eeb9a2a5b7f218467dcc886485ae6",
+                "reference": "e415e766b13eeb9a2a5b7f218467dcc886485ae6",
                 "shasum": ""
             },
             "require": {
@@ -471,7 +471,7 @@
             ],
             "description": "Package",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-27T11:30:42+00:00"
+            "time": "2018-08-30T09:14:51+00:00"
         },
         {
             "name": "czone-tech-packages/cms",
@@ -565,7 +565,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "8a75ebf8ebe5879a4a1aa0b527a8bcee22fdf0c1"
+                "reference": "d0bdb09dde580de9f7c90f26f563d080999bf58a"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -622,7 +622,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-27T11:14:15+00:00"
+            "time": "2018-08-30T09:17:22+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -630,7 +630,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "3d226ef9f51433c0596e8e206bd4a2c33f768b23"
+                "reference": "835739ea852231dfc99dc061c534f402bba04b15"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -668,7 +668,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-27T11:09:42+00:00"
+            "time": "2018-08-29T13:06:37+00:00"
         },
         {
             "name": "czone-tech-packages/mobile-app",
@@ -808,7 +808,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/sales.git",
-                "reference": "b2bf02452a815174c22d67909d37360f6055e10d"
+                "reference": "a9816a3b17bcab48d577d1b83e6c13e25e8dd827"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -840,7 +840,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-27T11:09:44+00:00"
+            "time": "2018-08-29T12:31:15+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -3770,7 +3770,7 @@
         },
         {
             "name": "symfony/class-loader",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/class-loader.git",
@@ -3826,7 +3826,7 @@
         },
         {
             "name": "symfony/console",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
@@ -3895,7 +3895,7 @@
         },
         {
             "name": "symfony/css-selector",
-            "version": "v4.1.3",
+            "version": "v4.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/css-selector.git",
@@ -3948,16 +3948,16 @@
         },
         {
             "name": "symfony/debug",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/debug.git",
-                "reference": "d5a058ff6ecad26b30c1ba452241306ea34c65cc"
+                "reference": "c4625e75341e4fb309ce0c049cbf7fb84b8897cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/debug/zipball/d5a058ff6ecad26b30c1ba452241306ea34c65cc",
-                "reference": "d5a058ff6ecad26b30c1ba452241306ea34c65cc",
+                "url": "https://api.github.com/repos/symfony/debug/zipball/c4625e75341e4fb309ce0c049cbf7fb84b8897cd",
+                "reference": "c4625e75341e4fb309ce0c049cbf7fb84b8897cd",
                 "shasum": ""
             },
             "require": {
@@ -4000,11 +4000,11 @@
             ],
             "description": "Symfony Debug Component",
             "homepage": "https://symfony.com",
-            "time": "2018-07-26T11:19:56+00:00"
+            "time": "2018-08-03T10:42:44+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
-            "version": "v4.1.3",
+            "version": "v4.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/event-dispatcher.git",
@@ -4067,7 +4067,7 @@
         },
         {
             "name": "symfony/finder",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
@@ -4116,16 +4116,16 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "19a3267828046a2a4a05e3dc2954bbd2e0ad9fa6"
+                "reference": "2fb33cb6eefe6e790e4023f7c534a9e4214252fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/19a3267828046a2a4a05e3dc2954bbd2e0ad9fa6",
-                "reference": "19a3267828046a2a4a05e3dc2954bbd2e0ad9fa6",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/2fb33cb6eefe6e790e4023f7c534a9e4214252fc",
+                "reference": "2fb33cb6eefe6e790e4023f7c534a9e4214252fc",
                 "shasum": ""
             },
             "require": {
@@ -4166,20 +4166,20 @@
             ],
             "description": "Symfony HttpFoundation Component",
             "homepage": "https://symfony.com",
-            "time": "2018-08-01T14:04:26+00:00"
+            "time": "2018-08-27T17:45:33+00:00"
         },
         {
             "name": "symfony/http-kernel",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-kernel.git",
-                "reference": "8e84cc498f0ffecfbabdea78b87828fd66189544"
+                "reference": "2819693b25f480966cbfa13b651abccfed4871ca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/8e84cc498f0ffecfbabdea78b87828fd66189544",
-                "reference": "8e84cc498f0ffecfbabdea78b87828fd66189544",
+                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/2819693b25f480966cbfa13b651abccfed4871ca",
+                "reference": "2819693b25f480966cbfa13b651abccfed4871ca",
                 "shasum": ""
             },
             "require": {
@@ -4255,7 +4255,7 @@
             ],
             "description": "Symfony HttpKernel Component",
             "homepage": "https://symfony.com",
-            "time": "2018-08-01T14:47:47+00:00"
+            "time": "2018-08-28T06:06:12+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -4435,16 +4435,16 @@
         },
         {
             "name": "symfony/process",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/process.git",
-                "reference": "0414db29bd770ec5a4152683e655f55efd4fa60f"
+                "reference": "4d6b125d5293cbceedc2aa10f2c71617e76262e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/0414db29bd770ec5a4152683e655f55efd4fa60f",
-                "reference": "0414db29bd770ec5a4152683e655f55efd4fa60f",
+                "url": "https://api.github.com/repos/symfony/process/zipball/4d6b125d5293cbceedc2aa10f2c71617e76262e7",
+                "reference": "4d6b125d5293cbceedc2aa10f2c71617e76262e7",
                 "shasum": ""
             },
             "require": {
@@ -4480,7 +4480,7 @@
             ],
             "description": "Symfony Process Component",
             "homepage": "https://symfony.com",
-            "time": "2018-07-26T11:19:56+00:00"
+            "time": "2018-08-03T10:42:44+00:00"
         },
         {
             "name": "symfony/psr-http-message-bridge",
@@ -4544,7 +4544,7 @@
         },
         {
             "name": "symfony/routing",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/routing.git",
@@ -4621,16 +4621,16 @@
         },
         {
             "name": "symfony/translation",
-            "version": "v4.1.3",
+            "version": "v4.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/translation.git",
-                "reference": "6fcd1bd44fd6d7181e6ea57a6f4e08a09b29ef65"
+                "reference": "fa2182669f7983b7aa5f1a770d053f79f0ef144f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/6fcd1bd44fd6d7181e6ea57a6f4e08a09b29ef65",
-                "reference": "6fcd1bd44fd6d7181e6ea57a6f4e08a09b29ef65",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/fa2182669f7983b7aa5f1a770d053f79f0ef144f",
+                "reference": "fa2182669f7983b7aa5f1a770d053f79f0ef144f",
                 "shasum": ""
             },
             "require": {
@@ -4686,11 +4686,11 @@
             ],
             "description": "Symfony Translation Component",
             "homepage": "https://symfony.com",
-            "time": "2018-07-26T11:24:31+00:00"
+            "time": "2018-08-07T12:45:11+00:00"
         },
         {
             "name": "symfony/var-dumper",
-            "version": "v3.4.14",
+            "version": "v3.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-dumper.git",
