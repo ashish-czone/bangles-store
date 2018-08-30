@@ -33,7 +33,7 @@
                                                     <div class="article-content col-md-24">
                                                         <div class="article-content-inner">
                                                             <div>
-                                                                @component('Blog::blog.elements.date', ['post' => $post])
+                                                                @component('blog::blog.elements.date', ['post' => $post])
                                                                 @endcomponent
                                                                 <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                                <div>
@@ -105,7 +105,7 @@
                                 {{--pagination--}}
                             </div>
                             {{-- RIGHT SIDEBAR --}}
-                            @component('Blog::blog.elements.right_sidebar', [
+                            @component('blog::blog.elements.right_sidebar', [
                             'posts' => Czone\Blog\Models\Post::published()
                                             ->withCount(['comments' => function($query){
                                                 $query->where('publish_status',  \Eloquent::PUBLISH_STATUS_PUBLISHED);

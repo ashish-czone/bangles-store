@@ -29,7 +29,7 @@
                                         <div class="row">
                                             <div class="article-content col-md-24">
                                                 <div>
-                                                    @component('Blog::blog.elements.date', ['post' => $post])
+                                                    @component('blog::blog.elements.date', ['post' => $post])
                                                     @endcomponent
                                                     <h4 class="blog-title">{{$post->title}}</h4>
                                                     <div>
@@ -84,7 +84,7 @@
 
                                                     @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
 
-                                                    @component('Blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form', 'title' => 'Leave a comment'])
+                                                    @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form', 'title' => 'Leave a comment'])
                                                     @endcomponent
 
 
@@ -108,7 +108,7 @@
                                             </div>
                                             <div class="post-reply">
                                                 <button class="btn enable" onclick="toggleCommentForm({{$comment->id}})" title="Add your thoughts">Reply</button>
-                                                @component('Blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable(), 'id' => 'comment-form-'.$comment->id, 'class' => 'hidden'])
+                                                @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable(), 'id' => 'comment-form-'.$comment->id, 'class' => 'hidden'])
                                                 @endcomponent
 
 
