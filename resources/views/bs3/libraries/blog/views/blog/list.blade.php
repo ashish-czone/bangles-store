@@ -33,7 +33,7 @@
                                                     <div class="article-content col-md-24">
                                                         <div class="article-content-inner">
                                                             <div>
-                                                                @component('blog::blog.elements.date', ['post' => $post])
+                                                                @component('blog::blog.elements.date', ['post' => $post, 'class' => 'date'])
                                                                 @endcomponent
                                                                 <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                                <div>
@@ -51,7 +51,7 @@
                                                             <div class="blogs-image">
                                                                 @if($post->featured)
                                                                     <ul class="list-inline">
-                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file}}" alt="{{$post->featured->alt}}"></a></li>
+                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->featured->alt}}"></a></li>
                                                                     </ul>
                                                                 @endif
                                                             </div>
