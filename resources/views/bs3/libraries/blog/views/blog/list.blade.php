@@ -38,8 +38,11 @@
                                                                 <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
                                                                <div>
                                                                    <ul class="list-inline">
+                                                                       <li>Category: </li>
                                                                        @foreach($post->categories as $category)
-                                                                           <li><a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a></li>
+                                                                           <li>
+                                                                               <a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a>
+                                                                           </li>
                                                                        @endforeach
                                                                    </ul>
                                                                </div>
@@ -61,7 +64,7 @@
 
                                                                     <li>/</li>
                                                                     <li class="comment">
-                                                                        <a href="{{ route('blog.view', ['post' => $post->slug])}}#comment-form">
+                                                                        <a href="{{ route('blog.view', ['post' => $post->slug])}}#comments">
                                                                             <span>{{$post->comments_count}}</span> Comment </a>
                                                                     </li>
                                                                 @if(config('comments.allow'))

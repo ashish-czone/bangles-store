@@ -34,6 +34,7 @@
                                                     <h4 class="blog-title">{{$post->title}}</h4>
                                                     <div>
                                                         <ul class="list-inline">
+                                                            <li>Category: </li>
                                                             @foreach($post->categories as $category)
                                                                 <li><a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a></li>
                                                             @endforeach
@@ -80,18 +81,21 @@
                                                         @endforeach
                                                     </ul>
                                                 </footer>
-                                                @if(config('comments.allow'))
+                                                <div id="comment-form">
+                                                    @if(config('comments.allow'))
 
-                                                    @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
+                                                        @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
 
-                                                    @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form', 'title' => 'Leave a comment'])
-                                                    @endcomponent
+                                                            @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form-abc', 'title' => 'Leave a comment'])
+                                                            @endcomponent
 
 
-                                                    @else
-                                                        You must be <a href="{{route('customers.login')}}">logged</a> in to post a comment.
+                                                        @else
+                                                            You must be <a href="{{route('customers.login')}}">logged</a> in to post a comment.
+                                                        @endif
                                                     @endif
-                                                @endif
+                                                </div>
+
                                             </div>
                                         </div>
                                     </article>
@@ -100,18 +104,14 @@
                                     @if($post->comments->count())
                                         <h6 class="title-comment">Comments ({{$post->comments->count()}})</h6>
                                         @foreach($post->comments as $comment)
-                                        <div class="row">
+                                            <div class="row">
                                         <div class="comment-head clearfix">
                                             <div class="post">
-                                                <span class="author">Post by <span class="bold">{{$comment->author?$comment->author->name:$comment->name}}</span></span>
+                                                <span class="author">Posted by <span class="bold">{{$comment->author?$comment->author->name:$comment->name}}</span></span>
                                                 <span class="date">on {{date('d M, Y', strtotime($comment->created_at))}}</span>
                                             </div>
                                             <div class="post-reply">
-                                                <button class="btn enable" onclick="toggleCommentForm({{$comment->id}})" title="Add your thoughts">Reply</button>
-                                                @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable(), 'id' => 'comment-form-'.$comment->id, 'class' => 'hidden'])
-                                                @endcomponent
-
-
+                                                <a href="#comment-form" class="btn enable" title="Add your thoughts">Reply</a>
                                             </div>
                                         </div>
                                         <div class="comment-content">
@@ -133,12 +133,3 @@
         </div>
     </div>
 @endsection
-
-@push('script')
-<script>
-    function toggleCommentForm(id) {
-        //console.log(id)
-        $('#comment-form-'+id).toggleClass('hidden')
-    }
-</script>
-@endpush
