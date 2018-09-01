@@ -41,7 +41,9 @@
                                     <del v-if="product.compare_at_price" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.compare_at_price}} </del>
                                 </div>
                             {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
+
                                 <div class="quantity-wrapper clearfix">
+
                                     <label class="wrapper-title">Quantity</label>
                                     <div class="wrapper">
                                         <input type="text" id="qs-quantity" size="5" class="item-quantity" name="quantity" value="1" onchange="updateQty(this.value)">

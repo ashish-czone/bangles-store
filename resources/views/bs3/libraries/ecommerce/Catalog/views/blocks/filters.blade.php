@@ -167,7 +167,7 @@
 
     .filter-size .checkbox{
         display: inline-block;
-        margin: 0 15px 0 0;
+        margin: 0;
     }
 
     .filter-size .checkbox label{
@@ -175,7 +175,7 @@
         background: transparent;
         border: 1px solid #eaeaea;
         height: 30px;
-        width: 30px;
+        width: 60px;
         text-align: center;
         line-height: 28px;
         padding: 0;

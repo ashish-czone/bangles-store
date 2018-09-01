@@ -5,6 +5,7 @@
 
         <div class="row">
 
+            <div id="review-cart-msg" class="text-warning">{{$reviewCartMessage}}</div>
 
             <div class="col-md-12">
                 <h4>Order details</h4>
@@ -105,7 +106,7 @@
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">
                             <div class="panel-body">
-                                {!! BsForm::open(['route' => ['checkout.step3.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
+                                {!! BsForm::open(['route' => ['checkout.step3.post',Request::route('key')], 'model' => Session::get(Request::route('key')), 'onSubmit' => 'return reviewCart(this)']) !!}
                                 @if($paymentMethods)
                                     {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id'), NULL, true, ['required' => 'required']) !!}
                                 @endif
@@ -113,7 +114,7 @@
                                 {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
 
                                 <a class="pull-right" target="_blank" href="{{url('disclaimer')}}">Disclaimer</a>
-                                {!! BsForm::submit('Place Order') !!}
+                                <button class="btn btn-submit" type="submit">Place Order <i class="fa fa-spinner fa-spin hidden"></i></button>
                                 {!! BsForm::close() !!}
                             </div>
                         </div>
@@ -156,6 +157,30 @@
 
 @push('script')
 <script>
+
+    function reviewCart(form) {
+        console.log($(form).find(':submit i'))
+        $(form).find(':submit i').toggleClass('hidden')
+        $(form).find(':submit').prop('disabled', true)
+        $.post('{{route('checkout.beforePayment', ['key' => Request::route('key')])}}', $(form).serialize())
+                .done(function(data){
+                    form.submit();
+                    $(form).find(':submit i').toggleClass('hidden')
+                    $(form).find(':submit').prop('disabled', false)
+                }).fail(function(err){
+                    if(err.status==422)
+                    {
+                        resp = JSON.parse(err.responseText)
+                        $('#review-cart-msg').html(resp.errors.review_cart[0]);
+                        Vue.EventBus.$emit('cart_changed', resp.errors.cart[0]);
+                        vm.cart = resp.errors.cart[0]
+                    }
+            $(form).find(':submit i').toggleClass('hidden')
+            $(form).find(':submit').prop('disabled', false)
+        })
+
+        return false;
+    }
     
     $(function () {
 

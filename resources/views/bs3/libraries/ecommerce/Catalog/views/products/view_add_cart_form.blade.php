@@ -215,8 +215,15 @@
                     toastr.success('Product added to cart');
                     Vue.EventBus.$emit('cart_changed', data);
                     $('#add-to-cart-success').removeClass('hidden')
-                }).fail(function () {
-                    toastr.error('An error occurred, please try later');
+                }).fail(function (err) {
+                    if(err.status==422)
+                    {
+                        data = JSON.parse(err.responseText)
+                        toastr.error(data.errors.quantity[0])
+                    }else{
+                        toastr.error('An error occurred, please try later');
+                    }
+
                     $('#add-to-cart-failed').removeClass('hidden');
                 })
 
