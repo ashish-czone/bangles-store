@@ -57,7 +57,7 @@
                                                             </div>
 
                                                             <div class="intro">
-                                                                {!! $post->sort_description !!}
+                                                                {!! $post->short_description?$post->short_description:$post->description !!}
                                                             </div>
                                                             <ul class="post list-inline">
                                                                 <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>

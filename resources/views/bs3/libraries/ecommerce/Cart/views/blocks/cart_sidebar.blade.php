@@ -31,7 +31,7 @@
                             </li>
                             <li class="link">
                                 <a :href="item.cartable.product_url">
-                                    <span class="title-5">@{{item.cartable.product.title}}</span>
+                                    <span class="title-5">@{{item.cartable.product?item.cartable.product.title:item.cartable.title}}</span>
                                 </a>
                                 <br>
                                 <span class="variant_title">SKU: @{{item.cartable.sku}}</span>

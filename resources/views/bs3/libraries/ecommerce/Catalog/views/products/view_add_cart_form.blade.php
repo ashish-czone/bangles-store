@@ -208,7 +208,7 @@
             $('#add-to-cart-failed').addClass('hidden');
             var vm = $(ele).closest('.vue-instance').data('vm');
             //Check validation
-            if(validate(vm)){
+            if(validate(vm) || vm.product.variants.length==0){
                 $(ele).find('fa-spinner').removeClass('hidden');
                 $.post(url, $(ele).closest('form').serialize(), function (data) {
                     $(ele).find('fa-spinner').addClass('hidden');
@@ -219,7 +219,11 @@
                     if(err.status==422)
                     {
                         data = JSON.parse(err.responseText)
-                        toastr.error(data.errors.quantity[0])
+                        for(i in data.errors)
+                        {
+                            toastr.error(data.errors[i][0])
+                        }
+
                     }else{
                         toastr.error('An error occurred, please try later');
                     }

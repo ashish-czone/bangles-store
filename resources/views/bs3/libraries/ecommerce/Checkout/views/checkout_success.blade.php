@@ -55,7 +55,7 @@
                                         <img width="150" class="img-responsive img-thumbnail" id="main-image_{{$product->id}}" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($product->image?$product->image->file_thumbnails['SMALL']:null)}}" />
                                     </td>
                                     <td>
-                                        {{$product->product->title}}
+                                        {{$product->product?$product->product->title:$product->title}}
                                     </td>
                                     <td>
                                         {{$product->formatted_price}}
