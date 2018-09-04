@@ -433,12 +433,12 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/blog.git",
-                "reference": "318aa967e3147ad65565708b7d22590f56ec01f0"
+                "reference": "ad4e5ff944cc23f2510e4c2ae09de991c99c6bbb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fblog/repository/archive.zip?sha=318aa967e3147ad65565708b7d22590f56ec01f0",
-                "reference": "318aa967e3147ad65565708b7d22590f56ec01f0",
+                "url": "https://gitlab.com/api/v4/projects/czone-tech-packages%2Fblog/repository/archive.zip?sha=ad4e5ff944cc23f2510e4c2ae09de991c99c6bbb",
+                "reference": "ad4e5ff944cc23f2510e4c2ae09de991c99c6bbb",
                 "shasum": ""
             },
             "require": {
@@ -471,7 +471,7 @@
             ],
             "description": "Package",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-31T10:01:20+00:00"
+            "time": "2018-09-04T12:55:21+00:00"
         },
         {
             "name": "czone-tech-packages/cms",
@@ -565,7 +565,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/core.git",
-                "reference": "ca01f2cc364012caae13684426fc47677c74d6ec"
+                "reference": "983af62acefa275a0ee60cf32cccda097c62e342"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^0.8.2",
@@ -622,7 +622,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-09-01T12:23:20+00:00"
+            "time": "2018-09-04T13:07:27+00:00"
         },
         {
             "name": "czone-tech-packages/ecommerce",
@@ -630,7 +630,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/ecommerce.git",
-                "reference": "0ff03510a2f19ab49fe6ba60a005fd749da01cd7"
+                "reference": "a7c372a20a727700b53266e783a297618d4d7956"
             },
             "require": {
                 "czone-tech-packages/attributes": "dev-1.0-dev",
@@ -668,7 +668,7 @@
             ],
             "description": "A package that can get an e-commerce site up and running",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-31T09:55:43+00:00"
+            "time": "2018-09-04T13:01:05+00:00"
         },
         {
             "name": "czone-tech-packages/mobile-app",
@@ -808,7 +808,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/sales.git",
-                "reference": "9d33ab157b5fd038ae17bfcbb3971b5143fd0904"
+                "reference": "c7b3b12d5f3ceb1da109cf3687bf08323765e11e"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev"
@@ -840,7 +840,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-08-30T10:18:48+00:00"
+            "time": "2018-09-04T12:55:20+00:00"
         },
         {
             "name": "czone-tech-packages/shipments",
@@ -974,7 +974,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:czone-tech-packages/theme.git",
-                "reference": "6edcc85e892ec037bcc145b29b5e99734a61fae3"
+                "reference": "c9fa6414b01cd01fca4a89e17d003243dbcda9fd"
             },
             "require": {
                 "czone-tech-packages/core": "dev-1.0-dev",
@@ -1007,7 +1007,7 @@
             ],
             "description": "The platform to make it easier to write complex bespoke applications",
             "homepage": "http://www.czonetechnologies.com",
-            "time": "2018-09-01T10:56:47+00:00"
+            "time": "2018-09-03T10:29:12+00:00"
         },
         {
             "name": "davejamesmiller/laravel-breadcrumbs",

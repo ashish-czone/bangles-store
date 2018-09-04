@@ -112,7 +112,7 @@
                                                 <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
                                             </td>
                                             <td>
-                                                <span class="note">{{$order->created_at}}</span>
+                                                <span class="note">{!! \Czone\Core\Api\Utils::formatDate($order->created_at, \Czone\Core\Api\Utils::DATE_FORMAT_DATE_TIME, '<br/>') !!}</span>
                                             </td>
                                             <td>
                                                 <span class="note">{{$order->status}}</span>
