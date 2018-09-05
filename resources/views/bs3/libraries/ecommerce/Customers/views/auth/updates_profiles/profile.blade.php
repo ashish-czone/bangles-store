@@ -38,7 +38,7 @@
                                                         <span class="author">{{Auth::user()->name}}</span>
                                                         <span class="email">{{Auth::user()->registration->email}}</span>
                                                         <span>
-                                                            <i onclick="accountUpdate()" class="fa fa-pencil"></i>
+                                                            <i onclick="accountUpdate()" class="fa fa-pencil" style="cursor: pointer"></i>
                                                             <span id="account-update" style="@if(!old('name'))display: none"@endif>
                                                                 {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
                                                                     {!! \BsForm::text('name', 'Name') !!}
@@ -59,7 +59,7 @@
 												<span class="address-group">
 												<span class="address1">
                                                     @if($user->default_billing_address)
-                                                    {{$user->default_billing_address->formatted_address}}
+                                                    {!! $user->default_billing_address->formatted_address !!}
                                                     @endif
                                                     <span class="phone-number"></span>
                                                 </span>
