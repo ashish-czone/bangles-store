@@ -84,14 +84,15 @@
                                     </td>
                                 </tr>
                             @endforeach
-                            <tr>
-                                <td colspan="6">Taxes</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
-                            </tr>
+
                             <tr>
                                 <td colspan="6">Total</td>
                                 <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
                             </tr>
+                        <tr>
+                            <td colspan="6">Taxes</td>
+                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
+                        </tr>
                             @if($order->total_shipping_amount)
                             <tr>
                                 <td colspan="6">Shipping Charges</td>

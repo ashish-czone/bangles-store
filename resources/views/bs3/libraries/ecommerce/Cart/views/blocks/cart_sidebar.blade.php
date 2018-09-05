@@ -70,15 +70,17 @@
 
             <tr class="bottom-summary">
                 <td colspan="3">
-                    <p>Total Tax: </p>
+
                     <p>Total:</p>
+                    <p>Total Tax: </p>
                     <p>Total Amount:</p>
                     <p>Shipping Charges</p>
                     <p>Amount Payable</p>
                 </td>
                 <td data-title="Total" colspan="3">
-                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.totalTax.toFixed(2):0 }}</p>
+
                     <p>{{config('catalog.currency_symbol')}} @{{ cart.amount}}  (excluding tax)</p>
+                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.totalTax.toFixed(2):0 }}</p>
                     <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
                     <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount?cart.shippingAmount.toFixed(2):0}}</p>
                     <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount).toFixed(2):cart.amount}}</p>

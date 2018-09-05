@@ -96,13 +96,14 @@
                             <td class="text-right"><span class="money">$120.40</span></td>
                         </tr>--}}
 
-                        <tr>
-                            <td colspan="7">Taxes</td>
-                            <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_tax_amount)}}</td>
-                        </tr>
+
                         <tr>
                             <td colspan="7">Total</td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount)}}</span> </strong> (excluding tax)</td>
+                        </tr>
+                        <tr>
+                            <td colspan="7">Taxes</td>
+                            <td class="text-right"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_tax_amount)}}</td>
                         </tr>
                         @if($model->total_shipping_amount)
                         <tr>
@@ -131,12 +132,12 @@
                 <div class="col-md-6">
                     <h3>Billing Address</h3>
                     <h4>{{$model->customer->name}}</h4>
-                    <p class="bold">Payment Status: {{$model->payment_status}}</p>
+                    {{--<p class="bold">Payment Status: {{$model->payment_status}}</p>--}}
                     <p>{!! $model->shippingAddress->formatted_address !!}</p>
                     <br/>
                     <h3>Shipping Address</h3>
                     <h4>{{$model->customer->name}}</h4>
-                    <p class="bold">Fulfillment Status: {{$model->fulfillment_status}}</p>
+                    {{--<p class="bold">Fulfillment Status: {{$model->fulfillment_status}}</p>--}}
                     <p>{!! $model->billingAddress->formatted_address !!}</p>
                 </div>
             </div>
