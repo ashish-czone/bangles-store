@@ -6,15 +6,20 @@
     <div class="container">
     <div class="row">
                 <h1>Order #{{$model->id}}</h1>
-                <div class="col-md-18">
+                <div class="col-md-18" style="margin-top: 10px">
 
                     <button class="btn" onclick="window.location = '{{route('customers.edit')}}'">My Profile</button>
-                    <p>
-                        @if($model->invoice)
-                            <a href="{{route('orders.invoice', $model->id)}}">Download Invoice</a>
+
+                    <span style="float: right"> @if($model->invoice)
+                            <a href="{{route('orders.invoice', $model->id)}}"><i class="fa fa-file-pdf-o" style="font-size:26px;color:red"></i> Download Invoice</a>
+
                         @endif
-                    </p>
-                    <p>{{$model->created_at}}</p>
+
+                        <p style="margin-top: 10px">Placed At: {{\Czone\Core\Api\Utils::formatDate($model->created_at, \Czone\Core\Api\Utils::DATE_FORMAT_DATE_TIME), '<br/>'}}</p>
+
+                    </span>
+
+
                     <table class="table table-bordered table-responsive">
                         <thead>
                         <tr>
@@ -37,6 +42,12 @@
                                     <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
                                         <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
+                                        <br/>
+                                        @if($item->orderable->attributeValuesRef)
+                                            @foreach($item->orderable->attributeValuesRef as $ref)
+                                                <p>{{$ref->attributeValue->attribute->title}} : {{$ref->attributeValue->title}}</p>
+                                            @endforeach
+                                        @endif
 
                                     </td>
                                     <td>{{$item->sku}}</td>
@@ -108,7 +119,8 @@
                     </table>
                     @if($model->notes)<p>Special instructions for seller: {{$model->notes}}</p>@endif
 
-                    @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_PAID || $model->status  ==  \Czone\Sales\Models\Order::STATUS_PLACED)
+
+                    @if(($model->status  ==  \Czone\Sales\Models\Order::STATUS_PAID || $model->status  ==  \Czone\Sales\Models\Order::STATUS_PLACED) )
                         <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel Order</a>
                     @endif
 
