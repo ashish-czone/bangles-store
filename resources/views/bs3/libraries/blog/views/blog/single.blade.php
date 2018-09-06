@@ -111,7 +111,22 @@
                                                 <span class="date">on {{date('d M, Y', strtotime($comment->created_at))}}</span>
                                             </div>
                                             <div class="post-reply">
-                                                <a href="#comment-form" class="btn enable" title="Add your thoughts">Reply</a>
+
+                                                @if(config('comments.allow'))
+
+                                                    @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
+
+                                                        <button class="btn enable" onclick="toggleCommentForm({{$comment->id}})" title="Add your thoughts">Reply</button>
+                                                        @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable(), 'id' => 'comment-form-'.$comment->id, 'class' => 'hidden'])
+                                                        @endcomponent
+
+
+                                                    @else
+                                                        <a href="#comment-form" class="btn enable" title="Add your thoughts">Reply</a>
+                                                    @endif
+                                                @endif
+
+
                                             </div>
                                         </div>
                                         <div class="comment-content">
@@ -133,3 +148,12 @@
         </div>
     </div>
 @endsection
+
+@push('script')
+<script>
+    function toggleCommentForm(id) {
+        //console.log(id)
+        $('#comment-form-'+id).toggleClass('hidden')
+    }
+</script>
+@endpush
