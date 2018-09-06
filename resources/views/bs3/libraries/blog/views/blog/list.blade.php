@@ -57,7 +57,7 @@
                                                             </div>
 
                                                             <div class="intro">
-                                                                {!! $post->excerpt !!}
+                                                                {!! $post->excerpt !!}<a href="{{ route('blog.view', ['post' => $post->slug])}}">Read More</a>
                                                             </div>
                                                             <ul class="post list-inline">
                                                                 <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
