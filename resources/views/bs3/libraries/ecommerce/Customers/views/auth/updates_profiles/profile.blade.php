@@ -85,20 +85,17 @@
                                     <table class="table-hover">
                                         <thead>
                                         <tr>
-                                            <th class="order_number">
-                                                Order
-                                            </th>
                                             <th class="date">
                                                 Date
+                                            </th>
+                                            <th class="order_number">
+                                                Order
                                             </th>
                                             <th class="status">
                                                 Order Status
                                             </th>
-                                            <th class="payment_status">
-                                                Payment Status
-                                            </th>
-                                            <th class="fulfillment_status">
-                                                Fulfillment Status
+                                            <th class="order">
+                                                Description
                                             </th>
                                             <th class="total">
                                                 Total
@@ -106,22 +103,44 @@
                                         </tr>
                                         </thead>
                                         <tbody>
+                                        @php $counter = 0; @endphp
                                         @foreach($orders as $order)
-                                            <tr class="odd ">
-                                            <td>
-                                                <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
-                                            </td>
+                                            @php $counter++; @endphp
+                                            <tr class="{{$counter%2==0?'even':'odd'}}">
+
+
                                             <td>
                                                 <span class="note">{!! \Czone\Core\Api\Utils::formatDate($order->created_at, \Czone\Core\Api\Utils::DATE_FORMAT_DATE_TIME, '<br/>') !!}</span>
                                             </td>
+                                                <td>
+                                                    <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
+                                                </td>
                                             <td>
                                                 <span class="note">{{$order->status}}</span>
                                             </td>
                                             <td>
-                                                <span class="status_authorized">{{$order->payment_status}}</span>
-                                            </td>
-                                            <td>
-                                                <span class="@if($order->fulfillment_status==\Czone\Sales\Models\Order::STATUS_FULFILLMENT_UNFULFILLED){{'status_unfulfilled'}}@elseif($order->fulfillment_status==\Czone\Sales\Models\Order::STATUS_FULFILLMENT_FULFILLED){{'text-success'}}@else{{''}}@endif">{{$order->fulfillment_status}}</span>
+                                                <table>
+                                                    @foreach($order->items as $item)
+                                                        <tr>
+
+                                                            <td>
+                                                                <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
+                                                                <br/>
+                                                                @if($item->orderable->attributeValuesRef)
+                                                                    @foreach($item->orderable->attributeValuesRef as $ref)
+                                                                        <p>{{$ref->attributeValue->attribute->title}} : {{$ref->attributeValue->title}}</p>
+                                                                    @endforeach
+                                                                @endif
+                                                            </td>
+
+                                                            <td>
+                                                                <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">
+                                                                <img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" />
+                                                                 </a>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </table>
                                             </td>
                                             <td>
                                                 <span class="total"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}}</span>

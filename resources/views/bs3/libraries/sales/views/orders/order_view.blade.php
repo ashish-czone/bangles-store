@@ -98,7 +98,7 @@
 
 
                         <tr>
-                            <td colspan="7">Total</td>
+                            <td colspan="7">Sub Total</td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($model->total_amount)}}</span> </strong> (excluding tax)</td>
                         </tr>
                         <tr>
@@ -121,8 +121,8 @@
                     @if($model->notes)<p>Special instructions for seller: {{$model->notes}}</p>@endif
 
 
-                    @if(($model->status  ==  \Czone\Sales\Models\Order::STATUS_PAID || $model->status  ==  \Czone\Sales\Models\Order::STATUS_PLACED) )
-                        <a class="btn btn-warning" href="{{route('order.updateStatus', ['order' =>  $model->id, 'status'    =>  \Czone\Sales\Models\Order::STATUS_CANCELED])}}">Cancel Order</a>
+                    @if(($model->status  ==  \Czone\Sales\Models\Order::STATUS_PAID || $model->status  ==  \Czone\Sales\Models\Order::STATUS_PLACED) && !\Carbon\Carbon::now()->greaterThanOrEqualTo(\Carbon\Carbon::parse($model->created_at)->add(\Carbon\CarbonInterval::fromString(config('order.cancel_time').' '.config('order.cancel_period')))))
+                        <a class="btn btn-warning" href="{{route('order.cancelOrder', ['order' =>  $model->id])}}">Cancel Order</a>
                     @endif
 
                     @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_CANCELED)

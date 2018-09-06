@@ -86,7 +86,7 @@
                             @endforeach
 
                             <tr>
-                                <td colspan="6">Total</td>
+                                <td colspan="6">Sub Total</td>
                                 <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
                             </tr>
                         <tr>

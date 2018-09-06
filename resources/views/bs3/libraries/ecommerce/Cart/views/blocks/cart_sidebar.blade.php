@@ -71,7 +71,7 @@
             <tr class="bottom-summary">
                 <td colspan="3">
 
-                    <p>Total:</p>
+                    <p>Sub Total:</p>
                     <p>Total Tax: </p>
                     <p>Total Amount:</p>
                     <p>Shipping Charges</p>
