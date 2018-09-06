@@ -57,7 +57,7 @@
                                                             </div>
 
                                                             <div class="intro">
-                                                                {!! $post->excerpt !!}<a href="{{ route('blog.view', ['post' => $post->slug])}}">Read More</a>
+                                                                {!! $post->excerpt !!}<a href="{{ route('blog.view', ['post' => $post->slug])}}"><span>Read More</span></a>
                                                             </div>
                                                             <ul class="post list-inline">
                                                                 <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
@@ -109,6 +109,7 @@
                             </div>
                             {{-- RIGHT SIDEBAR --}}
                             @component('blog::blog.elements.right_sidebar', [
+                            'title' => '',
                             'posts' => Czone\Blog\Models\Post::published()
                                             ->withCount(['comments' => function($query){
                                                 $query->where('publish_status',  \Eloquent::PUBLISH_STATUS_PUBLISHED);
