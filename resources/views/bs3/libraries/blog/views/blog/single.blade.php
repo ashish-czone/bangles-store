@@ -100,92 +100,8 @@
                                         </div>
                                     </article>
                                 </div>
-                                <div id="comments" class="comments">
-                                    @if($post->comments->count())
-                                        <h6 class="title-comment">Comments ({{$post->comments->count()}})</h6>
-                                        @foreach($post->comments as $comment)
-                                            <div class="row">
-                                        <div class="comment-head clearfix">
-                                            <div class="post">
-                                                <span class="author">Posted by <span class="bold">{{$comment->author?$comment->author->name:$comment->name}}</span></span>
-                                                <span class="date">on {{date('d M, Y', strtotime($comment->created_at))}}</span>
-                                            </div>
-                                            <div class="post-reply">
-
-                                                @if(config('comments.allow'))
-
-                                                    @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
-
-                                                        <button class="btn enable" onclick="toggleCommentForm({{$comment->id}})" title="Add your thoughts">Reply</button>
-
-                                                        {!! BsForm::open(['route' => 'comments.add']) !!}
-
-                                                        {!! BsForm::hidden('commentable_id', $comment->id) !!}
-                                                        {!! BsForm::hidden('commentable_type', $comment->getTable()) !!}
-
-                                                        <div id="comment-form-{{$comment->id}}" class="comments replies hidden">
-                                                            <ul class="contact-form row list-unstyled">
-                                                                @if(!Auth::check('customers'))
-                                                                    <li class="col-md-24">
-                                                                        <label for="comment_author-{{$comment->id}}" class="control-label">Your name <span class="req">*</span></label>
-                                                                        <input id="comment_author-{{$comment->id}}" name="name" class="form-control" type="text" required>
-                                                                    </li>
-                                                                    <li class="clearfix"></li>
-
-                                                                    <li class="col-md-24">
-                                                                        <label for="comment_email-{{$comment->id}}" class="control-label">Your email <span class="req">*</span></label>
-                                                                        <input id="comment_email-{{$comment->id}}" name="email" class="form-control" type="email" required>
-                                                                    </li>
-                                                                    <li class="clearfix"></li>
-                                                                @endif
-
-                                                                <li class="col-md-24">
-                                                                    <label for="comment_body-{{$comment->id}}" class="control-label">Your comment <span class="req">*</span></label>
-                                                                    <textarea id="comment_body-{{$comment->id}}" name="comment" cols="40" rows="5" class="form-control" required></textarea>
-                                                                </li>
-                                                                <li class="clearfix"></li>
-
-                                                                <li class="col-md-24 unpadding-top unpadding-bottom">
-                                                                    <button type="submit" id="comment-submit-{{$comment->id}}" class="btn btn-1 unmargin">Post Comment</button>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        {!! BsForm::close() !!}
-
-
-                                                    @else
-                                                        <a href="#comment-form" class="btn enable" title="Add your thoughts">Reply</a>
-                                                    @endif
-                                                @endif
-
-
-                                            </div>
-                                        </div>
-                                        <div class="comment-content">
-                                           {!! $comment->comment !!}
-
-                                            {{--<div id="replies-list" class="replies">
-                                                Replies:
-                                                <ul>
-                                                    @if($comment->replies->count())
-                                                        @foreach($comment->replies as $reply)
-                                                            <li>{{$reply->comment}}</li>
-                                                        @endforeach
-                                                    @else
-                                                        <li>No reply yet</li>
-                                                    @endif
-                                                </ul>
-                                            </div>--}}
-                                            <comment-replies :inititems="{{ json_encode($comment->replies) }}"></comment-replies>
-
-                                        </div>
-                                    </div>
-                                        @endforeach
-                                    @else
-                                        @if(config('comments.allow'))
-                                            <h6 class="title-comment">No Comments Yet</h6>
-                                        @endif
-                                    @endif
+                                <div id="comments-area">
+                                    <comments-list :auth="{{Auth::check('customers')?'true':'false'}}" :allow-comments-registered-only="{{config('comments.allow_registered_only')?'true':'false'}}" :allow-comments="{{config('comments.allow')?'true':'false'}}" :comments-list='{{$post->comments}}'></comments-list>
                                 </div>
                             </div>
                         </div>
@@ -211,19 +127,82 @@
         <div>
             <div v-for="item in items">
             Index:@{{item.comment}}
+                </div>
             </div>
-        </div>
-        `
+            `
     })
 
-    function toggleCommentForm(id) {
-        //console.log(id)
-        $('#comment-form-'+id).toggleClass('hidden')
-    }
+    Vue.component('comments-list', {
+        props: {
+            auth: Boolean,
+            allowCommentsRegisteredOnly: Boolean,
+            allowComments: Boolean,
+            commentsList: Array
+        },
+        data: function () {
+            return {
+                list: this.commentsList
+            }
+        },
+        methods:{
+            toggleCommentForm: function (id) {
+                 $('#comment-form-'+id).toggleClass('hidden')
+            }
+        },
+        template: ` <div id="comments" class="comments">
+                                    <h6 class="title-comment">Comments (@{{list.length}})</h6>
+                                    <div class="row" v-for="comment in list">
+                                        <div class="comment-head clearfix">
+                                            <div class="post">
+                                                <span class="author">Posted by <span class="bold">@{{comment.author?comment.author.name:comment.name}}</span></span>
+                                                <span class="date">on @{{comment.created_at}}</span>
+                                            </div>
+                                            <div class="post-reply">
+                                                <button class="btn enable" @click="toggleCommentForm(comment.id)" title="Add your thoughts">Reply</button>
+                                                <div>
+                                                    <form :id="'comment-form-'+comment.id" class="hidden">
+                                                    <ul class="contact-form row list-unstyled">
+
+                <li v-if="auth" class="col-md-24">
+                    <label :for="'comment_author-'+comment.id" class="control-label">Your name <span class="req">*</span></label>
+                                                                        <input :id="'comment_author-'+comment.id" name="name" class="form-control" type="text" required>
+                                                                    </li>
+                                                                    <li v-if="auth" class="clearfix"></li>
+
+                                                                    <li v-if="auth" class="col-md-24">
+                                                                        <label :for="'comment_email-'+comment.id" class="control-label">Your email <span class="req">*</span></label>
+                                                                        <input :id="'comment_email-'+comment.id" name="email" class="form-control" type="email" required>
+                                                                    </li>
+                                                                    <li v-if="auth" class="clearfix"></li>
+
+
+                <li class="col-md-24">
+                    <label :for="'comment_body-'+comment.id" class="control-label">Your reply <span class="req">*</span></label>
+                                                                    <textarea :id="'comment_body-'+comment.id" name="comment" cols="40" rows="5" class="form-control" required></textarea>
+                                                                </li>
+                                                                <li class="clearfix"></li>
+
+                                                                <li class="col-md-24 unpadding-top unpadding-bottom">
+                                                                    <button type="submit" :id="'comment-submit-'+comment.id" class="btn btn-1 unmargin">Post Reply</button>
+                                                                </li>
+                                                            </ul>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comment-content">
+                                            @{{comment.comment}}
+
+                <comment-replies :inititems="comment.replies"></comment-replies>
+                                        </div>
+                                    </div>
+                                </div>`
+    })
+
 
     var vm = new Vue({
-        el: "#comments",
-        data:
+        el: "#comments-area",
+        data:{}
     });
 
 
