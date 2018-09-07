@@ -101,7 +101,12 @@
                                     </article>
                                 </div>
                                 <div id="comments-area">
-                                    <comments-list :auth="{{Auth::check('customers')?'true':'false'}}" :allow-comments-registered-only="{{config('comments.allow_registered_only')?'true':'false'}}" :allow-comments="{{config('comments.allow')?'true':'false'}}" :comments-list='{{$post->comments}}'></comments-list>
+                                    <div id="comments" class="comments">
+                                        <h6 class="title-comment">Comments ({{$post->comments_count}})</h6>
+                                    @foreach($post->comments as $comment)
+                                    <comments-list commentable-type="{{$comment->getTable()}}" :commentable-id="{{$comment->id}}" :auth="{{Auth::check('customers')?'true':'false'}}" :allow-comments-registered-only="{{config('comments.allow_registered_only')?'true':'false'}}" :allow-comments="{{config('comments.allow')?'true':'false'}}" :comment-data='{{$comment}}' post-route="{{route('comments.add')}}"></comments-list>
+                                    @endforeach
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -126,9 +131,10 @@
         template: `
         <div>
             <div v-for="item in items">
-            Index:@{{item.comment}}
-                </div>
+                <p><b>posted by:</b> @{{item.author?item.author.name:item.name}} on @{{ item.postedAt }}</p>
+                <p><b>reply:</b>@{{item.comment}}</p>
             </div>
+        </div>
             `
     })
 
@@ -137,48 +143,95 @@
             auth: Boolean,
             allowCommentsRegisteredOnly: Boolean,
             allowComments: Boolean,
-            commentsList: Array
+            commentData: Object,
+            postRoute: String,
+            commentableId: Number,
+            commentableType: String
         },
         data: function () {
             return {
-                list: this.commentsList
+                comment: this.commentData,
+                name: '',
+                email: '',
+                commentText: ''
             }
         },
         methods:{
-            toggleCommentForm: function (id) {
+            toggleReplyForm: function (id) {
                  $('#comment-form-'+id).toggleClass('hidden')
+            },
+            postReply: function () {
+                var _this = this
+               let data = {
+                            commentable_id: this.commentableId,
+                            commentable_type: this.commentableType,
+                            comment: this.commentText
+                       }
+                if(this.name)
+                {
+                    data.name = this.name
+                }
+
+                if(this.email)
+                {
+                    data.email = this.email
+                }
+
+                $.post(this.postRoute, data, function(resp){
+                    if(resp.publish_status=='{{\Czone\Comments\Models\Comment::PUBLISH_STATUS_PUBLISHED}}')
+                    {
+                        _this.comment.replies.push(resp)
+                    }
+                    toastr.success('Reply posted successfully');
+
+                    _this.commentText = ''
+
+                }).fail(function(err){
+                    if(err.status==422)
+                    {
+                        data = JSON.parse(err.responseText)
+                        for(i in data.errors)
+                        {
+                            toastr.error(data.errors[i][0])
+                        }
+
+                    }else{
+                        toastr.error('An error occurred, please try later');
+                    }
+                })
             }
         },
-        template: ` <div id="comments" class="comments">
-                                    <h6 class="title-comment">Comments (@{{list.length}})</h6>
-                                    <div class="row" v-for="comment in list">
+        template: `
+                                    <div class="row">
                                         <div class="comment-head clearfix">
                                             <div class="post">
                                                 <span class="author">Posted by <span class="bold">@{{comment.author?comment.author.name:comment.name}}</span></span>
-                                                <span class="date">on @{{comment.created_at}}</span>
+                                                <span class="date">on @{{comment.postedAt}}</span>
                                             </div>
                                             <div class="post-reply">
-                                                <button class="btn enable" @click="toggleCommentForm(comment.id)" title="Add your thoughts">Reply</button>
+                                                <div v-if="allowComments" class="">
+                                                <div v-if="!allowCommentsRegisteredOnly || (allowCommentsRegisteredOnly && auth)">
+                                                   <button class="btn enable" @click="toggleReplyForm(comment.id)" title="Add your thoughts">Reply</button>
                                                 <div>
-                                                    <form :id="'comment-form-'+comment.id" class="hidden">
+                                                    <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="hidden">
                                                     <ul class="contact-form row list-unstyled">
 
-                <li v-if="auth" class="col-md-24">
+                <li v-if="!auth" class="col-md-24">
                     <label :for="'comment_author-'+comment.id" class="control-label">Your name <span class="req">*</span></label>
-                                                                        <input :id="'comment_author-'+comment.id" name="name" class="form-control" type="text" required>
+                                                                        <input :id="'comment_author-'+comment.id" name="name" v-model="name" class="form-control" type="text" required>
                                                                     </li>
-                                                                    <li v-if="auth" class="clearfix"></li>
+                                                                    <li v-if="!auth" class="clearfix"></li>
 
-                                                                    <li v-if="auth" class="col-md-24">
+                                                                    <li v-if="!auth" class="col-md-24">
                                                                         <label :for="'comment_email-'+comment.id" class="control-label">Your email <span class="req">*</span></label>
-                                                                        <input :id="'comment_email-'+comment.id" name="email" class="form-control" type="email" required>
+                                                                        <input :id="'comment_email-'+comment.id" name="email" v-model="email" class="form-control" type="email" required>
                                                                     </li>
-                                                                    <li v-if="auth" class="clearfix"></li>
+                                                                    <li v-if="!auth" class="clearfix"></li>
 
 
                 <li class="col-md-24">
                     <label :for="'comment_body-'+comment.id" class="control-label">Your reply <span class="req">*</span></label>
-                                                                    <textarea :id="'comment_body-'+comment.id" name="comment" cols="40" rows="5" class="form-control" required></textarea>
+                                                                    <textarea :id="'comment_body-'+comment.id" name="comment" v-model="commentText" cols="40" rows="5" class="form-control" required></textarea>
                                                                 </li>
                                                                 <li class="clearfix"></li>
 
@@ -188,7 +241,11 @@
                                                             </ul>
                                                     </form>
                                                 </div>
+                                                </div>
+
                                             </div>
+                                            </div>
+
                                         </div>
                                         <div class="comment-content">
                                             @{{comment.comment}}
@@ -196,7 +253,7 @@
                 <comment-replies :inititems="comment.replies"></comment-replies>
                                         </div>
                                     </div>
-                                </div>`
+                                `
     })
 
 
@@ -205,6 +262,6 @@
         data:{}
     });
 
-
+//# sourceURL=singlePost.js
 </script>
 @endpush
