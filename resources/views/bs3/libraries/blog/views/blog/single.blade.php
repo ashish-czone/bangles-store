@@ -130,12 +130,19 @@
 
         template: `
         <div>
-            <div v-for="item in items">
-                <p><b>posted by:</b> @{{item.author?item.author.name:item.name}} on @{{ item.postedAt }}</p>
-                <p><b>reply:</b>@{{item.comment}}</p>
-            </div>
-        </div>
-            `
+            <div class="row" v-for="item in items">
+                <div class="comment-head clearfix">
+                    <div class="post">
+                        <span class="author">Posted by <span class="bold"> @{{item.author?item.author.name:item.name}}</span></span>
+                        <span class="date">on @{{ item.postedAt }}</span>
+                    </div>
+                </div>
+                <div class="comment-content">
+                        @{{item.comment}}
+                </div>
+		    </div>
+		</div>
+        `
     })
 
     Vue.component('comments-list', {
