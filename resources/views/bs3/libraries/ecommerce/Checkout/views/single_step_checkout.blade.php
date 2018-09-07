@@ -21,8 +21,19 @@
                             <div class="panel-body">
                                 {!! BsForm::open(['route' => ['checkout.step1.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
                                 @if($shippingAddresses)
-                                    {!! BsForm::select('id', 'Stored Addresses', $shippingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
+                                    @php
+      // below loop removes <br/> tags form address and place comma in place, due to formatted address in Address Model
+                                        $addrCorrection = $shippingAddresses->pluck('formatted_address', 'id')->toArray();
+                                        foreach ($addrCorrection as $key => $correction)
+                                        {
+                                            $addrCorrection[$key] =   str_replace('<br/>', ',', $correction);
+                                        }
+
+                                    @endphp
+                                    {!! BsForm::select('id', 'Stored Addresses', $addrCorrection, \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
+
+                                {!! BsForm::text('shippingAddress[name]', ['html' => 'Name <span class="required text-danger">*</span>'], null, ['id' => 'shipping_name', 'required' => 'required']) !!}
 
                                 {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_phone', 'required' => 'required']) !!}
 
@@ -67,8 +78,19 @@
                                 <div id="billing-address" @if(!isset($session['billing_address'])  || $session['billing_address']=='as_shipping') hidden @endif>
 
                                     @if($billingAddresses)
-                                        {!! BsForm::select('id', 'Stored Addresses', $billingAddresses->pluck('formatted_address', 'id'), \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
+                                        @php
+         // below loop removes <br/> tags form address and place comma in place, due to formatted address in Address Model
+                                         $addrCorrection = $billingAddresses->pluck('formatted_address', 'id')->toArray();
+                                          foreach ($addrCorrection as $key => $correction)
+                                          {
+                                              $addrCorrection[$key] =   str_replace('<br/>', ',', $correction);
+                                          }
+
+                                        @endphp
+                                        {!! BsForm::select('id', 'Stored Addresses', $addrCorrection, \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
+
+                                        {!! BsForm::text('billingAddress[name]', ['html' => 'Name <span class="required text-danger">*</span>'], null, ['id' => 'billing_name', 'required' => 'required']) !!}
 
                                         {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_phone', 'required' => 'required']) !!}
 
@@ -181,7 +203,7 @@
 
         return false;
     }
-    
+
     $(function () {
 
         $('.next_section').click(function(e){
@@ -275,7 +297,7 @@
     }
 
 
-    
+
     function billingAddressChanged(event, ele){
         if(ele.value=='different')
         {
@@ -287,7 +309,7 @@
         }
     }
 
-    var fields = ['phone', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
+    var fields = ['name', 'phone', 'address1', 'address2', 'city', 'state', 'state_india', 'country_code', 'zip'];
 
     function copyAddress()
     {
