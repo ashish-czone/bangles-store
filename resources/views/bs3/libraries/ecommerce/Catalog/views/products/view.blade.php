@@ -105,12 +105,14 @@
 																		</span>
 																		</span>
                                                                 </div>
+
+                                                                <div v-if="!product.quantity" style="text-align: center" class="text-danger">Out Of Stock</div>
+                                                                @if(config('catalog.show_quantity'))
+                                                                    <div v-if="product.quantity" style="text-align: center" class="">Available Quantity: @{{ product.quantity }}</div>
+                                                                @endif
                                                             </div>
 
-                                                            <div v-if="!product.quantity" class="text-danger">Out Of Stock</div>
-                                                            @if(config('catalog.show_quantity'))
-                                                                <div v-if="product.quantity" class="">Available Quantity: @{{ product.quantity }}</div>
-                                                            @endif
+
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
