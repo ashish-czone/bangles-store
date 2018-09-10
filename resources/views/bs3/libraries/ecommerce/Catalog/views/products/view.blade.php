@@ -107,6 +107,11 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div v-if="!product.quantity" class="text-danger">Out Of Stock</div>
+                                                            @if(config('catalog.show_quantity'))
+                                                                <div v-if="product.quantity" class="">Available Quantity: @{{ product.quantity }}</div>
+                                                            @endif
+
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
                                                                     <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span><span v-if="product.compare_at_price" class="dash">/</span>

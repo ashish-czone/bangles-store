@@ -60,6 +60,9 @@
                                     </div>
                                 </div>
 
+                            <div v-if="!product.quantity" class="text-danger">Out Of Stock</div>
+
+                            <div v-if="{{config('catalog.show_quantity')}} && product.quantity" class="text-danger">Available Quantity: @{{ product.quantity }}</div>
 
                                 <div id="quick-shop-variants-container" class="variants-wrapper">
 
