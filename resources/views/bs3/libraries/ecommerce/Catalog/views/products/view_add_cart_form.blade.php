@@ -8,8 +8,8 @@
 
                 <div data-identifier="variant-option" class="item-attributes">
                     <div data-id="error-message" class="text-danger m-b-5" style="display: none">Please select {{$attr->title}}</div>
-                    <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)">
-                        <option value="">Select {{$attr->title}}</option>
+                    <select id="element_{{$attr->id}}" name="attribute_values[{{$attr->id}}]" onchange="updateVariant(this)" data-identifier="attribute-options" data-attribute="{{$attr->title}}">
+                        {{--<option value="">Select {{$attr->title}}</option>--}}
                         @foreach($attr->attributeValues->sortBy('title') as $index => $attributeValue)
                             @php
                                 $defaultAttributeValue = $product->variant->attributeValues->where('attribute_id', $attr->id)->first();
@@ -19,6 +19,7 @@
                                     @if($defaultAttributeValue->id == $attributeValue->id)
                                     selected="selected"
                                     @endif
+                                    data-attribute="{{$attr->id}}"
                                     value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
 
                         @endforeach
@@ -269,11 +270,49 @@
 
             $('#add-to-cart-success').addClass('hidden');
             $('#add-to-cart-failed').addClass('hidden');
+            activateOptions($(element).find('option:selected'));
         }
 
 
 
+    var variants = @json(count($product->variants) > 0?$product->variants:[]);
 
+    function getSelectedAttributes(exclude) {
+        var selected = {};
+        $("*[data-identifier=attribute-options][data-attribute!="+exclude+"]").each(function () {
+            selected[$(this).closest('select').attr('data-attribute')] = $(this).find('option:selected').text()
+
+        })
+        return selected;
+    }
+
+    function findVariant(selected) {
+        var matched = _.find(variants, function (variant) {
+            var matching = true;
+            _.each(variant.attributes, function (attribute) {
+                matching = matching && (selected[attribute.name] === attribute.option);
+            })
+            return matching;
+        })
+        return matched;
+    }
+
+    function activateOptions() {
+        $("*[data-identifier=attribute-options]").each(function () {
+            var attribute = $(this).attr('data-attribute')
+            var selected = getSelectedAttributes(attribute)
+            $(this).find('option').each(function () {
+                selected[attribute] = $(this).text()
+                if(findVariant(selected)){
+                    $(this).removeAttr('disabled')
+                }else{
+                    $(this).attr('disabled', true)
+                }
+            })
+        })
+
+    }
+    activateOptions();
         //# sourceURL=productDetails.js
     </script>
 @endpush

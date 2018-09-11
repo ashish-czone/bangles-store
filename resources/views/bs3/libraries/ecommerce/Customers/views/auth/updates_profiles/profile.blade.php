@@ -119,7 +119,8 @@
                                                 <span class="note">{{$order->status}}</span>
                                             </td>
                                             <td>
-                                                <table>
+                                                <table style="overflow: scroll; height: 10px;">
+
                                                     @foreach($order->items as $item)
                                                         <tr>
 
@@ -135,11 +136,12 @@
 
                                                             <td>
                                                                 <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">
-                                                                <img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" />
-                                                                 </a>
+                                                                    <img width="80" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" />
+                                                                </a>
                                                             </td>
                                                         </tr>
                                                     @endforeach
+
                                                 </table>
                                             </td>
                                             <td>
