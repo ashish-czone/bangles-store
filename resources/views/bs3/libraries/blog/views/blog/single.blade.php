@@ -101,6 +101,7 @@
                                     </article>
                                 </div>
                                 <div id="comments-area">
+
                                     <div id="comments" class="comments">
                                         <h6 class="title-comment">Comments ({{$post->comments_count}})</h6>
                                     @foreach($post->comments as $comment)
@@ -130,6 +131,7 @@
 
         template: `
         <div>
+            <div class="replies-count">Replies (@{{ items.length }})</div>
             <div class="row" v-for="item in items">
                 <div class="comment-head clearfix">
                     <div class="post">
