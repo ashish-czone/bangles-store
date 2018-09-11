@@ -95,9 +95,9 @@
                                             <th class="status">
                                                 Order Status
                                             </th>
-                                            <th class="order">
+                                           {{-- <th class="order">
                                                 Description
-                                            </th>
+                                            </th>--}}
                                             <th class="total">
                                                 Total
                                             </th>
@@ -119,7 +119,7 @@
                                             <td>
                                                 <span class="note">{{$order->status}}</span>
                                             </td>
-                                            <td>
+                                            {{--<td>
                                                 <table style="overflow: scroll; height: 10px;">
 
                                                     @foreach($order->items as $item)
@@ -144,7 +144,7 @@
                                                     @endforeach
 
                                                 </table>
-                                            </td>
+                                            </td>--}}
                                             <td>
                                                 <span class="total"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}}</span>
                                             </td>
@@ -154,7 +154,7 @@
                                         @if($orders->hasPages())
                                         <tfoot>
                                             <tr>
-                                                <td colspan="6">{{ $orders->links() }}</td>
+                                                <td colspan="4">{{ $orders->links() }}</td>
                                             </tr>
                                         </tfoot>
                                             @endif
