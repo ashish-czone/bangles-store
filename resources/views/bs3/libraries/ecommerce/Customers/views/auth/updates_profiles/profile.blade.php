@@ -38,7 +38,8 @@
                                                         <span class="author">{{Auth::user()->name}}</span>
                                                         <span class="email">{{Auth::user()->registration->email}}</span>
                                                         <span>
-                                                            <i onclick="accountUpdate()" class="fa fa-pencil" style="cursor: pointer"></i>
+                                                            Update
+                                                            <i onclick="accountUpdate()" title="Update Profile" class="fa fa-pencil" style="cursor: pointer"></i>
                                                             <span id="account-update" style="@if(!old('name'))display: none"@endif>
                                                                 {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
                                                                     {!! \BsForm::text('name', 'Name') !!}
