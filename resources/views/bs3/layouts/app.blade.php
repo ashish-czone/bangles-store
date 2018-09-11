@@ -78,6 +78,14 @@
 <body class="{{isset($bodyClasses)?$bodyClasses:''}}">
 @yield('header')
 <div>
+    @auth('admin')
+        <div class="alert alert-warning">
+            You are logged in as Admin: Hello, {{Auth::user()->name}}
+            &nbsp;&nbsp;
+            <a href="{{route('admin.index')}}">Dashboard</a>
+        </div>
+    @endauth
+
     @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::pull('success') }}</div>
     @endif
