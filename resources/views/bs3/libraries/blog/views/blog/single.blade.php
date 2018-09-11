@@ -104,7 +104,7 @@
                                     <div id="comments" class="comments">
                                         <h6 class="title-comment">Comments ({{$post->comments_count}})</h6>
                                     @foreach($post->comments as $comment)
-                                    <comments-list commentable-type="{{$comment->getTable()}}" :commentable-id="{{$comment->id}}" :auth="{{Auth::check('customers')?'true':'false'}}" :allow-comments-registered-only="{{config('comments.allow_registered_only')?'true':'false'}}" :allow-comments="{{config('comments.allow')?'true':'false'}}" :comment-data='{{$comment}}' post-route="{{route('comments.add')}}"></comments-list>
+                                    <comments-list commentable-type="{{$comment->getTable()}}" :commentable-id="{{$comment->id}}" :auth="{{Auth::guard()->check()?'true':'false'}}" :allow-comments-registered-only="{{config('comments.allow_registered_only')?'true':'false'}}" :allow-comments="{{config('comments.allow')?'true':'false'}}" :comment-data='{{$comment}}' post-route="{{route('comments.add')}}"></comments-list>
                                     @endforeach
                                     </div>
                                 </div>
