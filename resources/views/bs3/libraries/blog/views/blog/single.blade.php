@@ -86,7 +86,7 @@
 
                                                         @if(!config('comments.allow_registered_only') || (config('comments.allow_registered_only') && Auth::check('customers')))
 
-                                                            @component('blog::blog.elements.comment_form', ['commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form-abc', 'title' => 'Leave a comment'])
+                                                            @component('blog::blog.elements.comment_form', ['url' => Auth::guard('admin')->check()?url('/admin/comments/comments/save'):route('comments.add'), 'commentableId' => $post->id, 'commentableType' => $post->getTable() ,'id' => 'comment-form-abc', 'title' => 'Leave a comment'])
                                                             @endcomponent
 
 
