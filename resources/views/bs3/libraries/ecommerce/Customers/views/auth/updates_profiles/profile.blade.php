@@ -49,7 +49,7 @@
                                                                     {!! \BsForm::password('credentials[password]', 'Password') !!}
                                                                     {!! \BsForm::password('credentials[password_confirmation]', 'Confirm Password') !!}
 
-                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->credentials->subscriber && Auth::user()->credentials->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
+                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->subscriber && Auth::user()->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
                                                                 {!! \BsForm::submit('Submit') !!}
                                                                         {!! BsForm::close() !!}
                                                             </span>
