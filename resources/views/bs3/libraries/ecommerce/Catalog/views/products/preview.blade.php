@@ -86,7 +86,7 @@
                                         <input onClick="addToCart(event, this, '{{route('cart.add')}}')" data-parent=".product-information" data-attribute-count="{{$product->attrs->count()}}" id="quick-shop-add" class="btn small add-to-cart" type="button" name="add" value="Add to Cart" style="opacity: 1;">
 
                                         <p id="success" class="hidden text-success">Item added successfully</p>
-                                        <p id="failed" class="hidden text-danger">Error occured</p>
+                                        <p id="failed" class="hidden text-danger">{{--Error occured--}}</p>
                                     </div>
 
 
