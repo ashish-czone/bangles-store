@@ -36,7 +36,7 @@
                                                     <i class="fa fa-user" title="update profile"></i>
                                                     <span class="address-group">
                                                         <span class="author">{{Auth::user()->name}}</span>
-                                                        <span class="email">{{Auth::user()->credentials->login}}</span>
+                                                        <span class="email">{{Auth::user()->email}}</span>
                                                         <span>
                                                             Update
                                                             <i onclick="accountUpdate()" title="Update Profile" class="fa fa-pencil" style="cursor: pointer"></i>
