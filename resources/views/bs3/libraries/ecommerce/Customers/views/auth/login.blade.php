@@ -60,7 +60,7 @@
                                                 <li class="clearfix"></li>
                                                 <li id="login_email" class="col-md-21">
                                                     <label class="control-label" for="customer_email">Email Address <span class="req">*</span></label>
-                                                    <input type="email" value="" name="email" id="customer_email" class="form-control">
+                                                    <input type="email" value="" name="login" id="customer_email" class="form-control">
 
                                                 </li>
                                                 <li class="clearfix"></li>
