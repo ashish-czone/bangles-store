@@ -36,19 +36,19 @@
                                         <li class="clearfix"></li>
                                         <li id="emailf" class="">
                                             <label class="control-label" for="email">Your Email <span class="req">*</span></label>
-                                            <input name="registration[email]" id="email" class="form-control " type="email">
+                                            <input name="credentials[login]" id="email" class="form-control " type="email">
                                             @include('elements.form_element_error', ['attribute' => 'registration.email'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="passwordfc" class="">
                                             <label class="control-label" for="passwordf">Your Password <span class="req">*</span></label>
-                                            <input value="" name="registration[password]" id="passwordf" class="form-control password" type="password">
+                                            <input value="" name="credentials[password]" id="passwordf" class="form-control password" type="password">
                                             @include('elements.form_element_error', ['attribute' => 'registration.password'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="password" class="">
                                             <label class="control-label" for="password">Confirm Password <span class="req">*</span></label>
-                                            <input value="" name="registration[password_confirmation]]" id="password" class="form-control password" type="password">
+                                            <input value="" name="credentials[password_confirmation]]" id="password" class="form-control password" type="password">
                                             @include('elements.form_element_error', ['attribute' => 'registration.password_confirmation'])
                                         </li>
                                         <li class="clearfix"></li>

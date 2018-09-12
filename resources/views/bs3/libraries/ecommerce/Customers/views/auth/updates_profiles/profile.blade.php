@@ -47,7 +47,7 @@
                                                                     {!! BsForm::hidden('credentials['.Auth::user()->credentials->getKeyName().']', Auth::user()->credentials->getKey()) !!}
                                                                     {!! \BsForm::password('credentials[current_password]', 'Current Password') !!}
                                                                     {!! \BsForm::password('credentials[password]', 'Password') !!}
-                                                                    {!! \BsForm::password('registration[password_confirmation]', 'Confirm Password') !!}
+                                                                    {!! \BsForm::password('credentials[password_confirmation]', 'Confirm Password') !!}
 
                                                                     {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->credentials->subscriber && Auth::user()->credentials->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
                                                                 {!! \BsForm::submit('Submit') !!}
