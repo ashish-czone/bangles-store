@@ -36,7 +36,7 @@
                                                     <i class="fa fa-user" title="update profile"></i>
                                                     <span class="address-group">
                                                         <span class="author">{{Auth::user()->name}}</span>
-                                                        <span class="email">{{Auth::user()->registration->email}}</span>
+                                                        <span class="email">{{Auth::user()->credentials->login}}</span>
                                                         <span>
                                                             Update
                                                             <i onclick="accountUpdate()" title="Update Profile" class="fa fa-pencil" style="cursor: pointer"></i>
@@ -44,12 +44,12 @@
                                                                 {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
                                                                     {!! \BsForm::text('name', 'Name') !!}
 
-                                                                    {!! BsForm::hidden('registration['.Auth::user()->registration->getKeyName().']', Auth::user()->registration->getKey()) !!}
-                                                                    {!! \BsForm::password('registration[current_password]', 'Current Password') !!}
-                                                                    {!! \BsForm::password('registration[password]', 'Password') !!}
+                                                                    {!! BsForm::hidden('credentials['.Auth::user()->credentials->getKeyName().']', Auth::user()->credentials->getKey()) !!}
+                                                                    {!! \BsForm::password('credentials[current_password]', 'Current Password') !!}
+                                                                    {!! \BsForm::password('credentials[password]', 'Password') !!}
                                                                     {!! \BsForm::password('registration[password_confirmation]', 'Confirm Password') !!}
 
-                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->registration->subscriber && Auth::user()->registration->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
+                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->credentials->subscriber && Auth::user()->credentials->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
                                                                 {!! \BsForm::submit('Submit') !!}
                                                                         {!! BsForm::close() !!}
                                                             </span>

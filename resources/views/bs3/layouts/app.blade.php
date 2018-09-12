@@ -80,7 +80,7 @@
 <div>
     @auth('admin')
         <div class="alert alert-warning">
-            You are logged in as Admin: Hello, {{Auth::user()->name}}
+            You are logged in as Admin: Hello
             &nbsp;&nbsp;
             <a href="{{route('admin.index')}}">Dashboard</a>
         </div>
