@@ -36,8 +36,8 @@
                                         <li class="clearfix"></li>
                                         <li id="emailf" class="">
                                             <label class="control-label" for="email">Your Email <span class="req">*</span></label>
-                                            <input name="credentials[login]" id="email" class="form-control " type="email">
-                                            @include('elements.form_element_error', ['attribute' => 'credentials.email'])
+                                            <input name="email" id="email" class="form-control " type="email">
+                                            @include('elements.form_element_error', ['attribute' => 'email'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="passwordfc" class="">
