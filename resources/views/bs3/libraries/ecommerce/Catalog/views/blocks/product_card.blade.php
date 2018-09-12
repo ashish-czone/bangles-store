@@ -25,7 +25,7 @@
         <div class="product-content-right">
             <div class="product-price">
                 @if($product->variant)
-                    <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->min_price) }}</span>
+                    <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice(config('catalog.variant_price')=='min_price' && $product->min_price? $product->min_price : $item->price) }}</span>
                 @else
                     <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price) }}</span>
                 @endif
