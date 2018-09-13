@@ -35,11 +35,10 @@
                                                 <div class="info">
                                                     <i class="fa fa-user" title="update profile"></i>
                                                     <span class="address-group">
-                                                        <span class="author">{{Auth::user()->name}}</span>
+                                                        <span class="author">{{Auth::user()->name}}
+                                                            &nbsp;<i style="font-size: 25px" onclick="accountUpdate()" title="Edit Profile" class="fa fa-pencil" style="cursor: pointer"><span style="font-size: 10px">Edit</span></i></span>
                                                         <span class="email">{{Auth::user()->email}}</span>
                                                         <span>
-                                                            Update
-                                                            <i onclick="accountUpdate()" title="Update Profile" class="fa fa-pencil" style="cursor: pointer"></i>
                                                             <span id="account-update" style="@if(!old('name'))display: none"@endif>
                                                                 {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
                                                                     {!! \BsForm::text('name', 'Name') !!}
