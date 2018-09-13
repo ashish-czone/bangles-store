@@ -36,14 +36,14 @@
                                         </div>
                                             {!! \BsForm::open(['route' => 'customers.postLogin', 'id' =>"customer_login"]) !!}
 
-                                        @if($errors->has('email') || $errors->has('password'))
+                                        @if($errors->has('login') || $errors->has('password'))
                                             <div class="col-md-21 login-alert ">
                                                 <div class="alert alert-danger">
                                                     <button type="button" class="close btooltip" data-toggle="tooltip" data-placement="top" title="" data-dismiss="alert" data-original-title="Close">×</button>
                                                     <div class="errors">
                                                         <ul>
-                                                            @if($errors->has('email'))
-                                                                <li>{{$errors->first('email')}}</li>
+                                                            @if($errors->has('login'))
+                                                                <li>{{$errors->first('login')}}</li>
                                                             @endif
                                                             @if($errors->has('password'))
                                                                 <li>{{$errors->first('password')}}</li>
