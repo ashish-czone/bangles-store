@@ -127,7 +127,7 @@
 
                                                             <p id="add-to-cart-success-" class="text-success hidden">Item added successfully</p>
                                                             <p id="add-to-cart-failed" class="hidden text-danger">{{--Error occured--}}</p>
-                                                            <p id="add-to-cart-unavailable" class="text-danger" style="display: none">Variant not available</p>
+                                                            <p id="add-to-cart-unavailable" class="text-danger" style="display: none">{{--Variant not available--}}</p>
                                                         </div>
                                                         {!! BsForm::close() !!}
                                                         <div class="wls">
