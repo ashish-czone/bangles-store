@@ -70,7 +70,7 @@
                                                             </li>
                                                             <li class="link">
                                                                 <a href="{{route('product.view', $item->cartable_type == 'products'?['product' => $product->slug]:['product' => $product->product->slug, 'variant' => $product->id])}}">
-                                                                    <span class="title-5">{{$product->product->title}}</span>
+                                                                    <span class="title-5">@json($product->product)</span>
                                                                 </a>
                                                                 <br>
                                                                 <span class="variant_title">SKU: {{$product->sku}}</span>
