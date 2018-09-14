@@ -131,14 +131,14 @@
                 </div>
                 <div class="col-md-6">
                     <h3>Billing Address</h3>
-                    <h4>{{$model->customer->name}}</h4>
+                    <h4>{{$model->billingAddress->name}}</h4>
                     {{--<p class="bold">Payment Status: {{$model->payment_status}}</p>--}}
-                    <p>{!! $model->shippingAddress->formatted_address !!}</p>
+                    <p>{!! $model->billingAddress->formatted_address !!}</p>
                     <br/>
                     <h3>Shipping Address</h3>
-                    <h4>{{$model->customer->name}}</h4>
+                    <h4>{{$model->shippingAddress->name}}</h4>
                     {{--<p class="bold">Fulfillment Status: {{$model->fulfillment_status}}</p>--}}
-                    <p>{!! $model->billingAddress->formatted_address !!}</p>
+                    <p>{!! $model->shippingAddress->formatted_address !!}</p>
                 </div>
             </div>
 
