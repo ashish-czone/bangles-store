@@ -35,7 +35,7 @@
                                                 </li>
                                                 <li class="clearfix">
                                                     <label for="customer_email_box" class="control-label">Email Address <span class="req">*</span></label>
-                                                    <input type="email" value="" name="email" id="customer_email_box" class="form-control">
+                                                    <input type="email" value="" name="login" id="customer_email_box" class="form-control">
                                                 </li>
                                                 <li class="clearfix">
                                                     <label for="customer_password_box" class="control-label">Password <span class="req">*</span></label>
