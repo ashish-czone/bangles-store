@@ -1,5 +1,5 @@
 <div>
-    <div id="variant-options">
+    <div v-if="variants.length" id="variant-options">
         @foreach($product->attrs as $attr)
             <div class="swatch color clearfix" data-option-index="{{$attr->id}}">
                 <div class="header">
@@ -272,6 +272,7 @@
 
             $('#add-to-cart-success').addClass('hidden');
             $('#add-to-cart-failed').addClass('hidden');
+
             activateOptions($(element));
         }
 
@@ -332,7 +333,12 @@
             vm.setVariantById(variant.id);
         }
     }
-    activateOptions();
+
+    if(variants.length)
+    {
+        activateOptions();
+    }
+
         //# sourceURL=productDetails.js
     </script>
 @endpush
