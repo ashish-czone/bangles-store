@@ -48,7 +48,7 @@
                                         <li class="clearfix"></li>
                                         <li id="password" class="">
                                             <label class="control-label" for="password">Confirm Password <span class="req">*</span></label>
-                                            <input value="" name="credentials[password_confirmation]]" id="password" class="form-control password" type="password">
+                                            <input value="" name="credentials[password_confirmation]" id="password" class="form-control password" type="password">
                                             @include('elements.form_element_error', ['attribute' => 'credentials.password_confirmation'])
                                         </li>
                                         <li class="clearfix"></li>
