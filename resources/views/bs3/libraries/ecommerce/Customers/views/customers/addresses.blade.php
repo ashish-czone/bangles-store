@@ -51,6 +51,12 @@
                                                     </li>
 
                                                     <li class="col-md-24">
+                                                        <label class="control-label" for="address_address1_new">Name</label>
+                                                        <input type="text" id="address_phone_new" class="form-control" name="address[name]" value="{{old('address.name')}}">
+                                                        {!! BsForm::getFieldError('address.name') !!}
+                                                    </li>
+
+                                                    <li class="col-md-24">
                                                         <label class="control-label" for="address_address1_new">Phone</label>
                                                         <input type="text" id="address_phone_new" class="form-control" name="address[phone]" value="{{old('address.phone')}}">
                                                         {!! BsForm::getFieldError('address.phone') !!}
@@ -149,8 +155,14 @@
                                                             </li>
 
                                                             <li class="col-md-24">
+                                                                <label class="control-label" for="address_name_{{$address->id}}">Name</label>
+                                                                <input type="text" id="address_name_{{$address->id}}" class="form-control" name="address[name]" value="{{BsForm::getValueAttribute('address[name]')}}">
+                                                                {!! BsForm::getFieldError('address.name') !!}
+                                                            </li>
+
+                                                            <li class="col-md-24">
                                                                 <label class="control-label" for="address_phone_{{$address->id}}">Phone</label>
-                                                                <input type="text" id="address_address1_{{$address->id}}" class="form-control" name="address[phone]" value="{{BsForm::getValueAttribute('address[phone]')}}">
+                                                                <input type="text" id="address_phone_{{$address->id}}" class="form-control" name="address[phone]" value="{{BsForm::getValueAttribute('address[phone]')}}">
                                                                 {!! BsForm::getFieldError('address.phone') !!}
                                                             </li>
 
