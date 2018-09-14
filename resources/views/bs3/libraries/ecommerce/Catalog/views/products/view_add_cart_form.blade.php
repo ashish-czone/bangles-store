@@ -20,7 +20,9 @@
                                     selected="selected"
                                     @endif
                                     data-attribute="{{$attr->id}}"
-                                    value="{{$attributeValue->id}}" data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
+                                    value="{{$attributeValue->id}}"
+                                    data-title="{{$attributeValue->title}}"
+                                    data-variants="@json($attributeValue->variants->pluck('id'))">{{$attributeValue->title}}</option>
 
                         @endforeach
                     </select>
@@ -270,7 +272,7 @@
 
             $('#add-to-cart-success').addClass('hidden');
             $('#add-to-cart-failed').addClass('hidden');
-            activateOptions($(element).find('option:selected'));
+            activateOptions($(element));
         }
 
 
@@ -279,7 +281,11 @@
 
     function getSelectedAttributes(exclude) {
         var selected = {};
-        $("*[data-identifier=attribute-options][data-attribute!="+exclude+"]").each(function () {
+        var selector = "*[data-identifier=attribute-options]";
+        if(exclude){
+            selector += "[data-attribute!='"+exclude+"']";
+        }
+        $(selector).each(function () {
             selected[$(this).closest('select').attr('data-attribute')] = $(this).find('option:selected').text()
 
         })
@@ -290,29 +296,50 @@
         var matched = _.find(variants, function (variant) {
             var matching = true;
             _.each(variant.attributes, function (attribute) {
-                matching = matching && (selected[attribute.name] === attribute.option);
+                if(selected[attribute.name]){
+                    matching = matching && (selected[attribute.name] === attribute.option);
+                }
+
             })
             return matching;
         })
         return matched;
     }
 
-    function activateOptions() {
+    function activateOptions(ele) {
         $("*[data-identifier=attribute-options]").each(function () {
             var attribute = $(this).attr('data-attribute')
             var selected = getSelectedAttributes(attribute)
             $(this).find('option').each(function () {
                 selected[attribute] = $(this).text()
                 if(findVariant(selected)){
-                    $(this).removeAttr('disabled')
+                    $(this).removeClass('disabled')
                 }else{
-                    $(this).attr('disabled', true)
+                    $(this).addClass('disabled')
                 }
             })
         })
-
+        var variant = findVariant(getSelectedAttributes());
+        if(!variant){
+            var attribute = $(ele).attr('data-attribute')
+            var selected = {};
+            selected[attribute] = $(ele).find('option:selected').text();
+            variant = findVariant(selected);
+            _.each(variant.attributes, function (attribute) {
+                var select = $("*[data-identifier=attribute-options][data-attribute='"+attribute.name+"']");
+                select.val(select.find("option[data-title='"+attribute.option+"']").attr("value"));
+            })
+            vm.setVariantById(variant.id);
+        }
     }
     activateOptions();
         //# sourceURL=productDetails.js
     </script>
+@endpush
+@push('style')
+<style>
+    option.disabled{
+        color: #999999;
+    }
+</style>
 @endpush
