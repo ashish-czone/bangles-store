@@ -21,7 +21,7 @@
                     <div class="container">
                         <div class="row">
                             <div id="page-header" class="col-md-24">
-                                <h1 id="page-title">{{config('app.name')}} Blogs</h1>
+                                <h1 id="page-title">{{config('app.name')}} Blog</h1>
                             </div>
                             <div id="col-main" class="blog blog-page col-xs-24 col-sm-18 col-content col-content ">
                                 <div class="blog-content-wrapper">
@@ -35,38 +35,60 @@
                                                             <div>
                                                                 @component('blog::blog.elements.date', ['post' => $post, 'class' => 'date'])
                                                                 @endcomponent
-                                                                <h4><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
-                                                               <div>
-                                                                   <ul class="list-inline">
-                                                                       <li>Category: </li>
-                                                                       @foreach($post->categories as $category)
-                                                                           <li>
-                                                                               <a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a>
-                                                                           </li>
-                                                                       @endforeach
-                                                                   </ul>
-                                                               </div>
-                                                            </div>
+                                                                <h4 class="post-title"><a href="{{ route('blog.view', ['post' => $post->slug])}}">{{$post->title}}</a></h4>
 
+                                                            </div>
+                                                            @if($post->featured)
                                                             <div class="blogs-image">
-                                                                @if($post->featured)
+
                                                                     <ul class="list-inline">
                                                                         <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->featured->alt}}"></a></li>
                                                                     </ul>
-                                                                @endif
-                                                            </div>
 
+                                                            </div>
+                                                            @endif
                                                             <div class="intro">
-                                                                {!! $post->excerpt !!} <a class="readmore" href="{{ route('blog.view', ['post' => $post->slug])}}"><span>Read More</span></a>
+                                                                {!! $post->excerpt !!} <a class="readmore" href="{{ route('blog.view', ['post' => $post->slug])}}"><span>more&raquo;</span></a>
                                                             </div>
                                                             <ul class="post list-inline">
-                                                                <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
+                                                                <li>
+                                                                    <ul class="list-inline">
+                                                                        <li class="author"><span>Posted by-</span> {{$post->author->name}}</li>
 
-                                                                    <li>/</li>
-                                                                    <li class="comment">
-                                                                        <a href="{{ route('blog.view', ['post' => $post->slug])}}#comments">
-                                                                            <span>{{$post->comments_count}}</span> Comment </a>
-                                                                    </li>
+                                                                        <li>/</li>
+                                                                        <li class="comment">
+                                                                            <a href="{{ route('blog.view', ['post' => $post->slug])}}#comments">
+                                                                                <span>{{$post->comments_count}} {{$post->comments_count==1?'Comment':'Comments'}}</span></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                    <ul class="list-inline">
+                                                                        @if(!$post->categories->isEmpty())
+                                                                        <li>
+                                                                            <span class="post-meta-title">Category-</span>
+                                                                        @foreach($post->categories as $category)
+
+                                                                                <a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}"><span>{{$category->title}}</span></a>
+
+                                                                        @endforeach
+                                                                        </li>
+                                                                        @endif
+                                                                        @if(!$post->categories->isEmpty() && !$post->post_tags->isEmpty())
+                                                                        <li>/</li>
+                                                                            @endif
+                                                                        @if(!$post->post_tags->isEmpty())
+                                                                        <li>
+                                                                            <span class="post-meta-title">Tags-</span>
+                                                                            @foreach($post->post_tags as $tag)
+                                                                                <a class="post-tag" href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a>
+                                                                            @endforeach
+                                                                        </li>
+                                                                        @endif
+
+
+                                                                    </ul>
+                                                                </li>
+
+
                                                                 @if(config('comments.allow'))
                                                                     <li class="post-action">
                                                                         <a class="btn btn-1 enable hidden-xs" href="{{ route('blog.view', ['post' => $post->slug])}}#comment-form" title="Add your thoughts">Post Comment</a>
@@ -74,12 +96,6 @@
                                                                 @endif
                                                             </ul>
 
-                                                            <ul class="post list-inline">
-                                                                <li>Tags: </li>
-                                                                @foreach($post->post_tags as $tag)
-                                                                    <li><a href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a></li>
-                                                                @endforeach
-                                                            </ul>
                                                         </div>
                                                     </div>
                                                 </div>
