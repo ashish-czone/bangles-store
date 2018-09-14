@@ -249,7 +249,7 @@
                                                             </div>
                                                             <div class="address">
 														<span class="address-group">
-														<span class="address1">{!! $address->formatted_address !!}</span>
+														<span class="address1">{{$address->address_type}}: {!! $address->formatted_address !!}</span>
 														</span>
                                                             </div>
                                                         </address>
