@@ -250,7 +250,7 @@
                                                 </div>
 
                                         </div>
-                                            <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="hidden">
+                                            <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="comment-reply-form hidden">
                                                     <ul class="contact-form row list-unstyled">
 
                 <li v-if="!auth" class="col-md-24">

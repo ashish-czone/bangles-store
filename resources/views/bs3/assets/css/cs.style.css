@@ -943,6 +943,16 @@ form.comment-form{margin-top:20px;}
 
 #comments .comment-content{margin-bottom:25px;}
 
+.comment-reply-form{
+    background-color: #eee;
+    padding: 30px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+}
+.comment-reply-form button{
+    background: #ccc;
+    color: #555;
+}
 #comment-form .alert{margin-left:0;margin-right:0;}
 #comment-form .contact-form{margin-bottom:0;}
 #comments .post{margin-bottom:10px;font-size:11px;font-family:'Lato', sans-serif;font-weight:400;color:#202020;text-transform:uppercase;}
