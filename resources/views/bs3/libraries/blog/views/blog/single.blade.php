@@ -32,54 +32,72 @@
                                                     @component('blog::blog.elements.date', ['post' => $post, 'class' => 'date'])
                                                     @endcomponent
                                                     <h4 class="blog-title">{{$post->title}}</h4>
-                                                    <div>
-                                                        <ul class="list-inline">
-                                                            <li>Category: </li>
-                                                            @foreach($post->categories as $category)
-                                                                <li><a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}">{{$category->title}}</a></li>
-                                                            @endforeach
-                                                        </ul>
-                                                    </div>
+
                                                 </div>
 
-
+                                                @if($post->featured)
                                                     <div class="blogs-image">
-                                                        @if($post->featured)
+
                                                         <ul class="list-inline">
                                                             <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->title}}"></a></li>
                                                         </ul>
-                                                        @endif
+
                                                     </div>
 
-
+                                                @endif
                                                 <div class="intro">
                                                     {!! \Czone\Core\Api\Utils::convertHashTagsToLinks($post->description) !!}
                                                 </div>
                                                 <footer class="article-extras clearfix">
-                                                    <ul class="post list-inline">
-                                                        <li class="author"><span>Posted by -</span> {{$post->author->name}}</li>
-                                                        <li>/</li>
-                                                        <li class="comment">
-                                                            <a href="#comments">
-                                                                <span>{{$post->comments->count()}}</span> Comment </a>
+                                                    <ul class="post">
+                                                        <li>
+                                                            <ul class="post-meta list-inline">
+                                                                <li class="author"><span>Posted by-</span> {{$post->author->name}}</li>
+
+                                                                <li>/</li>
+                                                                <li class="comment">
+                                                                    <a href="{{ route('blog.view', ['post' => $post->slug])}}#comments">
+                                                                        <span>{{$post->comments_count}} {{$post->comments_count==1?'Comment':'Comments'}}</span></a>
+                                                                </li>
+                                                            </ul>
+                                                            <ul class="post-meta list-inline">
+                                                                @if(!$post->categories->isEmpty())
+                                                                    <li>
+                                                                        <span class="post-meta-title">Category-</span>
+                                                                        @foreach($post->categories as $category)
+
+                                                                            <a href="{{route('blog.index')}}?filters[categories][title]={{$category->title}}"><span>{{$category->title}}</span></a>
+
+                                                                        @endforeach
+                                                                    </li>
+                                                                @endif
+                                                                @if(!$post->categories->isEmpty() && !$post->post_tags->isEmpty())
+                                                                    <li>/</li>
+                                                                @endif
+                                                                @if(!$post->post_tags->isEmpty())
+                                                                    <li>
+                                                                        <span class="post-meta-title">Tags-</span>
+                                                                        @foreach($post->post_tags as $tag)
+                                                                            <a class="post-tag" href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a>
+                                                                        @endforeach
+                                                                    </li>
+                                                                @endif
+
+
+                                                            </ul>
                                                         </li>
+
 
                                                         <li class="post-action hidden-xs">
                                                             @if($post->previousPost)
-                                                            <a class="btn btn-prev br" href="{{ route('blog.view', ['post' => $post->previousPost->slug])}}" title="Previous Article"><i class="fa fa-chevron-left"></i></a>
+                                                                <a class="btn btn-prev br" href="{{ route('blog.view', ['post' => $post->previousPost->slug])}}" title="Previous Article"><i class="fa fa-chevron-left"></i></a>
                                                             @endif
                                                             @if($post->nextPost)
-                                                            <a class="btn btn-next" href="{{ route('blog.view', ['post' => $post->nextPost->slug])}}" title="Next Article"><i class="fa fa-chevron-right"></i></a>
-                                                             @endif
+                                                                <a class="btn btn-next" href="{{ route('blog.view', ['post' => $post->nextPost->slug])}}" title="Next Article"><i class="fa fa-chevron-right"></i></a>
+                                                            @endif
                                                         </li>
                                                     </ul>
 
-                                                    <ul class="post list-inline">
-                                                        <li>Tags: </li>
-                                                        @foreach($post->post_tags as $tag)
-                                                            <li><a href="{{route('blog.index')}}?filters[post_tags][title]={{$tag->title}}"><span>{{$tag->title}}</span></a></li>
-                                                        @endforeach
-                                                    </ul>
                                                 </footer>
                                                 <div id="comment-form">
                                                     @if(config('comments.allow'))
@@ -131,8 +149,8 @@
 
         template: `
         <div>
-            <div class="replies-count">Replies (@{{ items.length }})</div>
-            <div class="row" v-for="item in items">
+
+            <div class="row comment-reply" v-for="item in items">
                 <div class="comment-head clearfix">
                     <div class="post">
                         <span class="author">Posted by <span class="bold"> @{{item.author?item.author.name:item.name}}</span></span>
@@ -140,7 +158,7 @@
                     </div>
                 </div>
                 <div class="comment-content">
-                        @{{item.comment}}
+                        <p class="comment-comment">@{{item.comment}}</p>
                 </div>
 		    </div>
 		</div>
@@ -211,18 +229,28 @@
             }
         },
         template: `
-                                    <div class="row">
+                                    <div class="row comment">
                                         <div class="comment-head clearfix">
                                             <div class="post">
                                                 <span class="author">Posted by <span class="bold">@{{comment.author?comment.author.name:comment.name}}</span></span>
                                                 <span class="date">on @{{comment.postedAt}}</span>
                                             </div>
+                                            <div class="comment-content">
+                                            <p class="comment-comment">
+                                            @{{comment.comment}}
+</p>
+                                            <div class="comment-actions">
+                                            <div class="replies-count"><i class="fa fa-reply"></i> @{{ comment.replies.length }}</div>
                                             <div class="post-reply">
                                                 <div v-if="allowComments" class="">
                                                 <div v-if="!allowCommentsRegisteredOnly || (allowCommentsRegisteredOnly && auth)">
                                                    <button class="btn enable" @click="toggleReplyForm(comment.id)" title="Add your thoughts">Reply</button>
-                                                <div>
-                                                    <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="hidden">
+                                                </div>
+                                                </div>
+                                                </div>
+
+                                        </div>
+                                            <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="hidden">
                                                     <ul class="contact-form row list-unstyled">
 
                 <li v-if="!auth" class="col-md-24">
@@ -249,18 +277,11 @@
                                                                 </li>
                                                             </ul>
                                                     </form>
-                                                </div>
-                                                </div>
 
-                                            </div>
-                                            </div>
 
                                         </div>
-                                        <div class="comment-content">
-                                            @{{comment.comment}}
-
-                <comment-replies :inititems="comment.replies"></comment-replies>
-                                        </div>
+</div>
+                                           <comment-replies :inititems="comment.replies"></comment-replies>
                                     </div>
                                 `
     })
