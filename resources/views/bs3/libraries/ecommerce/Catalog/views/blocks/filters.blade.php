@@ -68,10 +68,10 @@
         <ul>
             <li>
 
-                @foreach($stepsArray as $step)
+                @foreach($stepsArray as $key=>$step)
                 <div class="checkbox">
-                    <input name="price_range[]" value="{{$step}}" type="checkbox" id="{{'price_range-'.$step}}" onchange="this.form.submit()"
-                           @if(in_array($step, Request::input('price_range', [])))
+                    <input name="price_range[]" value="{{$key}}" type="checkbox" id="{{'price_range-'.$step}}" onchange="this.form.submit()"
+                           @if(in_array($key, Request::input('price_range', [])))
                            checked="checked"
                             @endif
                     >
