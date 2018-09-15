@@ -4,7 +4,7 @@
         <a href="{{route('product.view', [$product->slug])}}" class="container_item">
             <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->image?$item->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$item->image && $item->image->alt?$item->image->alt:$item->title}}">
             <span class="sale_banner">
-                @if($item->compare_at_price)
+                @if($item->regular_price > $item->price)
 				    <span class="sale_text">Sale</span>
                 @endif
 			</span>
@@ -29,8 +29,8 @@
                 @else
                     <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price) }}</span>
                 @endif
-                @if($item->compare_at_price)
-                    <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->compare_at_price) }}</del>
+                @if($item->regular_price > $item->price)
+                    <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->regular_price) }}</del>
                 @endif
             </div>
         </div>
@@ -50,7 +50,7 @@
 
                 </div>
             </div>
-            <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
+            <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $item->getTable(), 'watchable_id' => $item->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
         </div>
     </li>
 </ul>

@@ -54,12 +54,12 @@
                                                     <td class="title text-left">
                                                         <ul class="list-inline">
                                                             <li class="image">
-                                                                <a class="image text-left" href="{{route('product.view', $watch->watchable->slug)}}">
+                                                                <a class="image text-left" href="{{route('product.view', $watch->watchable->product_id?['product' => $watch->watchable->slug, "variant_id" => $watch->watchable->getKey()]:['product' => $watch->watchable->slug])}}">
                                                                     <img width="{{config('products.thumbnails.SMALL.width')?config('products.thumbnails.SMALL.width'):100}}"  src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($watch->watchable->image?$watch->watchable->image->file_thumbnails['SMALL']:NULL)}}" alt="{{$watch->watchable->title}}">
                                                                 </a>
                                                             </li>
                                                             <li class="link">
-                                                                <a class="title text-left" href="{{route('product.view', $watch->watchable->slug)}}">{{$watch->watchable->title}}</a>
+                                                                <a class="title text-left" href="{{route('product.view', $watch->watchable->product_id?['product' => $watch->watchable->slug, "variant_id" => $watch->watchable->getKey()]:['product' => $watch->watchable->slug])}}">{{$watch->watchable->title}}</a>
                                                             </li>
                                                         </ul>
                                                     </td>
@@ -75,7 +75,7 @@
                                                     </td>
                                                     <td>
                                                         <form action="" method="get">
-                                                            <a class="btn" href="{{route('product.view', $watch->watchable->slug)}}">Details</a>
+                                                            <a class="btn" href="{{route('product.view', $watch->watchable->product_id?['product' => $watch->watchable->slug, "variant_id" => $watch->watchable->getKey()]:['product' => $watch->watchable->slug])}}">Details</a>
                                                         </form>
                                                     </td>
                                                 </tr>
