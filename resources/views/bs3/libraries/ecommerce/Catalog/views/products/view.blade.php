@@ -116,8 +116,8 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span><span v-if="product.compare_at_price" class="dash">/</span>
-                                                                    <del v-if="product.compare_at_price" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.compare_at_price}} </del>
+                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span><span v-if="product.regular_price" class="dash">/</span>
+                                                                    <del v-if="product.regular_price" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.regular_price}} </del>
                                                                 </div>
                                                             </div>
 
@@ -132,7 +132,7 @@
                                                         {!! BsForm::close() !!}
                                                         <div class="wls">
 
-                                                            <a onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => $product->getTable(), 'watchable_id' => $product->getKey()])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
+                                                            <a :data-watchable-type="product.product?'product_variants':'products'" :data-watchable-id="product.id" onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => 'watchable-type', 'watchable_id' => 'watchable-id'])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
                                                             <span>|</span>
                                                             <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
                                                         </div>
@@ -175,8 +175,16 @@
     {
         window.event.preventDefault()
 
+        var watchableType = $(ele).attr('data-watchable-type');
+        var watchableId   = $(ele).attr('data-watchable-id');
+
         var url = $(ele).attr('href')
-        if(url)
+
+        url =  url.replace('watchable-type', watchableType)
+        url =  url.replace('watchable-id', watchableId)
+
+
+        if(url && watchableId && watchableType)
         {
             $.post(url, {}, function (data) {
                 $(ele).find('fa-spinner').addClass('hidden');
@@ -194,6 +202,8 @@
                 }
                 toastr.error('An error occurred, please try later');
             })
+        }else {
+            toastr.error('An error occurred, please try later');
         }
     }
 
