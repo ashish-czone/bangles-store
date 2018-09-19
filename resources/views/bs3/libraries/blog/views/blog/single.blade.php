@@ -119,7 +119,6 @@
                                     </article>
                                 </div>
                                 <div id="comments-area">
-
                                     <div id="comments" class="comments">
                                         <h6 class="title-comment">Comments ({{$post->comments_count}})</h6>
                                     @foreach($post->comments as $comment)
@@ -173,7 +172,7 @@
             commentData: Object,
             postRoute: String,
             commentableId: Number,
-            commentableType: String
+            commentableType: String,
         },
         data: function () {
             return {
@@ -187,7 +186,7 @@
             toggleReplyForm: function (id) {
                  $('#comment-form-'+id).toggleClass('hidden')
             },
-            postReply: function () {
+            postReply: function (id) {
                 var _this = this
                let data = {
                             commentable_id: this.commentableId,
@@ -205,13 +204,18 @@
                 }
 
                 $.post(this.postRoute, data, function(resp){
+                    var msg = ''
                     if(resp.publish_status=='{{\Czone\Comments\Models\Comment::PUBLISH_STATUS_PUBLISHED}}')
                     {
                         _this.comment.replies.push(resp)
+                        msg = 'Reply has posted successfully';
+                    }else{
+                        msg = 'Your reply has been sent to admin for approval';
                     }
-                    toastr.success('Reply posted successfully');
+                    toastr.success(msg);
 
                     _this.commentText = ''
+                    $('#comment-form-'+id).toggleClass('hidden')
 
                 }).fail(function(err){
                     if(err.status==422)
@@ -250,7 +254,7 @@
                                                 </div>
 
                                         </div>
-                                            <form @submit.prevent="postReply()" :id="'comment-form-'+comment.id" class="comment-reply-form hidden">
+                                            <form @submit.prevent="postReply(comment.id)" :id="'comment-form-'+comment.id" class="comment-reply-form hidden">
                                                     <ul class="contact-form row list-unstyled">
 
                 <li v-if="!auth" class="col-md-24">
