@@ -27,7 +27,7 @@
 							</span>
                                 <!-- Customer Account Login -->
                                 <div id="loginBox" class="dropdown-menu text-left">
-                                        {!! BsForm::open(['route' => 'customers.login', 'id' => "customer_login_form", 'onsubmit' => "return login()"]) !!}
+                                        {!! BsForm::open(['route' => 'customers.login', 'id' => "customer_login_form", 'onsubmit' => "return loginSubmitHandler()"]) !!}
                                         <div id="bodyBox">
                                             <ul class="control-container customer-accounts list-unstyled">
                                                 <li id="errors-pane" class="clearfix text-danger">
@@ -310,7 +310,7 @@
             addaffix(scrollTop);
         });
 
-        function login()
+        function loginSubmitHandler()
         {
             var form = $('#customer_login_form')
 
