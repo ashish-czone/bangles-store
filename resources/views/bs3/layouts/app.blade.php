@@ -14,7 +14,7 @@
 <!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
 <head>
-    <title>{{config('app.name')}} - @yield('title')</title>
+    <title>{{config('app.name')}} - @yield('title', config('app.metafields_title'))</title>
 
     <!-- Google Analytics -->
     @if(config('google.analytics_key'))

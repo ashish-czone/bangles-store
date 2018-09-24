@@ -41,13 +41,16 @@
                                 <tr>
                                     <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
-                                        <a href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
-                                        <br/>
+                                        <a style="font-size: 110%;font-weight: 700" href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
+                                        <div style="font-size: 95%;">
                                         @if($item->orderable->attributeValuesRef)
+                                            @php $attributes = []; @endphp
                                             @foreach($item->orderable->attributeValuesRef as $ref)
-                                                <p>{{$ref->attributeValue->attribute->title}} : {{$ref->attributeValue->title}}</p>
+                                                @php $attributes[] = $ref->attributeValue->attribute->title.': '.$ref->attributeValue->title;@endphp
                                             @endforeach
+                                            {{implode(', ', $attributes)}}
                                         @endif
+                                        </div>
 
                                     </td>
                                     <td>{{$item->sku}}</td>
@@ -56,7 +59,7 @@
                                     <td>
                                         @if($item->taxes)
                                             @foreach($item->taxes as $key=>$itemTax)
-                                                <p>{{$itemTax['title'].' '.$itemTax['rate'].'%'}}</p>
+                                                <div>{{$itemTax['title'].' '.$itemTax['rate'].'%'}}</div>
                                             @endforeach
                                         @endif
                                     </td>
@@ -64,7 +67,7 @@
                                         @php $subTotalTax = 0.0; @endphp
                                         @if($item->taxes)
                                             @foreach($item->taxes as $key=>$itemTax)
-                                                <p>{{$itemTax['tax']}}</p>
+                                                <div>{{$itemTax['tax']}}</div>
                                                 @php $subTotalTax += $itemTax['tax']; @endphp
                                             @endforeach
                                         @endif
