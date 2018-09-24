@@ -161,7 +161,7 @@ button{appearance:none;-moz-appearance:none;-webkit-appearance:none;text-shadow:
 .price_sale{font-size:26px;color:#a07936;line-height:30px;font-weight:500;}
 .sold_out,
 .unavailable{color:#969696;font-style:italic;font-weight:bold;}
-.price_compare{color:#cccccc;text-decoration:line-through;font-size:12px;line-height:12px;font-weight:400;}
+.price_compare{color:#666;text-decoration:line-through;font-size:12px;line-height:12px;font-weight:400;text-decoration-color: #dd0000;}
 .detail-price{margin-bottom:30px;}
 .detail-price .price_compare,
 .detail-price .price_sale,
