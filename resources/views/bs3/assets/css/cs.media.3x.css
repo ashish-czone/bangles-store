@@ -97,7 +97,7 @@
     .element .row-left button.wish-list,
     .element .row-left .wish-list{text-align:center;margin-right:0;left:0;right:0;text-align:center;width:100%;}
     .element .row-left a img,
-    .element ul:hover .row-left a img{-webkit-transform:scale(1);transform:scale(1);-moz-transform:scale(1);-o-transform:scale(1);opacity:1;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";filter:alpha(opacity=100);}
+    .element ul:hover .row-left a img{-webkit-transform:scale(1);transform:scale(1);-moz-transform:scale(1);-o-transform:scale(1);opacity:1;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";filter:alpha(opacity=100);margin: auto;}
     .element .row-left .hoverBorderWrapper{-moz-transition:0;-webkit-transition:0;-o-transition:0;-ms-transition:0;transition:0;}
     .element .row-right .effect-ajax-cart button{-moz-transition:0;-webkit-transition:0;-o-transition:0;-ms-transition:0;transition:0;}
     .element .row-right .effect-ajax-cart,
