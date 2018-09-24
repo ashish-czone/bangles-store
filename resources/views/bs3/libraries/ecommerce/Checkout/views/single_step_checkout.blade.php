@@ -43,7 +43,7 @@
                                 {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required', 'onchange' => 'countryChange(this, \'#shipping_state_select\', \'#shipping_state_textbox\')']) !!}
 
                                 <div id="shipping_state_select" style="display: none;">
-                                    {!! BsForm::select('shippingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'shipping_state_india']) !!}
+                                    {!! BsForm::select('shippingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'shipping_state_india', 'onchange' => 'javascript:onShippingCityChange()', 'required'=>'required']) !!}
                                 </div>
 
                                 <div id="shipping_state_textbox">
@@ -100,7 +100,7 @@
                                         {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
 
                                         <div id="billing_state_select" style="display: none;">
-                                            {!! BsForm::select('billingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'billing_state_india']) !!}
+                                            {!! BsForm::select('billingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'billing_state_india', 'onchange' => 'javascript:onBillingCityChange()', 'required'=>'required']) !!}
                                         </div>
 
                                         <div id="billing_state_textbox">
@@ -249,6 +249,7 @@
                             }
 
                         }
+                        $('html, body').animate({scrollTop: 0}, 300);
                     })
                     .fail(function (error) {
 
@@ -369,6 +370,13 @@
         }
 
         countryChange(document.getElementById('billing_country_code'), '#billing_state_select', '#billing_state_textbox')
+    }
+
+    function onShippingCityChange(){
+        $('#shipping_city').val('');
+    }
+    function onBillingCityChange(){
+        $('#billing_city').val('');
     }
 
     //# sourceURL=onepage.js
