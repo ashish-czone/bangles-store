@@ -44,10 +44,10 @@
                                                         <select id="address_type_new" class="form-control" name="address[address_type]">
                                                          <option value="">Choose Type</option>
                                                             @foreach(\Czone\Sales\Models\OrderAddress::getAddressTypeOptions() as $key=>$option)
-                                                                <option @if(old('address.type')==$key) selected @endif value="{{$key}}">{{$option}}</option>
+                                                                <option @if(old('address.address_type')==$key) selected @endif value="{{$key}}">{{$option}}</option>
                                                             @endforeach
                                                          </select>
-                                                        {!! BsForm::getFieldError('address.type') !!}
+                                                        {!! BsForm::getFieldError('address.address_type') !!}
                                                     </li>
 
                                                     <li class="col-md-24">
@@ -148,10 +148,10 @@
                                                                 <select id="address_type_{{$address->id}}" class="form-control" name="address[address_type]">
                                                                     <option value="">Choose Type</option>
                                                                     @foreach(\Czone\Sales\Models\OrderAddress::getAddressTypeOptions() as $key=>$option)
-                                                                        <option @if(old('address.type')==$key || $address->address_type==$key) selected @endif value="{{$key}}">{{$option}}</option>
+                                                                        <option @if(old('address.address_type')==$key || $address->address_type==$key) selected @endif value="{{$key}}">{{$option}}</option>
                                                                     @endforeach
                                                                 </select>
-                                                                {!! BsForm::getFieldError('address.type') !!}
+                                                                {!! BsForm::getFieldError('address.address_type') !!}
                                                             </li>
 
                                                             <li class="col-md-24">
@@ -249,7 +249,7 @@
                                                             </div>
                                                             <div class="address">
 														<span class="address-group">
-														<span class="address1">{{$address->address_type}}: {!! $address->formatted_address !!}</span>
+														<span class="address1">{{$address->address_type?$address->address_type.':':''}} {!! $address->formatted_address !!}</span>
 														</span>
                                                             </div>
                                                         </address>
