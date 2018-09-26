@@ -35,16 +35,16 @@
 
                                                 </div>
 
-                                                @if($post->featured)
-                                                    <div class="blogs-image">
+                                                {{--@if($post->featured)--}}
+                                                    {{--<div class="blogs-image">--}}
 
-                                                        <ul class="list-inline">
-                                                            <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->title}}"></a></li>
-                                                        </ul>
+                                                        {{--<ul class="list-inline">--}}
+                                                            {{--<li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->title}}"></a></li>--}}
+                                                        {{--</ul>--}}
 
-                                                    </div>
+                                                    {{--</div>--}}
 
-                                                @endif
+                                                {{--@endif--}}
                                                 <div class="intro">
                                                     {!! \Czone\Core\Api\Utils::convertHashTagsToLinks($post->description) !!}
                                                 </div>

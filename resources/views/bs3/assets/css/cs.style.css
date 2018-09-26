@@ -439,7 +439,9 @@ button:focus{outline:none !important;}
 #contact-form li:first-child{padding-top:0;}
 .contact-page .right-block .title h6{border-bottom:none;padding-bottom:0;margin-bottom:10px;}
 .contact-page i.fa{margin-right:10px;}
-.contact-page ul.right-content > li{display:inline-block;*display:block;zoom:1;width:auto;}
+.contact-page ul.right-content > li{display:block;*display:block;zoom:1;width:auto;}
+.contact-page ul.right-content.follow-icons > li{display:inline-block;*display:block;zoom:1;width:auto;}
+.contact-page ul.right-content.follow-icons{margin-bottom: 0}
 .contact-page ul.right-content > li.title{display:block;width:100%;}
 .contact-page ul.right-content li.facebook i.fa-circle{color:#385eab;}
 .contact-page ul.right-content li.twitter i.fa-circle{color:#3dacd1;}

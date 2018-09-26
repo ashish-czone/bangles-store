@@ -86,7 +86,7 @@
 
                                         {!! \Czone\Theme\Themes\ThemeHelper::themePosition('contact_us_address') !!}
 
-                                        <ul class="right-content">
+                                        <ul class="right-content follow-icons">
                                             <li class="title">
                                                 <h6>Follow Us on</h6>
                                             </li>
