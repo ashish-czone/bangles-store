@@ -131,7 +131,7 @@
                                                 $query->where('publish_status',  \Eloquent::PUBLISH_STATUS_PUBLISHED);
                                             }])
                                             ->orderBy('created_at', 'desc')
-                                            ->limit(6)
+                                            ->limit(3)
                                             ->get()
 					            ,
 					         'categories' => Czone\Core\Categories\Models\Category::published()->where('type', 'posts')->get()
