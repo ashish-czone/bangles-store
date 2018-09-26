@@ -42,7 +42,7 @@
                                                             <div class="blogs-image">
 
                                                                     <ul class="list-inline">
-                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['LARGE']}}" alt="{{$post->featured->alt}}"></a></li>
+                                                                        <li><a href="{{ route('blog.view', ['post' => $post->slug])}}"><img src="{{$post->featured->file_thumbnails['SMALL']}}" alt="{{$post->featured->alt}}"></a></li>
                                                                     </ul>
 
                                                             </div>
