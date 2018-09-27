@@ -715,15 +715,32 @@ function handleSortBy(){
 /* Handle dropdown box */
 function handleDropdown(){
     if($('.dropdown-toggle').length){
-        $('.dropdown-toggle').parent().hover(function (){
+        /*$('.dropdown-toggle').parent().hover(function (){
+         if(touch == false && getWidthBrowser() > 767 ){
+         $(this).find('.dropdown-menu').stop(true, true).slideDown(300);
+         }
+         }, function (){
+         if(touch == false && getWidthBrowser() > 767 ){
+         $(this).find('.dropdown-menu').hide();
+         }
+         });*/
+        $('.dropdown-toggle').parent().click(function (){
             if(touch == false && getWidthBrowser() > 767 ){
-                $(this).find('.dropdown-menu').stop(true, true).slideDown(300);
-            }
-        }, function (){
-            if(touch == false && getWidthBrowser() > 767 ){
-                $(this).find('.dropdown-menu').hide();
+                $(this).find('.dropdown-menu').stop(true, true).slideDown(300).css({
+                    visibility: 'visible',
+                    opacity: 1,
+                    top: '18px'
+                });
             }
         });
+        $('body').click(function () {
+            if(event.target !== document.getElementById('loginBox') && event.target !== document.getElementById('login-link-id')){
+                $('#loginBox').hide().css({
+                    visibility: 'hidden',
+                    opacity: 0
+                });
+            }
+        })
     }
 
     $('nav .dropdown-menu').each(function(){

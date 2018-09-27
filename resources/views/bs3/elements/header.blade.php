@@ -22,7 +22,7 @@
                                 <li class="login">
 							<span id="loginButton" class="dropdown-toggle" data-toggle="dropdown">
 								<a href="{{route('customers.login')}}">Login</a>
-								<i class="sub-dropdown1"></i>
+								<i id="login-link-id" class="sub-dropdown1"></i>
 								<i class="sub-dropdown"></i>
 							</span>
                                 <!-- Customer Account Login -->
