@@ -30,7 +30,7 @@
                             @if($category->category_image)
                                 <div class="collection-warper col-sm-24 clearfix">
                                 <div class="collection-panner">
-                                    <img src="{{ $category->category_image->file }}" class="img-responsive" alt="{{$category->title}}">
+                                    <img src="{{ $category->category_image->file }}" class="img-responsive" alt="{{$category->title}}" style="width: 100%">
                                 </div>
                             </div>
                             @endif
