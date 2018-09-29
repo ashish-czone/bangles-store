@@ -39,14 +39,17 @@
                             @foreach($model->items as $item)
 
                                 <tr>
-                                    <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
+                                    <td><img width="150" class="img-responsive img-thumbnail" src="{{\Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->orderable && $item->orderable->image?$item->orderable->image->file_thumbnails['SMALL']:null)}}" /></td>
                                     <td>
-                                        <a style="font-size: 110%;font-weight: 700" href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" title="">{{$item->title}}</a>
+                                        <a style="font-size: 110%;font-weight: 700" @if($item->orderable) href="{{route('product.view', $item->orderable_type == 'products'?['product' => $item->orderable->slug]:['product' => $item->orderable->product->slug, 'variant' => $item->orderable->id])}}" @endif title="">{{$item->title}}</a>
+                                        @php
+                                                //dd($item->attributes);
+                                        @endphp
                                         <div style="font-size: 95%;">
-                                        @if($item->orderable->attributeValuesRef)
+                                        @if($item->attributes)
                                             @php $attributes = []; @endphp
-                                            @foreach($item->orderable->attributeValuesRef as $ref)
-                                                @php $attributes[] = $ref->attributeValue->attribute->title.': '.$ref->attributeValue->title;@endphp
+                                            @foreach($item->attributes as $ref)
+                                                @php $attributes[] = $ref['title'].': '.$ref['value'];@endphp
                                             @endforeach
                                             {{implode(', ', $attributes)}}
                                         @endif
