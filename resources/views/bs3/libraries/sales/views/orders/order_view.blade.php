@@ -57,7 +57,9 @@
 
                                     </td>
                                     <td>{{$item->sku}}</td>
-                                    <td><span class="money">{{config('catalog.currency_symbol')}} {{$item->price}}</span></td>
+                                    <td><span class="money">
+                                            {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price)}}
+                                            </span></td>
                                     <td class="text-right">{{$item->quantity}}</td>
                                     <td>
                                         @if($item->taxes)
