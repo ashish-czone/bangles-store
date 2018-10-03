@@ -77,7 +77,7 @@
                                             @endforeach
                                         @endif
                                     </td>
-                                    <td class="text-right"><span class="money">{{config('catalog.currency_symbol')}} {{($item->price*$item->quantity)+$subTotalTax}}</span></td>
+                                    <td class="text-right"><span class="money">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice(($item->price*$item->quantity)+$subTotalTax)}}</span></td>
                                 </tr>
                             @endforeach
                         @endif
