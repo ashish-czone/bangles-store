@@ -57,7 +57,7 @@
                         </div>
                     </td>
                     <td class="total title-1" data-title="Total">
-                       {{config('catalog.currency_symbol')}} @{{item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity}}
+                        @{{ getFormattedPrice(item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity) }}
                     </td>
                 </tr>
             </tbody>
