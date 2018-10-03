@@ -209,14 +209,14 @@
                                                         <a :href="item.cartable.product_url">@{{ item.cartable.product?item.cartable.product.title:item.cartable.title }}</a>
                                                     </div>
                                                     <div class="cart-price">
-                                                        {{config('catalog.currency_symbol')}} @{{ item.cartable.price }}<span class="x"> x </span>@{{ item.quantity }}
+                                                        @{{ getFormattedPrice(item.cartable.price) }}<span class="x"> x </span>@{{ item.quantity }}
                                                     </div>
                                                 </div>
                                             </div>
 
                                         </div>
                                         <div class="subtotal">
-                                            <span>Subtotal:</span><span class="cart-total-right">{{config('catalog.currency_symbol')}}@{{ cart.amount }}</span>
+                                            <span>Subtotal:</span><span class="cart-total-right">@{{ getFormattedPrice(cart.amount) }}</span>
                                         </div>
                                         <div class="action">
                                             <button class="btn" onclick="window.location='{{route('checkout.init')}}'">CHECKOUT</button>
