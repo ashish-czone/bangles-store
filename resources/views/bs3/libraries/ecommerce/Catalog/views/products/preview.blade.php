@@ -37,8 +37,8 @@
                             </div>
 
                                 <div id="quick-shop-price-container" class="detail-price">
-                                    <span class="price_sale">{{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span>
-                                    <del v-if="product.discount > 0" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.regular_price}} </del>
+                                    <span class="price_sale">@{{ getFormattedPrice(quantity * product.price) }}</span>
+                                    <del v-if="product.discount > 0" class="price_compare">@{{ getFormattedPrice(quantity * product.regular_price) }}</del>
                                 </div>
                             {!! BsForm::open(['method' => 'post', 'route' => 'cart.add']) !!}
 
