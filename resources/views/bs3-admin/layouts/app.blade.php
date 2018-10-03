@@ -43,7 +43,26 @@
 
 </div>
 
-
+<script>
+    var currency_decimals = '{{config('catalog.currency_decimals')}}';
+    var currency_position = '{{config('catalog.currency_position')}}';
+    var currency_symbol = '{{config('catalog.currency_symbol')}}';
+    function getFormattedPrice(price){
+        price = price.toFixed(currency_decimals);
+        if(currency_position == 'left'){
+            price = currency_symbol+price;
+        }else if(currency_position == 'right'){
+            price = price+currency_symbol;
+        }else if(currency_position == 'left_space'){
+            price = currency_symbol+' '+price;
+        }else if(currency_position == 'right_space'){
+            price = price+' '+currency_symbol;
+        }else{
+            price = currency_symbol+price;
+        }
+        return price;
+    }
+</script>
 <script type="application/javascript" src="{{ asset(theme_url('js/main.js')) }}"></script>
 <script>
     jQuery.fn.bstooltip = jQuery.fn.tooltip;
