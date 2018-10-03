@@ -116,8 +116,8 @@
 
                                                             <div id="purchase-1293235843">
                                                                 <div class="detail-price" itemprop="price">
-                                                                    <span class="price"> {{config('catalog.currency_symbol')}}@{{quantity * product.price}}</span>
-                                                                    <del v-if="product.discount > 0" class="price_compare">{{config('catalog.currency_symbol')}}@{{quantity * product.regular_price}} </del>
+                                                                    <span class="price"> @{{ getFormattedPrice(quantity * product.price) }}</span>
+                                                                    <del v-if="product.discount > 0" class="price_compare">@{{ getFormattedPrice(quantity * product.regular_price) }}</del>
                                                                 </div>
                                                             </div>
 
