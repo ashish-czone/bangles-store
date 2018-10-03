@@ -79,11 +79,11 @@
                 </td>
                 <td data-title="Total" colspan="3">
 
-                    <p>{{config('catalog.currency_symbol')}} @{{ cart.amount}}  (excluding tax)</p>
-                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.totalTax.toFixed(2):0 }}</p>
-                    <p>{{config('catalog.currency_symbol')}} @{{ cart.totalTax?cart.amount+cart.totalTax:cart.amount }} (including tax)</p>
-                    <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount?cart.shippingAmount.toFixed(2):0}}</p>
-                    <p>{{config('catalog.currency_symbol')}} @{{cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount).toFixed(2):cart.amount}}</p>
+                    <p>@{{ getFormattedPrice(cart.amount) }} (excluding tax)</p>
+                    <p>@{{ getFormattedPrice(cart.totalTax?cart.totalTax:0) }}</p>
+                    <p>@{{ getFormattedPrice(cart.totalTax?cart.amount+cart.totalTax:cart.amount) }} (including tax)</p>
+                    <p>@{{ getFormattedPrice(cart.shippingAmount?cart.shippingAmount:0) }}</p>
+                    <p>@{{ getFormattedPrice(cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount):cart.amount) }}</p>
                 </td>
             </tr>
 
