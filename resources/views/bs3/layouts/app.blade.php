@@ -74,7 +74,8 @@
         var currency_position = '{{config('catalog.currency_position')}}';
         var currency_symbol = '{{config('catalog.currency_symbol')}}';
         getFormattedPrice = function(price){
-            price = price.toFixed(currency_decimals);
+            //price = price.toFixed(currency_decimals);
+            price = parseFloat(price).toFixed(currency_decimals);
             if(currency_position == 'left'){
                 price = currency_symbol+price;
             }else if(currency_position == 'right'){
