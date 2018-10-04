@@ -9,11 +9,11 @@
         <div id="content" class="clearfix">
             {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                        [
-                           'title' =>  'Home',
+                           'title' =>  __('Home'),
                            'href'  =>  route('home')
                        ],
                        [
-                           'title' => 'My Account',
+                           'title' => __('My Account'),
                            'href'  =>  '#'
                        ]
                ]) !!}
