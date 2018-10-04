@@ -9,11 +9,11 @@
         <div id="content" class="clearfix">
             {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                       [
-                          'title' =>  'Home',
+                          'title' =>  __('Home'),
                           'href'  =>  route('home')
                       ],
                       [
-                          'title' => 'Login',
+                          'title' => __('Login'),
                           'href'  =>  '#'
                       ]
               ]) !!}
@@ -22,7 +22,7 @@
                 <div class="container">
                     <div class="row">
                         <div id="page-header" class="col-md-24">
-                            <h1 id="page-title">Login</h1>
+                            <h1 id="page-title">{{ __('Login') }}</h1>
                         </div>
                         <div id="col-main" class="col-md-24 register-page clearfix">
                             <div class="row checkout-form">
@@ -30,7 +30,7 @@
                                     <!-- Customer Account Login -->
                                     <div id="customer-login">
                                         <div class="checkout-title">
-                                            <span class="general-title">Customer Login</span>
+                                            <span class="general-title">{{ __('Customer Login') }}</span>
 
                                             <span>{{session('message')}}</span>
                                         </div>
@@ -59,25 +59,25 @@
                                             <ul id="login-form" class="list-unstyled">
                                                 <li class="clearfix"></li>
                                                 <li id="login_email" class="col-md-21">
-                                                    <label class="control-label" for="customer_email">Email Address <span class="req">*</span></label>
+                                                    <label class="control-label" for="customer_email">{{ __('Email Address') }} <span class="req">*</span></label>
                                                     <input type="email" value="" name="login" id="customer_email" class="form-control">
 
                                                 </li>
                                                 <li class="clearfix"></li>
                                                 <li id="login_password" class="col-md-21">
-                                                    <label class="control-label" for="customer_password">Password <span class="req">*</span></label>
+                                                    <label class="control-label" for="customer_password">{{ __('Password') }} <span class="req">*</span></label>
                                                     <input type="password" value="" name="password" id="customer_password" class="form-control password">
                                                 </li>
                                                 <li class="col-md-21 unpadding-top">
                                                     <ul class="login-wrapper list-unstyled">
                                                         <li>
-                                                            <button class="btn" type="submit">Login</button>
+                                                            <button class="btn" type="submit">{{ __('Login') }}</button>
                                                         </li>
                                                         <li>
-                                                            <a class="action" href="{{route('customers.forgotPasswordForm')}}">Forgot your password?</a>
+                                                            <a class="action" href="{{route('customers.forgotPasswordForm')}}">{{ __('Forgot your password') }}?</a>
                                                         </li>
                                                         <li>
-                                                            or <a class="return" href="{{route('customers.register')}}">Create Account</a>
+                                                            {{ __('or') }} <a class="return" href="{{route('customers.register')}}">{{ __('Create Account') }}</a>
                                                         </li>
                                                     </ul>
                                                 </li>
