@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'notouch'])
 @section('title')
-    {{'My Account'}}
+    {{ __('My Account') }}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
@@ -22,12 +22,12 @@
                 <div class="container">
                     <div class="row">
                         <div id="page-header" class="col-md-24">
-                            <h1 id="page-title">My Account</h1>
+                            <h1 id="page-title">{{ __('My Account') }}</h1>
                         </div>
                         <div class="col-sm-6 col-md-6 sidebar">
                             <div class="group_sidebar">
                                 <div class="row sb-wrapper unpadding-top">
-                                    <h6 class="sb-title">Account Details</h6>
+                                    <h6 class="sb-title">{{ __('Account Details') }}</h6>
                                     <span class="mini-line"></span>
                                     <ul id="customer_detail" class="list-unstyled sb-content">
                                         <li>
