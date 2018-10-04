@@ -10,11 +10,11 @@
 
                 {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                        [
-                           'title' =>  'Home',
+                           'title' =>  __('Home'),
                            'href'  =>  route('home')
                        ],
                        [
-                           'title' => 'Create Account',
+                           'title' => __('Create Account'),
                            'href'  =>  '#'
                        ]
                ]) !!}
@@ -23,44 +23,44 @@
                     <div class="container">
                         <div class="row">
                             <div id="page-header" class="col-md-24">
-                                <h1 id="page-title">Register</h1>
+                                <h1 id="page-title">{{ __('Register') }}</h1>
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
                                 {!! \BsForm::open(['route' => 'customers.postRegister']) !!}
                                     <ul id="register-form" class="row list-unstyled">
                                         <li id="first_namef">
-                                            <label class="control-label" for="first_name">Name <span class="req">*</span></label>
+                                            <label class="control-label" for="first_name">{{ __('Name') }} <span class="req">*</span></label>
                                             <input name="name" id="first_name" class="form-control" type="text">
                                             @include('elements.form_element_error', ['attribute' => 'name'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="emailf" class="">
-                                            <label class="control-label" for="email">Your Email <span class="req">*</span></label>
+                                            <label class="control-label" for="email">{{ __('Your Email') }} <span class="req">*</span></label>
                                             <input name="email" id="email" class="form-control " type="email">
                                             @include('elements.form_element_error', ['attribute' => 'email'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="passwordfc" class="">
-                                            <label class="control-label" for="passwordf">Your Password <span class="req">*</span></label>
+                                            <label class="control-label" for="passwordf">{{ __('Your Password') }} <span class="req">*</span></label>
                                             <input value="" name="credentials[password]" id="passwordf" class="form-control password" type="password">
                                             @include('elements.form_element_error', ['attribute' => 'credentials.password'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li id="password" class="">
-                                            <label class="control-label" for="password">Confirm Password <span class="req">*</span></label>
+                                            <label class="control-label" for="password">{{ __('Confirm Password') }} <span class="req">*</span></label>
                                             <input value="" name="credentials[password_confirmation]" id="password" class="form-control password" type="password">
                                             @include('elements.form_element_error', ['attribute' => 'credentials.password_confirmation'])
                                         </li>
                                         <li class="clearfix"></li>
                                         <li class="unpadding-top action-last">
-                                            {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, true) !!}
+                                            {!! BsForm::checkbox('subscribe', __('I am happy to receive newsletters.'), 1, true) !!}
                                         </li>
                                         <li class="clearfix"></li>
                                         <li class="unpadding-top action-last">
-                                            <button class="btn" type="submit">Create an Account</button>
+                                            <button class="btn" type="submit">{{ __('Create an Account') }}</button>
                                         </li>
                                         <li>
-                                            <a class="action" href="{{route('customers.login')}}">Return to login?</a>
+                                            <a class="action" href="{{route('customers.login')}}">{{ __('Return to login') }}?</a>
                                         </li>
                                     </ul>
                                 {!! BsForm::close() !!}
