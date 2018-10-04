@@ -8,18 +8,18 @@
                     @if($paymentError = Session::get('payment_error'))
                         {{$paymentError}}
                     @elseif($order->payment_status==\Czone\Sales\Models\Order::STATUS_PAYMENT_PAID)
-                        Payment Successful
+                        {{ __('Payment Successful') }}
                     @else
-                        Thanks for your order!
+                        {{ __('Thanks for your order') }}!
                     @endif
                 </h2>
                 @if($order->status==\Czone\Sales\Models\Order::STATUS_PLACED)
-                <p>Order Placed Successfully</p>
-                    <p>Order Reference Number: {{$order->id}}</p>
+                <p>{{ __('Order Placed Successfully') }}</p>
+                    <p>{{ __('Order Reference Number') }}: {{$order->id}}</p>
                 @endif
             </div>
             <div class="col-md-12">
-                <h4>Order Review</h4>
+                <h4>{{ __('Order Review') }}</h4>
                 <table class="table table-bordered">
                     <thead>
                     <tr>
@@ -27,18 +27,18 @@
 
                         </th>
                         <th>
-                            Product
+                            {{ __('Product') }}
                         </th>
                         <th>
-                            Price
+                            {{ __('Price') }}
                         </th>
                         <th>
-                            Quantity
+                            {{ __('Quantity') }}
                         </th>
-                        <th>Tax </th>
-                        <th>Tax Amount</th>
+                        <th>{{ __('Tax') }} </th>
+                        <th>{{ __('Tax Amount') }}</th>
                         <th>
-                            Total
+                            {{ __('Total') }}
                         </th>
                     </tr>
                     </thead>
@@ -86,22 +86,22 @@
                             @endforeach
 
                             <tr>
-                                <td colspan="6">Sub Total</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} (excluding tax)</td>
+                                <td colspan="6">{{ __('Sub Total') }}</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} ({{ __('excluding tax') }})</td>
                             </tr>
                         <tr>
-                            <td colspan="6">Taxes</td>
+                            <td colspan="6">{{ __('Taxes') }}</td>
                             <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
                         </tr>
                             @if($order->total_shipping_amount)
                             <tr>
-                                <td colspan="6">Shipping Charges</td>
+                                <td colspan="6">{{ __('Shipping Charges') }}</td>
                                 <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_shipping_amount)}}</td>
                             </tr>
                             @endif
                             <tr>
-                                <td colspan="6">Total Amount</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}} (including tax)</td>
+                                <td colspan="6">{{ __('Total Amount') }}</td>
+                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}} ({{ __('including tax') }})</td>
                             </tr>
                             </tbody>
                         @endif
