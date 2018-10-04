@@ -36,21 +36,21 @@
                                                     <i class="fa fa-user" title="update profile"></i>
                                                     <span class="address-group">
                                                         <span class="author">{{Auth::user()->name}}
-                                                            &nbsp;<i style="font-size: 14px; color: #1200ef;cursor: pointer;vertical-align: 0" onclick="accountUpdate()" title="Edit Profile" class="fa fa-pencil" style="cursor: pointer"><span style="padding-left:4px;">Edit</span></i>
+                                                            &nbsp;<i style="font-size: 14px; color: #1200ef;cursor: pointer;vertical-align: 0" onclick="accountUpdate()" title="{{ __('Edit Profile') }}" class="fa fa-pencil" style="cursor: pointer"><span style="padding-left:4px;">{{ __('Edit') }}</span></i>
                                                         </span>
                                                         <span class="email">{{Auth::user()->email}}</span>
                                                         <span>
                                                             <span id="account-update" style="@if(!old('name'))display: none"@endif>
                                                                 {!! \BsForm::open(['route' => 'customers.update', 'model' => Auth::user()]) !!}
-                                                                    {!! \BsForm::text('name', 'Name') !!}
+                                                                    {!! \BsForm::text('name', __('Name')) !!}
 
                                                                     {!! BsForm::hidden('credentials['.Auth::user()->credentials->getKeyName().']', Auth::user()->credentials->getKey()) !!}
-                                                                    {!! \BsForm::password('credentials[current_password]', 'Current Password') !!}
-                                                                    {!! \BsForm::password('credentials[password]', 'Password') !!}
-                                                                    {!! \BsForm::password('credentials[password_confirmation]', 'Confirm Password') !!}
+                                                                    {!! \BsForm::password('credentials[current_password]', __('Current Password')) !!}
+                                                                    {!! \BsForm::password('credentials[password]', __('Password')) !!}
+                                                                    {!! \BsForm::password('credentials[password_confirmation]', __('Confirm Password')) !!}
 
-                                                                    {!! BsForm::checkbox('subscribe', 'I am happy to receive newsletters.', 1, Auth::user()->subscriber && Auth::user()->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
-                                                                {!! \BsForm::submit('Submit') !!}
+                                                                    {!! BsForm::checkbox('subscribe', __('I am happy to receive newsletters').'.', 1, Auth::user()->subscriber && Auth::user()->subscriber->status==\Czone\Newsletters\Models\NewsletterSubscriber::STATUS_SUBSCRIBED?true:false) !!}
+                                                                {!! \BsForm::submit(__('Submit')) !!}
                                                                         {!! BsForm::close() !!}
                                                             </span>
                                                         </span>
@@ -69,10 +69,10 @@
                                             </address>
                                         </li>
                                         <li>
-                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">Manage Address ({{$user->addresses_count}})</button>
+                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">{{ __('Manage Address') }} ({{$user->addresses_count}})</button>
 
 
-                                            <button class="btn btn-1" onclick="window.location='{{route('watches.index')}}'">My Wishlist</button>
+                                            <button class="btn btn-1" onclick="window.location='{{route('watches.index')}}'">{{ __('My Wishlist') }}</button>
                                         </li>
                                     </ul>
                                 </div>
@@ -80,26 +80,26 @@
                         </div>
                         <div id="col-main" class="account-page col-sm-18 col-md-18 clearfix">
                             <div id="customer_orders">
-                                <h6 class="sb-title">Order history</h6>
+                                <h6 class="sb-title">{{ __('Order history') }}</h6>
                                 <span class="mini-line"></span>
                                 <div class="row wrap-table">
                                     <table class="table-hover">
                                         <thead>
                                         <tr>
                                             <th class="date">
-                                                Date
+                                                {{ __('Date') }}
                                             </th>
                                             <th class="order_number">
-                                                Order
+                                                {{ __('Order') }}
                                             </th>
                                             <th class="status">
-                                                Order Status
+                                                {{ __('Order Status') }}
                                             </th>
                                            {{-- <th class="order">
                                                 Description
                                             </th>--}}
                                             <th class="total">
-                                                Total
+                                                {{ __('Total') }}
                                             </th>
                                         </tr>
                                         </thead>
