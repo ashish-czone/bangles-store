@@ -23,7 +23,7 @@
                     <div class="container">
                         <div class="row">
                             <div id="page-header" class="col-md-24">
-                                <h1 id="page-title">{{ __('Register') }}</h1>
+                                <h1 id="page-title">{{ __('Customers::CReg ister') }}</h1>
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
                                 {!! \BsForm::open(['route' => 'customers.postRegister']) !!}
