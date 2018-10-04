@@ -71,7 +71,7 @@
                         <div id="collapseTwo" class="panel-collapse collapse">
                             <div class="panel-body">
                                 {!! BsForm::open(['route' => ['checkout.step2.post',Request::route('key')], 'model' => Session::get(Request::route('key'))]) !!}
-                                {!! BsForm::radios('billing_address', null, ['as_shipping' => 'Same as shipping address', 'different' => 'Use a different billing address'], old('billing_address')?old('billing_address'):'as_shipping', false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
+                                {!! BsForm::radios('billing_address', null, ['as_shipping' => __('Same as shipping address'), 'different' => __('Use a different billing address')], old('billing_address')?old('billing_address'):'as_shipping', false, ['onchange'=> 'javascript:billingAddressChanged(event, this)']) !!}
                                 @php
                                     $session = Session::get(Request::route('key'));
                                 @endphp
