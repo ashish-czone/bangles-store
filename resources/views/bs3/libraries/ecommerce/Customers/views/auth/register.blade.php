@@ -53,7 +53,7 @@
                                         </li>
                                         <li class="clearfix"></li>
                                         <li class="unpadding-top action-last">
-                                            {!! BsForm::checkbox('subscribe', __('I am happy to receive newsletters.'), 1, true) !!}
+                                            {!! BsForm::checkbox('subscribe', __('I am happy to receive newsletters').'.', 1, true) !!}
                                         </li>
                                         <li class="clearfix"></li>
                                         <li class="unpadding-top action-last">
