@@ -1,20 +1,20 @@
 @extends('layouts.app')
 @section('content')
     <div class="container">
-        <h2>Checkout</h2>
+        <h2>{{ __('Checkout') }}</h2>
 
         <div class="row">
 
             <div id="review-cart-msg" class="text-warning">{{$reviewCartMessage}}</div>
 
             <div class="col-md-12">
-                <h4>Order details</h4>
+                <h4>{{ __('Order details') }}</h4>
                 <div class="panel-group accordion" id="accordion">
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span  data-id="panel-heading-text" style="display:block;">1. Shipping Address</span>
-                                <a style="display: none" data-id="panel-heading-link" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">1. Shipping Address</a>
+                                <span  data-id="panel-heading-text" style="display:block;">{{ __('1') }}. {{ __('Shipping Address') }}</span>
+                                <a style="display: none" data-id="panel-heading-link" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">{{ __('1') }}. {{ __('Shipping Address') }}</a>
                             </h3>
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse in">
@@ -30,31 +30,31 @@
                                         }
 
                                     @endphp
-                                    {!! BsForm::select('id', 'Stored Addresses', $addrCorrection, \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
+                                    {!! BsForm::select('id', __('Stored Addresses'), $addrCorrection, \Auth::user()->default_shipping_address?\Auth::user()->default_shipping_address->id:NULL, ['id' => 'user-shipping-addresses', 'onchange' => 'javascript:onAddressChange(event, this)', 'placeholder' => 'New Address']) !!}
                                 @endif
 
-                                {!! BsForm::text('shippingAddress[name]', ['html' => 'Name <span class="required text-danger">*</span>'], null, ['id' => 'shipping_name', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[name]', ['html' => __('Name').' <span class="required text-danger">*</span>'], null, ['id' => 'shipping_name', 'required' => 'required']) !!}
 
-                                {!! BsForm::text('shippingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'shipping_phone', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[phone]', ['html' => __('Phone Number').' <span class="required text-danger">*</span>'], null, ['id' => 'shipping_phone', 'required' => 'required']) !!}
 
-                                {!! BsForm::text('shippingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
-                                {!! BsForm::text('shippingAddress[address2]', 'Address Line2', null, ['id' => 'shipping_address2']) !!}
+                                {!! BsForm::text('shippingAddress[address1]', ['html' => __('Address Line1').' <span class="required text-danger">*</span>'], null, ['id' => 'shipping_address1', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[address2]', __('Address Line2'), null, ['id' => 'shipping_address2']) !!}
 
-                                {!! BsForm::select('shippingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required', 'onchange' => 'countryChange(this, \'#shipping_state_select\', \'#shipping_state_textbox\')']) !!}
+                                {!! BsForm::select('shippingAddress[country_code]', ['html' => __('Country').' <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['placeholder' => 'Country', 'id' => 'shipping_country_code', 'required' => 'required', 'onchange' => 'countryChange(this, \'#shipping_state_select\', \'#shipping_state_textbox\')']) !!}
 
                                 <div id="shipping_state_select" style="display: none;">
-                                    {!! BsForm::select('shippingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'shipping_state_india', 'onchange' => 'javascript:onShippingCityChange()', 'required'=>'required']) !!}
+                                    {!! BsForm::select('shippingAddress[state_india]', ['html' => __('State').' <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'shipping_state_india', 'onchange' => 'javascript:onShippingCityChange()', 'required'=>'required']) !!}
                                 </div>
 
                                 <div id="shipping_state_textbox">
-                                    {!! BsForm::text('shippingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'shipping_state']) !!}
+                                    {!! BsForm::text('shippingAddress[state]', ['html' => __('State').' <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'shipping_state']) !!}
                                 </div>
 
-                                {!! BsForm::text('shippingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'shipping_city', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[city]', ['html' => __('City').' <span class="required text-danger">*</span>'], null, ['id' => 'shipping_city', 'required' => 'required']) !!}
 
-                                {!! BsForm::text('shippingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'shipping_zip', 'required' => 'required']) !!}
+                                {!! BsForm::text('shippingAddress[zip]', ['html' => __('Zip').' <span class="required text-danger">*</span>'], null, ['id' => 'shipping_zip', 'required' => 'required']) !!}
 
-                                    {!! BsForm::submit('Next', ['class' => 'next_section']) !!}
+                                    {!! BsForm::submit(__('Next'), ['class' => 'next_section']) !!}
                                 {!! BsForm::close() !!}
                             </div>
                         </div>
@@ -64,8 +64,8 @@
                     <div class="panel panel-default" data-title="billing">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span data-id="panel-heading-text" style="display: block">2. Billing Address</span>
-                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">2. Billing Address</a>
+                                <span data-id="panel-heading-text" style="display: block">{{ __('2') }}. {{ __('Billing Address') }}</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">{{ __('2') }}. {{ __('Billing Address') }}</a>
                             </h3>
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
@@ -87,33 +87,33 @@
                                           }
 
                                         @endphp
-                                        {!! BsForm::select('id', 'Stored Addresses', $addrCorrection, \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
+                                        {!! BsForm::select('id', __('Stored Addresses'), $addrCorrection, \Auth::user()->default_billing_address?\Auth::user()->default_billing_address->id:NULL, ['id' => 'user-billing-addresses', 'onchange' => 'javascript:onAddressChange2(event, this)', 'placeholder' => 'New Address']) !!}
                                     @endif
 
-                                        {!! BsForm::text('billingAddress[name]', ['html' => 'Name <span class="required text-danger">*</span>'], null, ['id' => 'billing_name', 'required' => 'required']) !!}
+                                        {!! BsForm::text('billingAddress[name]', ['html' => __('Name').' <span class="required text-danger">*</span>'], null, ['id' => 'billing_name', 'required' => 'required']) !!}
 
-                                        {!! BsForm::text('billingAddress[phone]', ['html' => 'Phone Number <span class="required text-danger">*</span>'], null, ['id' => 'billing_phone', 'required' => 'required']) !!}
+                                        {!! BsForm::text('billingAddress[phone]', ['html' => __('Phone Number').' <span class="required text-danger">*</span>'], null, ['id' => 'billing_phone', 'required' => 'required']) !!}
 
-                                    {!! BsForm::text('billingAddress[address1]', ['html' => 'Address Line1 <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[address1]', ['html' => __('Address Line1').' <span class="required text-danger">*</span>'], null, ['id' => 'billing_address1', 'required' => 'required']) !!}
 
-                                    {!! BsForm::text('billingAddress[address2]', 'Address Line2', null, ['id' => 'billing_address2']) !!}
-                                        {!! BsForm::select('billingAddress[country_code]', ['html' => 'Country <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => 'Country', 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
+                                    {!! BsForm::text('billingAddress[address2]', __('Address Line2'), null, ['id' => 'billing_address2']) !!}
+                                        {!! BsForm::select('billingAddress[country_code]', ['html' => __('Country').' <span class="required text-danger">*</span>'], $countries->pluck('title', 'country_code'), null, ['id' => 'billing_country_code', 'placeholder' => __('Country'), 'required' => 'required', 'onchange' => 'countryChange(this, \'#billing_state_select\', \'#billing_state_textbox\')']) !!}
 
                                         <div id="billing_state_select" style="display: none;">
-                                            {!! BsForm::select('billingAddress[state_india]', ['html' => 'State <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'billing_state_india', 'onchange' => 'javascript:onBillingCityChange()', 'required'=>'required']) !!}
+                                            {!! BsForm::select('billingAddress[state_india]', ['html' => __('State').' <span class="required text-danger">*</span>'], \Czone\Core\Countries\Models\State::pluck('state_name', 'state_name'), [], ['id' => 'billing_state_india', 'onchange' => 'javascript:onBillingCityChange()', 'required'=>'required']) !!}
                                         </div>
 
                                         <div id="billing_state_textbox">
-                                            {!! BsForm::text('billingAddress[state]', ['html' => 'State <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'billing_state']) !!}
+                                            {!! BsForm::text('billingAddress[state]', ['html' => __('State').' <span class="required text-danger">*</span>'], null, ['required' => 'required', 'id' => 'billing_state']) !!}
                                         </div>
 
 
-                                        {!! BsForm::text('billingAddress[city]', ['html' => 'City <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
+                                        {!! BsForm::text('billingAddress[city]', ['html' => __('City').' <span class="required text-danger">*</span>'], null, ['id' => 'billing_city', 'required' => 'required']) !!}
 
-                                    {!! BsForm::text('billingAddress[zip]', ['html' => 'Zip <span class="required text-danger">*</span>'], null, ['id' => 'billing_zip', 'required' => 'required']) !!}
+                                    {!! BsForm::text('billingAddress[zip]', ['html' => __('Zip').' <span class="required text-danger">*</span>'], null, ['id' => 'billing_zip', 'required' => 'required']) !!}
 
                                 </div>
-                                {!! BsForm::submit('Next', ['class' => 'next_section']) !!}
+                                {!! BsForm::submit(__('Next'), ['class' => 'next_section']) !!}
                                 {!! BsForm::close() !!}
                             </div>
                         </div>
@@ -122,8 +122,8 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span data-id="panel-heading-text" style="display: block">3. Payment Method</span>
-                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">3. Payment Method</a>
+                                <span data-id="panel-heading-text" style="display: block">{{ __('3') }}. {{ __('Payment Method') }}</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">{{ __('3') }}. {{ __('Payment Method') }}</a>
                             </h3>
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">
@@ -133,10 +133,10 @@
                                     {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id'), NULL, true, ['required' => 'required']) !!}
                                 @endif
 
-                                {!! BsForm::textarea('notes', 'Special instructions for seller', null, ['rows' => 5]) !!}
+                                {!! BsForm::textarea('notes', __('Special instructions for seller'), null, ['rows' => 5]) !!}
 
-                                <a class="pull-right" target="_blank" href="{{url('disclaimer')}}">Disclaimer</a>
-                                <button class="btn btn-submit" type="submit">Place Order <i class="fa fa-spinner fa-spin hidden"></i></button>
+                                <a class="pull-right" target="_blank" href="{{url('disclaimer')}}">{{ __('Disclaimer') }}</a>
+                                <button class="btn btn-submit" type="submit">{{ __('Place Order') }} <i class="fa fa-spinner fa-spin hidden"></i></button>
                                 {!! BsForm::close() !!}
                             </div>
                         </div>
