@@ -11,11 +11,11 @@
 
                 {!! \Czone\Theme\ThemeHelper::breadcrumbs([
                         [
-                            'title' =>  'Home',
+                            'title' =>  __('Home'),
                             'href'  =>  route('home')
                         ],
                         [
-                            'title' => 'Reset Password',
+                            'title' => __('Reset Password'),
                             'href'  =>  '#'
                         ]
                 ]) !!}
@@ -24,7 +24,7 @@
                     <div class="container">
                         <div class="row">
                             <div id="page-header" class="col-md-24">
-                                <h1 id="page-title">Reset Password</h1>
+                                <h1 id="page-title">{{ __('Reset Password') }}</h1>
                             </div>
                             <div id="col-main" class="col-md-24 register-page clearfix">
                                 <div class="row checkout-form">
@@ -48,11 +48,11 @@
                                                 <li class="col-md-21 unpadding-top">
                                                     <ul class="login-wrapper list-unstyled">
                                                         <li>
-                                                            <a class="action" href="{{route('customers.login')}}">Return to login?</a>
-                                                            or <a class="return" href="{{route('home')}}">Return to store</a>
+                                                            <a class="action" href="{{route('customers.login')}}">{{ __('Return to login') }}?</a>
+                                                            {{ __('or') }} <a class="return" href="{{route('home')}}">{{ __('Return to store') }}</a>
                                                         </li>
                                                         <li>
-                                                            <button class="btn btn-1" type="submit">Submit</button>
+                                                            <button class="btn btn-1" type="submit">{{ __('Submit') }}</button>
                                                         </li>
                                                     </ul>
                                                 </li>
