@@ -40,10 +40,10 @@
                                             <ul id="recover-form" class="list-unstyled clearfix">
                                                 <li class="clearfix"></li>
                                                 <li id="recover_email" class="col-md-21">
-                                                    {!! \BsForm::password('password' , ['html' => 'Password <span class="required">*</span>']) !!}
+                                                    {!! \BsForm::password('password' , ['html' => __('Password').' <span class="required">*</span>']) !!}
                                                 </li>
                                                 <li class="col-md-21">
-                                                    {!! \BsForm::password('password_confirmation', ['html' => 'Confirm Password <span class="required">*</span>']) !!}
+                                                    {!! \BsForm::password('password_confirmation', ['html' => __('Confirm Password').' <span class="required">*</span>']) !!}
                                                 </li>
                                                 <li class="col-md-21 unpadding-top">
                                                     <ul class="login-wrapper list-unstyled">
