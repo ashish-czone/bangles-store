@@ -44,9 +44,9 @@
 </div>
 
 <script>
-    var currency_decimals = '{{config('catalog.currency_decimals')}}';
-    var currency_position = '{{config('catalog.currency_position')}}';
-    var currency_symbol = '{{config('catalog.currency_symbol')}}';
+    var currency_decimals = '{{config('app.currency_decimals')}}';
+    var currency_position = '{{config('app.currency_position')}}';
+    var currency_symbol = '{{config('app.currency_symbol')}}';
     getFormattedPrice = function(price){
         //price = price.toFixed(parseInt(currency_decimals));
         price = parseFloat(price).toFixed(currency_decimals);

@@ -87,7 +87,7 @@
                                                         @include('elements.form_element_error', ['attribute' => 'quantity'])
                                                     </td>
                                                     <td class="total title-1" data-title="Total">
-                                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
+                                                        {{\Czone\Core\Api\Utils::getFormattedCurrency($product->price*$item->quantity)}}
                                                     </td>
                                                     <td class="action">
                                                         <a class="cart-close btn btn-default" href="{{route('cart.remove', $item->id)}}" title="Remove This Item" onclick="return confirm('Are you sure you would like to remove this item from the shopping Bag?');"><i class="fa fa-times"></i></a>
@@ -114,7 +114,7 @@
                                                         <button type="submit" id="update-cart" class="btn btn-2" name="update">Update Qty</button>
                                                     </td>
                                                     <td class="subtotal title-1" data-title="Total">
-                                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}
+                                                        {{\Czone\Core\Api\Utils::getFormattedCurrency($cart->amount)}}
                                                     </td>
                                                     <td>
                                                         &nbsp;

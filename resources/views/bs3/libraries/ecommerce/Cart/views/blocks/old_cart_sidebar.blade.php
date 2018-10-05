@@ -71,7 +71,7 @@
                     <td></td>
                     <td></td>
                     <td class="total title-1" data-title="Total">
-                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($product->price*$item->quantity)}}
+                        {{\Czone\Core\Api\Utils::getFormattedCurrency($product->price*$item->quantity)}}
                     </td>
                 </tr>
             @endforeach
@@ -96,8 +96,8 @@
 
                     </div>
 
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}}</p>
-                    <p>  {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($cart->amount)}} (including tax)</p>
+                    <p>  {{\Czone\Core\Api\Utils::getFormattedCurrency($cart->amount)}}</p>
+                    <p>  {{\Czone\Core\Api\Utils::getFormattedCurrency($cart->amount)}} (including tax)</p>
                 </td>
             </tr>
 

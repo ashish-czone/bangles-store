@@ -25,12 +25,12 @@
         <div class="product-content-right">
             <div class="product-price">
                 @if($product->variant)
-                    <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice(config('catalog.variant_price')=='min_price' && $product->min_price? $product->min_price : $item->price) }}</span>
+                    <span class="price_sale">{{\Czone\Core\Api\Utils::getFormattedCurrency(config('catalog.variant_price')=='min_price' && $product->min_price? $product->min_price : $item->price) }}</span>
                 @else
-                    <span class="price_sale">{{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->price) }}</span>
+                    <span class="price_sale">{{\Czone\Core\Api\Utils::getFormattedCurrency($item->price) }}</span>
                 @endif
                 @if($item->regular_price > $item->price)
-                    <del class="price_compare"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($item->regular_price) }}</del>
+                    <del class="price_compare"> {{\Czone\Core\Api\Utils::getFormattedCurrency($item->regular_price) }}</del>
                 @endif
             </div>
         </div>

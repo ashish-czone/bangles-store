@@ -146,7 +146,7 @@
                                                 </table>
                                             </td>--}}
                                             <td>
-                                                <span class="total"> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}}</span>
+                                                <span class="total"> {{\Czone\Core\Api\Utils::getFormattedCurrency($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}}</span>
                                             </td>
                                         </tr>
                                         @endforeach

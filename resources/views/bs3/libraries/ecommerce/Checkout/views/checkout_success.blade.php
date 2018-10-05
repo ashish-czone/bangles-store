@@ -80,28 +80,28 @@
                                         @endif
                                     </td>
                                     <td>
-                                        {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice(($product->price*$item->quantity)+$subTotalTax)}}
+                                        {{\Czone\Core\Api\Utils::getFormattedCurrency(($product->price*$item->quantity)+$subTotalTax)}}
                                     </td>
                                 </tr>
                             @endforeach
 
                             <tr>
                                 <td colspan="6">{{ __('Sub Total') }}</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount)}} ({{ __('excluding tax') }})</td>
+                                <td> {{\Czone\Core\Api\Utils::getFormattedCurrency($order->total_amount)}} ({{ __('excluding tax') }})</td>
                             </tr>
                         <tr>
                             <td colspan="6">{{ __('Taxes') }}</td>
-                            <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_tax_amount)}}</td>
+                            <td> {{\Czone\Core\Api\Utils::getFormattedCurrency($order->total_tax_amount)}}</td>
                         </tr>
                             @if($order->total_shipping_amount)
                             <tr>
                                 <td colspan="6">{{ __('Shipping Charges') }}</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_shipping_amount)}}</td>
+                                <td> {{\Czone\Core\Api\Utils::getFormattedCurrency($order->total_shipping_amount)}}</td>
                             </tr>
                             @endif
                             <tr>
                                 <td colspan="6">{{ __('Total Amount') }}</td>
-                                <td> {{\Czone\ECommerce\Catalog\CatalogHelper::getFormattedPrice($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}} ({{ __('including tax') }})</td>
+                                <td> {{\Czone\Core\Api\Utils::getFormattedCurrency($order->total_amount+$order->total_tax_amount+$order->total_shipping_amount)}} ({{ __('including tax') }})</td>
                             </tr>
                             </tbody>
                         @endif
