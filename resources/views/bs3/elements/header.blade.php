@@ -4,7 +4,7 @@
     <div class="container">
         <div class="top row">
             <div class="col-md-6 phone-shopping">
-                <span>PHONE SHOPING (01) 123 456 UJ</span>
+                <span>SEND MAIL: <a href="mailto:info@tajmahalbangle.com">info@tajmahalbangle.com</a></span>
             </div>
             <div class="col-md-18">
                 <ul class="text-right" style="display: flex">
