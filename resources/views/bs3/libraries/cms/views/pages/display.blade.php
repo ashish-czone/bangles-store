@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'templatePage notouch', 'meta_description' =>  $page->metafields_description])
 @section('title')
-    {{!empty($page->metafields_title)?$page->metafields_title:$page->title}}
+{{!empty($page->metafields_title)?$page->metafields_title:$page->title}}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">

@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'notouch'])
 @section('title')
-    {{ __('Register') }}
+{{ __('Register') }}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">

@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'templateSearch notouch'])
 @section('title')
-    Search
+Search
 @endsection
 @section('content')
     <div id="content-wrapper-parent">

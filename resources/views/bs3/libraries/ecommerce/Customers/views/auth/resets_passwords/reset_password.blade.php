@@ -1,6 +1,6 @@
 @extends('layouts.app', [])
 @section('title')
-    {{ __('Reset Password') }}
+{{ __('Reset Password') }}
 @endsection
 @section('content')
 @section('content')

@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'notouch'])
 @section('title')
-    {{'Order '.$model->id.' Details'}}
+{{'Order '.$model->id.' Details'}}
 @endsection
 @section('content')
     <div class="container">

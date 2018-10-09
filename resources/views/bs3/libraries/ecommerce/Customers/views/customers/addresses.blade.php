@@ -1,6 +1,6 @@
 @extends('layouts.app', [])
 @section('title')
-    {{ __('Addresses') }}
+{{ __('Addresses') }}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">

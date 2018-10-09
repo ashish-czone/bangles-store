@@ -1,6 +1,6 @@
 @extends('layouts.app', [])
 @section('title')
-    {{ __('Forgot Password') }}
+{{ __('Forgot Password') }}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">

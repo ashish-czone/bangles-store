@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'notouch'])
 @section('title')
-    My Wishlist
+My Wishlist
 @endsection
 @section('content')
 

@@ -1,6 +1,6 @@
 @extends('layouts.app', ['bodyClasses' => 'templateCollection notouch', 'meta_title' => $category->metafields_title, 'meta_description' => $category->metafields_description, 'meta_keywords' => $category->metafields_keywords])
 @section('title')
-    {{$category->metafields_title}}
+{{$category->metafields_title}}
 @endsection
 @section('content')
     <div id="content-wrapper-parent">
