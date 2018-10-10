@@ -21,7 +21,7 @@ My Wishlist
 
             <section class="content">
                 <div class="container">
-                    <div class="row">
+                    <div id="wishlist-page" class="row">
                         <div id="page-header" class="col-md-24">
                             <h1 id="page-title">Wishlist Page</h1>
                         </div>

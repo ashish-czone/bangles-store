@@ -83,7 +83,7 @@
                                 <h6 class="sb-title">{{ __('Order history') }}</h6>
                                 <span class="mini-line"></span>
                                 <div class="row wrap-table">
-                                    <table class="table-hover">
+                                    <table class="table-hover haft-border">
                                         <thead>
                                         <tr>
                                             <th class="date">
