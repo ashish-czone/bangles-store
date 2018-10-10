@@ -77,7 +77,7 @@
     <!-- Navigation -->
     <div class="container">
         <div class="top-navigation">
-            <ul class="list-inline">
+            <ul id="cart-overlay" class="list-inline">
                 <li class="top-logo">
                     <a id="site-title" href="{{route('home')}}" title="{{config('app.name')}}">
                         <img class="img-responsive site-logo"
@@ -147,7 +147,7 @@
                                         <a href="{{route('watches.index')}}"><i class="fa fa-heart"></i></a>
                                     </li>
                                     <li class="is-mobile-cart">
-                                        <a href="{{route('cart.checkout')}}"><i class="fa fa-shopping-cart"></i></a>
+                                        <a href="{{route('cart.checkout')}}"><i class="fa fa-shopping-cart"></i><span class="badge badge-light" style="position: absolute;top: 8px;margin-left: -20px;">@{{ cart.cartItems?getTotalQuantity():0 }}</span></a>
                                     </li>
                                 </ul>
                             </div>
@@ -179,7 +179,7 @@
                     </div>
                 </li>
                 <!-------CART--------->
-                <li id="cart-overlay" class="umbrella hidden-xs">
+                <li class="umbrella hidden-xs">
                     <div id="umbrella" class="list-inline unmargin">
                         <div class="cart-link">
                             <a href="{{route('cart.checkout')}}" class="dropdown-toggle dropdown-link" data-toggle="dropdown">
@@ -249,7 +249,7 @@
 @push('script')
     <script>
 
-        new Vue({
+       /* new Vue({
             el: '#menu-items',
             data: {
                 list: []
@@ -257,7 +257,7 @@
             methods:{
 
             }
-        })
+        })*/
 
         new Vue({
             el:'#cart-overlay',
