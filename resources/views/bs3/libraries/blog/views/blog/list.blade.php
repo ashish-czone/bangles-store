@@ -1,4 +1,4 @@
-@extends('layouts.app', ['bodyClasses' => 'templateBlog notouch'])
+@extends('layouts.app', ['bodyClasses' => 'templateBlog notouch', 'meta_title' => config('app.name').' - Blog', 'meta_description' => config('app.name').' - Blog', 'meta_keywords' => config('app.name').' - Blog'])
 @section('title')
 Blog
 @endsection
