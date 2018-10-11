@@ -34,7 +34,7 @@
 
                                             {!! BsForm::open(['route' => 'contactUsForm.post', 'method'=> 'POST', 'class'  =>  'contact-form'
                         ]) !!}
-                                            <ul id="contact-form" class="row list-unstyled">
+                                            <ul id="contact-form" class="list-unstyled">
                                                 <li class="">
                                                     <h3>DROP US A LINE</h3>
                                                 </li>

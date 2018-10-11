@@ -232,19 +232,30 @@
                     </div>
                 </li>
                 <!-------CART--------->
-                <li class="mobile-search visible-xs">
-                    <form id="mobile-search" class="search-form" action="{{route('product.search')}}" method="get">
-                        <input type="hidden" name="type" value="product">
-                        <input type="text" class="" name="term" value="" autocomplete="off" placeholder="Search something...">
-                        <button type="submit" class="search-submit" title="search"><i class="fa fa-search"></i></button>
-                    </form>
-                </li>
+                {{--<li class="mobile-search visible-xs">--}}
+                    {{--<form id="mobile-search" class="search-form" action="{{route('product.search')}}" method="get">--}}
+                        {{--<input type="hidden" name="type" value="product">--}}
+                        {{--<input type="text" class="" name="term" value="" autocomplete="off" placeholder="Search something...">--}}
+                        {{--<button type="submit" class="search-submit" title="search"><i class="fa fa-search"></i></button>--}}
+                    {{--</form>--}}
+                {{--</li>--}}
             </ul>
         </div>
         <!--End Navigation-->
 
     </div>
 </header>
+    <div class="container" style="background-color: #f7f7f7">
+    <div class="top-navigation">
+        <div class="mobile-search visible-xs">
+            <form id="mobile-search" class="search-form" action="{{route('product.search')}}" method="get">
+                <input type="hidden" name="type" value="product">
+                <input type="text" class="" name="term" value="" autocomplete="off" placeholder="Search something...">
+                <button type="submit" class="search-submit" title="search"><i class="fa fa-search"></i></button>
+            </form>
+        </div>
+    </div>
+    </div>
 @endsection
 @push('script')
     <script>

@@ -71,6 +71,15 @@ input:focus,
 #header-search i.fa:focus{outline:none;}
 ul.list-inline{margin-left:0;margin-bottom:0;}
 header#top.affix{z-index:999;width:100%;background-color:#f7f7f7;}
+@media (max-width: 767px) {
+    header{
+        position:fixed !important;top:0;z-index:999;width:100%;background-color:rgba(255,255,255,.8);
+        border-bottom: 1px solid #e3e3e3;
+    }
+    body{
+        margin-top: 150px;
+    }
+}
 /*header#top.affix .top-other,
 header#top.affix .top{display:none;}*/
 header#top.affix .navbar{min-height:40px;}
@@ -904,7 +913,7 @@ table{border:1px solid #ebebeb;}
 .blogs .blogs-item{padding:15px 0;border-bottom:1px dotted #d2d2d2;}
 .blogs .blogs-item:first-child{padding-top:0;}
 .blogs .blogs-item:last-child{border-bottom:none;padding-bottom:0;}
-.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;float:left;}
+.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;width: 100%;}
 .article-content h4 a,
 .article-content h4{font-size:26px;color:#a07936;font-weight:400;text-transform:capitalize;line-height:30px;}
 .blogs .blogs-item a{font-size:16px;color:#a07936;font-weight:400;}
