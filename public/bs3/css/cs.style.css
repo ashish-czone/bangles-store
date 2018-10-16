@@ -913,7 +913,8 @@ table{border:1px solid #ebebeb;}
 .blogs .blogs-item{padding:15px 0;border-bottom:1px dotted #d2d2d2;}
 .blogs .blogs-item:first-child{padding-top:0;}
 .blogs .blogs-item:last-child{border-bottom:none;padding-bottom:0;}
-.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;width: 100%;}
+.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;width: 100%;float: left}
+.single-article-content.article-content h4{float: none}
 .article-content h4 a,
 .article-content h4{font-size:26px;color:#a07936;font-weight:400;text-transform:capitalize;line-height:30px;}
 .blogs .blogs-item a{font-size:16px;color:#a07936;font-weight:400;}

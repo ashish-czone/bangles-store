@@ -254,7 +254,7 @@
 
                 }, null);
 
-                if(!variants.length){
+                if(variants.length === 0){
                     vm.setVariantById(null);
                     $('#add-to-cart').attr('disabled', true);
                     $('#add-to-cart-unavailable').show();

@@ -27,7 +27,7 @@ Blogs
                                 <div class="article">
                                     <article class="blogs-item">
                                         <div class="row">
-                                            <div class="article-content col-md-24">
+                                            <div class="article-content single-article-content col-md-24">
                                                 <div>
                                                     @component('blog::blog.elements.date', ['post' => $post, 'class' => 'date'])
                                                     @endcomponent

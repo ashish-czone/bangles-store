@@ -177,7 +177,7 @@ header#top.affix #umbrella .cart-link:after{margin-top:17px;}
 .nav-item:hover .dropdown-menu,
 .mega-menu:hover .dropdown-menu,
 #umbrella:hover .dropdown-menu
-/*, .login:hover .dropdown-menu*/
+    /*, .login:hover .dropdown-menu*/
 {margin-top:0;visibility:visible;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";filter:alpha(opacity=100);opacity:1;-webkit-transform:translate3d(0,0,0);-moz-transform:translateY(0);-o-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0);-webkit-transition-delay:0s;-moz-transition-delay:0s;-o-transition-delay:0s;-ms-transition-delay:0s;transition-delay:0s;}
 #umbrella:hover .num-items-in-cart span{color:#a07936;}
 .dropdown-toggle:hover{outline:none;}
@@ -913,7 +913,8 @@ table{border:1px solid #ebebeb;}
 .blogs .blogs-item{padding:15px 0;border-bottom:1px dotted #d2d2d2;}
 .blogs .blogs-item:first-child{padding-top:0;}
 .blogs .blogs-item:last-child{border-bottom:none;padding-bottom:0;}
-.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;width: 100%;}
+.article-content h4{display:table-cell;vertical-align:middle;padding-left:20px;width: 100%;float: left}
+.single-article-content.article-content h4{float: none}
 .article-content h4 a,
 .article-content h4{font-size:26px;color:#a07936;font-weight:400;text-transform:capitalize;line-height:30px;}
 .blogs .blogs-item a{font-size:16px;color:#a07936;font-weight:400;}
