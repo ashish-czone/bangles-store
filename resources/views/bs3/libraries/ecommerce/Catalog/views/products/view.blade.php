@@ -48,6 +48,15 @@
                                                 </div>
                                             </div>
 
+                                            <div id="gallery_main_mobile" style="z-index:9999" class="visible-xs product-image-thumb thumbs mobile_full_width col-xs-24">
+                                                <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
+                                                    <li v-for="(img,i) in product.images" class="image">
+                                                        <a v-if="img" :href="img.file" :class="i==0 ?'active cloud-zoom-gallery' : 'cloud-zoom-gallery'" onclick="productThumbClickHandler(event, this);">
+                                                            <img :data-big-image="img.file_thumbnails.LARGE" :data-zoom-image="img.file" :src="img.file_thumbnails.SMALL" :alt="img.alt?img.alt:product.title">
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
 
                                             <div class="image featured col-smd-18 col-sm-18 fadeInUp not-animated" data-animate="fadeInUp">
                                                 <img id="big-image" :src="product.image?product.image.file_thumbnails.LARGE:defaultThumbImage" :data-zoom-image="product.image?product.image.file:defaultZoomImage" :alt="product.image && product.image.alt?product.image.alt:product.title" />
@@ -55,15 +64,7 @@
                                             </div>
 
 
-                                           <div id="gallery_main_mobile" class="visible-xs product-image-thumb thumbs mobile_full_width col-xs-24">
-                                               <ul style="opacity: 0; display: block;" class="slide-product-image owl-carousel owl-theme">
-                                                    <li v-for="(img,i) in product.images" class="image">
-                                                        <a v-if="img" :href="img.file" :class="i==0 ?'active cloud-zoom-gallery' : 'cloud-zoom-gallery'">
-                                                            <img :data-big-image="img.file_thumbnails.LARGE" :data-zoom-image="img.file" :src="img.file_thumbnails.SMALL" :alt="img.alt?img.alt:product.title">
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </div>
+
 
                                         </div>
 

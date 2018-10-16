@@ -29,7 +29,10 @@ var switchImage = function(bigImage, zoomImage, mainImageDomEl) {
   
   jQuery(mainImageDomEl).attr('src', bigImage);
   var ez = jQuery(mainImageDomEl).data('elevateZoom');
-  ez.swaptheimage(bigImage, zoomImage);
+  if(ez){
+    ez.swaptheimage(bigImage, zoomImage);
+  }
+
 
   $(mainImageDomEl).parents('a').attr('href', bigImage);
 

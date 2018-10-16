@@ -5,7 +5,7 @@
 
         <div class="footer-content footer-content-top clearfix">
             <div class="container">
-                <div class="footer-link-list col-md-6">
+                    <div class="footer-link-list col-md-6">
                     <div class="group">
                         {!! \Czone\Theme\Themes\ThemeHelper::themePosition('footer_menu_1') !!}
                     </div>
