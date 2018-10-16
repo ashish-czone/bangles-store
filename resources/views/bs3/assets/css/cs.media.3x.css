@@ -171,6 +171,14 @@
     .page-wishlist td:nth-of-type(2):before{content:"Price";}
     .page-wishlist td:nth-of-type(3):before{content:"Remove";}
     .page-wishlist td:nth-of-type(4):before{content:"Add to cart";}
+    #order-details tbody td:nth-of-type(2):before{content:"Product";}
+    #order-details tbody td:nth-of-type(3):before{content:"Sku";}
+    #order-details tbody td:nth-of-type(4):before{content:"Price";}
+    #order-details tbody td:nth-of-type(5):before{content:"Quantity";}
+    #order-details tbody td:nth-of-type(7):before{content:"Tax";}
+    #order-details tfoot tr:nth-of-type(1) td:before{content:"Sub Total";}
+    #order-details tfoot tr:nth-of-type(2) td:before{content:"Total Tax";}
+    #order-details tfoot tr:nth-of-type(3) td:before{content:"Total Amount";}
     .element ul li.row-right .product-content-right .price_compare{padding-top:0;}
     .collection-full #sandBox .element.full_width ul:hover li.row-right .hover-appear,
     .collection-full #sandBox .element.full_width ul li.row-right .hover-appear{margin-top:0;}
@@ -609,7 +617,6 @@
     .collection-full #sandBox .element.no_full_width,
     #collections.main-has-slidebar .item{width:100%;padding-left:0;padding-right:0;}
     .footer-content .footer-link-list{width:50%;padding-left:0;padding-right:0;}
-    .footer-content .footer-link-list { width: 100%; }
     .footer-content-bottom .copyright,
     .footer-content-bottom #widget-payment{padding-left:0;padding-right:0;}
     #widget-payment ul#payments li.btooltip:first-child{padding-left:0;}
