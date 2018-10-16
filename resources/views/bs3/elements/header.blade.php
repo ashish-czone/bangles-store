@@ -4,7 +4,7 @@
     <div class="container">
         <div class="top row">
             <div class="col-md-6 phone-shopping">
-                <span>SEND MAIL: <a href="mailto:info@tajmahalbangle.com">info@tajmahalbangle.com</a></span>
+                <span><a href="mailto:info@tajmahalbangle.com">SEND MAIL</a></span>
             </div>
             <div class="col-md-18">
                 <ul class="text-right" style="display: flex">

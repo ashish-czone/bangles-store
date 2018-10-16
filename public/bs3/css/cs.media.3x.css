@@ -609,6 +609,7 @@
     .collection-full #sandBox .element.no_full_width,
     #collections.main-has-slidebar .item{width:100%;padding-left:0;padding-right:0;}
     .footer-content .footer-link-list{width:50%;padding-left:0;padding-right:0;}
+    .footer-content .footer-link-list { width: 100%; }
     .footer-content-bottom .copyright,
     .footer-content-bottom #widget-payment{padding-left:0;padding-right:0;}
     #widget-payment ul#payments li.btooltip:first-child{padding-left:0;}
