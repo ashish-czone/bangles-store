@@ -256,8 +256,12 @@
 
                 if(variants.length === 0){
                     vm.setVariantById(null);
-                    $('#add-to-cart').attr('disabled', true);
-                    $('#add-to-cart-unavailable').show();
+                    /**
+                     * in activateOptions method called below, we will automatically force the first matching variant
+                     * to be selected. So there is no need to disable the add_to_cart button ever.
+                     */
+                    //$('#add-to-cart').attr('disabled', true);
+                    //$('#add-to-cart-unavailable').show();
                 }else{
                     vm.setVariantById(variants[0]);
 
