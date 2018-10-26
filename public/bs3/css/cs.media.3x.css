@@ -74,8 +74,8 @@
     .top-navigation ul li.navigation,
     .top-navigation ul li.top-logo{width:100%;text-align:center;display:block;}
     .top-navigation ul li.top-logo{float:left;width:auto;}
-    .top-navigation ul li.navigation{clear:both;position:relative;}
-    .top-navigation ul li.top-logo img{text-align:center;margin:20px auto;}
+    .top-navigation ul li.navigation{/*clear:both;*/position:relative;margin-top:11px;}
+    .top-navigation ul li.top-logo img{text-align:center;/*margin:20px auto;*/}
     .top-navigation ul li.navigation .navbar .navbar-collapse.collapse{text-align:center;margin:0 auto;display:inline-block !important;*display:block !important;zoom:1 !important;}
     .top-navigation ul li.top-search{display:inline-block;*display:block;zoom:1;text-align:right;padding-right:20px;width:auto;float:right;position:absolute;right:0;top:0;margin-right:70px;margin-top:20px;}
     .top-navigation ul li.top-search .header-search i.fa{vertical-align:3px;}
