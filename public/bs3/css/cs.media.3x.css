@@ -188,7 +188,7 @@
                              .top-navigation .navbar ul.navbar-nav{float:none;}
                          }
 }
-@media (max-width:991px){.templateIndex header#top{position:static;}
+@media (max-width:991px){.templateIndex header#top{/*position:static;*/}
     .customer-links{display:block;width:auto;float:left;}
     #accounts li.my-account{padding-left:0;}
     #header-search{margin-right:-70px;}
@@ -252,8 +252,8 @@
     .collection .element .row-left .hoverBorder a.wish-list{top:190%;}
     .collection .element.full_width .row-left .hoverBorder a.wish-list{left:123%;top:120%;}
     .element.full_width .row-right .list-mode-description{margin-bottom:0;}
-    .footer-content .footer-link-list{width:25%;float:left;margin-bottom:20px;}
-    .footer-content-bottom .copyright{width:50%;float:left;}
+    .footer-content .footer-link-list{width:25%;float:left;/*margin-bottom:20px;*/}
+    .footer-content-bottom .copyright{/*width:50%;*/float:left;}
     .footer-content .footer-link-list:last-child{padding-left:0;}
     .element.no_full_width .row-right .price_compare span.money{font-size:13px;line-height:13px;}
     .element.no_full_width .row-right span.price_sale,

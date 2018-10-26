@@ -3,10 +3,10 @@
     <!--top-->
     <div class="container">
         <div class="top row">
-            <div class="col-md-6 phone-shopping">
+            <div class="col-sm-6 phone-shopping">
                 <span><a href="mailto:info@tajmahalbangle.com">SEND MAIL</a></span>
             </div>
-            <div class="col-md-18">
+            <div class="col-sm-18">
                 <ul class="text-right" style="display: flex">
                     <li class="customer-links hidden-xs" style="flex: 1">
                         <ul id="accounts" class="list-inline">
