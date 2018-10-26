@@ -1475,9 +1475,16 @@ ul#price-table{display:block;width:100%;height:auto;margin-top:40px;}
     }
 }
 
+.display-1025-up{
+    display: none;
+}
 
 @media (min-width: 1025px){
     .display-1025-up{
         display: table-cell!important;
+    }
+
+    .hidden-1025-up{
+        display: none!important;
     }
 }

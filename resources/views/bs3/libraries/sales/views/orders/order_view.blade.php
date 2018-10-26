@@ -30,7 +30,7 @@
                             <th class="text-right">Quantity</th>
                             <th>Tax </th>
                             <th>Tax Amount</th>
-                            <th class="text-right">Sub Total</th>
+                            <th class="text-right">Amount</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -61,7 +61,7 @@
                                             {{\Czone\Core\Api\Utils::getFormattedCurrency($item->price)}}
                                             </span></td>
                                     <td class="text-right">{{$item->quantity}}</td>
-                                    <td>
+                                    <td class="display-1025-up">
                                         @if($item->taxes)
                                             @foreach($item->taxes as $key=>$itemTax)
                                                 <div>{{$itemTax['title'].' '.$itemTax['rate'].'%'}}</div>
@@ -72,7 +72,9 @@
                                         @php $subTotalTax = 0.0; @endphp
                                         @if($item->taxes)
                                             @foreach($item->taxes as $key=>$itemTax)
-                                                <div>{{$itemTax['tax']}}</div>
+                                                <div>{{\Czone\Core\Api\Utils::getFormattedCurrency($itemTax['tax'])}}
+                                                    <span class="hidden-1025-up">&nbsp;({{$itemTax['title'].' '.$itemTax['rate'].'%'}})</span>
+                                                </div>
                                                 @php $subTotalTax += $itemTax['tax']; @endphp
                                             @endforeach
                                         @endif
@@ -104,23 +106,25 @@
                             <td class="text-right"><span class="money">$120.40</span></td>
                         </tr>--}}
 
-
+                        <tr class="hidden-1025-up">
+                            <td class="text-center"><strong style="font-size: 16px;">Order Summary</strong></td>
+                        </tr>
                         <tr>
-                            <td colspan="7" style="display: none" class="display-1025-up">Sub Total</td>
+                            <td colspan="7" class="display-1025-up">Sub Total</td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\Core\Api\Utils::getFormattedCurrency($model->total_amount)}}</span> </strong> (excluding tax)</td>
                         </tr>
                         <tr>
-                            <td colspan="7" style="display: none" class="display-1025-up">Taxes</td>
+                            <td colspan="7" class="display-1025-up">Taxes</td>
                             <td class="text-right"> {{\Czone\Core\Api\Utils::getFormattedCurrency($model->total_tax_amount)}}</td>
                         </tr>
                         @if($model->total_shipping_amount)
                         <tr>
-                            <td colspan="7" style="display: none" class="display-1025-up">Shipping Charges</td>
+                            <td colspan="7" class="display-1025-up">Shipping Charges</td>
                             <td class="text-right"> {{\Czone\Core\Api\Utils::getFormattedCurrency($model->total_shipping_amount)}}</td>
                         </tr>
                         @endif
                         <tr>
-                            <td colspan="7" style="display: none" class="display-1025-up"><strong>Total Amount</strong></td>
+                            <td colspan="7" class="display-1025-up"><strong>Total Amount</strong></td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\Core\Api\Utils::getFormattedCurrency($model->total_amount+$model->total_tax_amount+$model->total_shipping_amount)}}</span> </strong> (including tax)</td>
                         </tr>
 
