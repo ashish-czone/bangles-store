@@ -24,7 +24,7 @@
                         <div id="page-header" class="col-md-24">
                             <h1 id="page-title">{{ __('My Account') }}</h1>
                         </div>
-                        <div class="col-sm-6 col-md-6 sidebar">
+                        <div class="col-sm-9 col-md-6 sidebar">
                             <div class="group_sidebar">
                                 <div class="row sb-wrapper unpadding-top">
                                     <h6 class="sb-title">{{ __('Account Details') }}</h6>
@@ -69,7 +69,7 @@
                                             </address>
                                         </li>
                                         <li>
-                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">{{ __('Manage Address') }} ({{$user->addresses_count}})</button>
+                                            <button class="btn btn-1" id="view_address" onclick="window.location='{{route('customers.addresses')}}'">{{ __('Address') }} ({{$user->addresses_count}})</button>
 
 
                                             <button class="btn btn-1" onclick="window.location='{{route('watches.index')}}'">{{ __('My Wishlist') }}</button>
@@ -78,7 +78,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="col-main" class="account-page col-sm-18 col-md-18 clearfix">
+                        <div id="col-main" class="account-page col-sm-15 col-md-18 clearfix">
                             <div id="customer_orders">
                                 <h6 class="sb-title">{{ __('Order history') }}</h6>
                                 <span class="mini-line"></span>
