@@ -83,7 +83,7 @@
     #umbrella{float:left;}
     .top-navigation ul li.top-search .header-search{display:inherit;}
     #umbrella .cart-link:after{margin-top:5px;}
-    #umbrella .cart-link a{padding-left:10px;}
+    #umbrella .cart-link > a{padding-left:10px;}
     .navbar-nav > li.mega-menu{position:relative;}
     #top nav.navbar li .dropdown-menu.megamenu-container-1{left:0px;right:auto;}
     #header-search.dropdown-menu:before{right:7%;}
