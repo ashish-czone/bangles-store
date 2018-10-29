@@ -72,6 +72,12 @@
                                                                 <a href="{{route('product.view', $product->product?['product' => $product->product->slug, 'variant' => $product->id]:['product' => $product->slug])}}">
                                                                     <span class="title-5">{{$product->product?$product->product->title:$product->title}}</span>
                                                                 </a>
+                                                                @if($product->attributeValues->isNotEmpty())
+                                                                    <br/>
+                                                                    @foreach($product->attributeValues as $index => $attribute)
+                                                                        <span>{{$attribute->attribute->title}}: {{$attribute->title}}</span>@if($index<$product->attributeValues->count()-1),@endif
+                                                                    @endforeach
+                                                                @endif
                                                                 <br>
                                                                 <span class="variant_title">SKU: {{$product->sku}}</span>
                                                                 <br>
@@ -86,7 +92,7 @@
                                                         <input class="form-control input-1 replace" maxlength="5" size="5" id="updates_3947646083" name="cartItems[{{$item->id}}][quantity]" value="{{$item->quantity}}">
                                                         @include('elements.form_element_error', ['attribute' => 'quantity'])
                                                     </td>
-                                                    <td class="total title-1" data-title="Total">
+                                                    <td class="total title-1" data-title="Sub Total">
                                                         {{\Czone\Core\Api\Utils::getFormattedCurrency($product->price*$item->quantity)}}
                                                     </td>
                                                     <td class="action">
@@ -102,24 +108,29 @@
 
                                                 </tbody>
                                                 @if($cart)
-                                                    <tfoot>
-                                                <tr class="bottom-summary">
-                                                    <td>
-                                                        &nbsp;
-                                                    </td>
-                                                    <td>
-                                                        &nbsp;
-                                                    </td>
-                                                    <td class="update-quantities">
-                                                        <button type="submit" id="update-cart" class="btn btn-2" name="update">Update Qty</button>
-                                                    </td>
-                                                    <td class="subtotal title-1" data-title="Total">
-                                                        {{\Czone\Core\Api\Utils::getFormattedCurrency($cart->amount)}}
-                                                    </td>
-                                                    <td>
-                                                        &nbsp;
-                                                    </td>
-                                                </tr>
+                                                <tfoot>
+                                                    <tr class="bottom-summary">
+                                                        <td>
+                                                            &nbsp;
+                                                        </td>
+                                                        <td>
+                                                            &nbsp;
+                                                        </td>
+                                                        <td class="update-quantities">
+                                                            <button type="submit" id="update-cart" class="btn btn-2" name="update">Update Qty</button>
+                                                        </td>
+                                                        <td class="subtotal title-1" data-title="Total">
+                                                            {{\Czone\Core\Api\Utils::getFormattedCurrency($cart->amount)}}
+                                                        </td>
+                                                        <td>
+                                                            &nbsp;
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="5">
+                                                            <p class="text-info">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
+                                                        </td>
+                                                    </tr>
                                                 </tfoot>
                                                 @endif
                                             </table>

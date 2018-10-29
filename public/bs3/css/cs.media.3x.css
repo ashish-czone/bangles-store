@@ -571,7 +571,7 @@
     #order_details_wrapper table thead th{padding:14px 10px;}
     #order_details_wrapper table tbody td img{display:none;}
     table.cart-items thead th:nth-child(2),
-    .cart-items tr td:nth-child(2){display:none;}
+    /*.cart-items tr td:nth-child(2){display:none;}*/
     #wishlist-page .cart-items tr td:nth-child(2){display:block;}
     #product-actions .selector-wrapper div.wrapper i.fa{left:90%;}
     #product-information .quantity-wrapper span.qty-group span.qty-down{left:0;}

@@ -201,12 +201,17 @@
                                                 <a class="cart-close" :href="deleteUrl+'/'+item.id" title="Remove This Item" onclick="return confirm('Are you sure you would like to remove this item from the shopping Bag?');"><i class="fa fa-times"></i></a>
                                                 <div class="col-md-8 cart-left">
                                                     <a class="cart-image" :href="item.cartable.product_url" :title="item.cartable.title" >
+
                                                         <img :src="item.cartable.image?item.cartable.image.file_thumbnails['SMALL']:defaultImage" :alt="item.cartable.image && item.cartable.image.alt ? item.cartable.image.alt : item.cartable.title" />
                                                     </a>
                                                 </div>
                                                 <div class="col-md-16 cart-right">
                                                     <div class="cart-title">
                                                         <a :href="item.cartable.product_url">@{{ item.cartable.product?item.cartable.product.title:item.cartable.title }}</a>
+                                                        <span v-if="item.cartable.attributeValues" v-for="(attribute,index) in item.cartable.attributeValues">
+                                                            @{{attribute.attribute.title}}: @{{(item.cartable.attributeValues.length-1>index)?attribute.title+',':attribute.title}}
+
+                                                        </span>
                                                     </div>
                                                     <div class="cart-price">
                                                         @{{ getFormattedPrice(item.cartable.price) }}<span class="x"> x </span>@{{ item.quantity }}
@@ -216,7 +221,10 @@
 
                                         </div>
                                         <div class="subtotal">
-                                            <span>Subtotal:</span><span class="cart-total-right">@{{ getFormattedPrice(cart.amount) }}</span>
+                                            <span>Total: </span><span class="cart-total-right">@{{ getFormattedPrice(cart.amount) }}</span>
+                                        </div>
+                                        <div class="subtotal">
+                                             <p class="text-info" style="font-size: 9px">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
                                         </div>
                                         <div class="action">
                                             <button class="btn" onclick="window.location='{{route('checkout.init')}}'">CHECKOUT</button>

@@ -20,7 +20,8 @@
             </div>
             <div class="col-md-12">
                 <h4>{{ __('Order Review') }}</h4>
-                <table class="table table-bordered">
+               Please view your order details here: <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
+               {{-- <table class="table table-bordered">
                     <thead>
                     <tr>
                         <th>
@@ -107,7 +108,7 @@
                         @endif
 
 
-                </table>
+                </table>--}}
             </div>
         </div>
     </div>
