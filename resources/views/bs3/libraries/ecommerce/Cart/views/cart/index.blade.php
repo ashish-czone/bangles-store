@@ -47,7 +47,7 @@
                                                         Qty
                                                     </th>
                                                     <th>
-                                                        SubTotal
+                                                        Amount
                                                     </th>
                                                     <th>
                                                         &nbsp;
@@ -92,7 +92,7 @@
                                                         <input class="form-control input-1 replace" maxlength="5" size="5" id="updates_3947646083" name="cartItems[{{$item->id}}][quantity]" value="{{$item->quantity}}">
                                                         @include('elements.form_element_error', ['attribute' => 'quantity'])
                                                     </td>
-                                                    <td class="total title-1" data-title="Sub Total">
+                                                    <td class="total title-1" data-title="Amount">
                                                         {{\Czone\Core\Api\Utils::getFormattedCurrency($product->price*$item->quantity)}}
                                                     </td>
                                                     <td class="action">

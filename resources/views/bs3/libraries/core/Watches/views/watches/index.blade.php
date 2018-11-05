@@ -60,6 +60,16 @@ My Wishlist
                                                             </li>
                                                             <li class="link">
                                                                 <a class="title text-left" href="{{route('product.view', $watch->watchable->product_id?['product' => $watch->watchable->slug, "variant_id" => $watch->watchable->getKey()]:['product' => $watch->watchable->slug])}}">{{$watch->watchable->title}}</a>
+
+                                                                <div style="font-size: 95%;">
+                                                                    @if($watch->watchable->attributeValues)
+                                                                        @php $attributes = []; @endphp
+                                                                        @foreach($watch->watchable->attributeValues as $ref)
+                                                                            @php $attributes[] = $ref->attribute->title.': '.$ref['title'];@endphp
+                                                                        @endforeach
+                                                                        {{implode(', ', $attributes)}}
+                                                                    @endif
+                                                                </div>
                                                             </li>
                                                         </ul>
                                                     </td>

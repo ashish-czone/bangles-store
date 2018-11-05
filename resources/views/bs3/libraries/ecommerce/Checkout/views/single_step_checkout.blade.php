@@ -13,8 +13,8 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span  data-id="panel-heading-text" style="display:block;">{{ __('1') }}. {{ __('Shipping Address') }}</span>
-                                <a style="display: none" data-id="panel-heading-link" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">{{ __('1') }}. {{ __('Shipping Address') }}</a>
+                                <span  data-id="panel-heading-text" style="display:block;">1. {{ __('Shipping Address') }}</span>
+                                <a style="display: none" data-id="panel-heading-link" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">1. {{ __('Shipping Address') }}</a>
                             </h3>
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse in">
@@ -64,8 +64,8 @@
                     <div class="panel panel-default" data-title="billing">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span data-id="panel-heading-text" style="display: block">{{ __('2') }}. {{ __('Billing Address') }}</span>
-                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">{{ __('2') }}. {{ __('Billing Address') }}</a>
+                                <span data-id="panel-heading-text" style="display: block">2. {{ __('Billing Address') }}</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">2. {{ __('Billing Address') }}</a>
                             </h3>
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
@@ -122,8 +122,8 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                <span data-id="panel-heading-text" style="display: block">{{ __('3') }}. {{ __('Payment Method') }}</span>
-                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">{{ __('3') }}. {{ __('Payment Method') }}</a>
+                                <span data-id="panel-heading-text" style="display: block">3. {{ __('Payment Method') }}</span>
+                                <a data-id="panel-heading-link" style="display: none" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">3. {{ __('Payment Method') }}</a>
                             </h3>
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">

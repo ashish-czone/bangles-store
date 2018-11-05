@@ -34,7 +34,7 @@
                                     <span class="title-5">@{{item.cartable.product?item.cartable.product.title:item.cartable.title}}</span>
                                     <br/>
                                     <span v-if="item.cartable.attributeValues" v-for="(attribute,index) in item.cartable.attributeValues">
-                                          @{{attribute.attribute.title}}: @{{(item.cartable.attributeValues.length-1>index)?attribute.title+',':attribute.title}}
+                                          @{{attribute.attribute.title}}: @{{(item.cartable.attributeValues.length-1 > index)?attribute.title+',':attribute.title}}
 
                                     </span>
                                 </a>
@@ -61,7 +61,7 @@
                             @{{ itemTax.tax }}
                         </div>
                     </td>
-                    <td class="total title-1" data-title="Total">
+                    <td class="total title-1" data-title="Amount">
                         @{{ getFormattedPrice(item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity) }}
                     </td>
                 </tr>
