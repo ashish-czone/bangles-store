@@ -15,7 +15,7 @@
             <th>Tax </th>
             <th>Tax Amount</th>
             <th>
-                Sub Total
+                Amount
             </th>
         </tr>
         </thead>
