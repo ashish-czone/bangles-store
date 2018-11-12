@@ -135,7 +135,7 @@
 
                                                             <a :data-watchable-type="product.product?'product_variants':'products'" :data-watchable-id="product.id" onclick="return addToWishList(this)" class="wish-list" href="{{route('watches.add', ['watchable_type' => 'watchable-type', 'watchable_id' => 'watchable-id'])}}" title="wish list"><i class="fa fa-heart"></i><span class="list-mode">Add to Wishlist</span></a>
                                                             <span>|</span>
-                                                            <a href="mailto:{{config('mail.from.address')}}"><i class="fa fa-envelope"></i> SEND EMAIL</a>
+                                                            <a href="mailto:{{config('mail.from.address')}}" style="white-space: nowrap"><i class="fa fa-envelope"></i> Send Email</a>
                                                         </div>
                                                     </div>
 

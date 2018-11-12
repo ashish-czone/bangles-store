@@ -4,7 +4,7 @@
             <div class="col-md-24">
                 <div class="home_fp">
                     @if($widget->title)
-                    <h6 class="general-title">{{$widget->title}}</h6>
+                    <h6 class="general-title" style="margin-top: 0;">{{$widget->title}}</h6>
                     @endif
                     <div class="home_fp_wrapper">
                         <div id="home_fp_{{$widget->id}}">
