@@ -727,9 +727,9 @@ function handleDropdown(){
         $(this).find('.dropdown-menu').hide();
       }
     });*/
-      $('.dropdown-toggle').parent().click(function (){
+      $('#login-link-id').click(function (){
           if(touch == false && getWidthBrowser() > 767 ){
-              $(this).find('.dropdown-menu').stop(true, true).slideDown(300).css({
+              $(this).closest('.login').find('#loginBox').stop(true, true).slideDown(300).css({
                   visibility: 'visible',
                   opacity: 1,
                   top: '18px'

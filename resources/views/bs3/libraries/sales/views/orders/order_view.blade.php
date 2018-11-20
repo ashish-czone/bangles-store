@@ -139,7 +139,7 @@
                     @endif
 
                     @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_CANCELED)
-                        <span>Canceled</span>
+                        <span>Cancelled</span>
                     @endif
                 </div>
                 <div class="col-md-6">

@@ -286,7 +286,7 @@ h6.general-title:before{content:'';background:url(../images/home_line.png) no-re
 #home_collections .home_collections_item .collection-action a:after{content:"";position:absolute;width:30px;border-bottom:1px solid;top:-5px;left:0;right:0;margin:0 auto;}
 #home_collections .owl-item .home_collections_item a:hover img{opacity:1;-ms-filter:"progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";filter:alpha(opacity=100);}
 .home-blog{padding-bottom:15px;}
-.home-newproduct{background-color:#f7f7f7;padding-bottom:30px;}
+.home-newproduct{background-color:#f7f7f7;margin-bottom:-30px;}
 .home-feature,
 .home-partners{background-color:#f7f7f7;}
 .home-feature .home_fp{padding-bottom:30px;border-bottom:1px solid #eaeaea;}
