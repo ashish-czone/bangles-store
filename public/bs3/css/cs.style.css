@@ -413,7 +413,7 @@ a,
 #widget-newsletter .newsletter .unpadding-top{display:inline-block;*display:inline;zoom:1;position:absolute;top:0;right:0;}
 #widget-newsletter .newsletter .unpadding-top button{height:40px;line-height:40px;margin:0;padding:0 12px;border:0;border-radius:0;background-color:#a07936;}
 #widget-newsletter .newsletter .unpadding-top button i.fa{color:#fff;}
-.footer-content.footer-content-top{padding:55px 35px 45px;border-bottom:1px solid #dedede;}
+.footer-content.footer-content-top{padding:25px 35px 25px;border-bottom:1px solid #dedede;}
 .footer-link-list h6{border-bottom:0;margin-bottom:0;padding-bottom:0;}
 .footer-link-list:first-child{padding-left:0;}
 .footer-link-list:last-child{padding-right:0;}
@@ -422,7 +422,7 @@ a,
     float: none;
 }
 .footer-content .group ul > li a{padding:0;color:#000000;text-transform:capitalize;font-weight:400;background-color: white}
-.footer-content-bottom{padding:20px 0;background:#21201f;}
+.footer-content-bottom{padding:10px 0 10px;background:#21201f;}
 .footer-content-bottom .copyright,
 #footer .footer-content-bottom .copyright a{font-family:'Lato', sans-serif;color:rgba(255,255,255,0.8);font-weight:400;}
 .footer-content-bottom .copyright{padding-left:0;}

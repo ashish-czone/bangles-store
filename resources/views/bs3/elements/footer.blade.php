@@ -28,8 +28,8 @@
             </div>
         </div>
         <div class="footer-content footer-content-bottom clearfix">
-            <div class="container" style="display: flex">
-                <div class="copyright col-md-12" style="align-self: flex-end">
+            <div class="container" style="display: flex;align-items: center">
+                <div class="copyright col-md-12">
                     <div>
                         © {{date('Y')}} <a href="{{route('home')}}">{{config('app.name')}}</a>. All Rights Reserved.
                     </div>
