@@ -1,7 +1,7 @@
 @php $item = $product->variant?$product->variant:$product @endphp
 <ul class="row-container list-unstyled clearfix">
     <li class="row-left">
-        <a href="{{route('product.view', [$product->slug])}}" class="container_item">
+        <a href="{{route('product.view', ['slug' => $product->slug, 'variant_id' => $product->id])}}" class="container_item">
             <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->image?$item->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$item->image && $item->image->alt?$item->image->alt:$item->title}}">
             <span class="sale_banner">
                 @if($item->regular_price > $item->price)
@@ -15,7 +15,7 @@
     </li>
     <li class="row-right parent-fly animMix">
         <div class="product-content-left">
-            <a class="title-5" href="{{route('product.view', [$product->slug])}}">{{$product->title}}</a>
+            <a class="title-5" href="{{route('product.view', ['slug' => $product->slug, 'variant_id' => $product->id])}}">{{$product->title}}</a>
             <span class="spr-badge" id="spr_badge_129323821155" data-rating="0.0">
 															<span class="spr-starrating spr-badge-starrating"><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i></span>
 															<span class="spr-badge-caption">
