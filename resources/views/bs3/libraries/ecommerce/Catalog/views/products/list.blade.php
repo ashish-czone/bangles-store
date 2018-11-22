@@ -138,7 +138,9 @@
                                                     No Products Found
                                                 </li>
                                             @else
+
                                                 @foreach($products as $product)
+
                                                     <li class="element first no_full_width" data-alpha="{{$product->title}}" data-price="{{$product->price}}">
                                                         @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#card-quick-shop-modal'])
                                                         @endcomponent
