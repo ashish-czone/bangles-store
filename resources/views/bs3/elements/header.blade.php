@@ -225,7 +225,7 @@
                                             <span>Total: </span><span class="cart-total-right">@{{ getFormattedPrice(cart.amount) }}</span>
                                         </div>
                                         <div class="subtotal">
-                                             <p class="text-info" style="font-size: 9px">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
+                                             <p class="text-info" style="font-size: 9px">Tax and Shipping Charges will be shown, after shipping info is submitted</p>
                                         </div>
                                         <div class="action">
                                             <button class="btn" onclick="window.location='{{route('checkout.init')}}'">CHECKOUT</button>

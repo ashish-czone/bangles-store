@@ -128,7 +128,7 @@
                                                     </tr>
                                                     <tr>
                                                         <td colspan="5">
-                                                            <p class="text-info">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
+                                                            <p class="text-info">Tax and Shipping Charges will be shown, after shipping info is submitted</p>
                                                         </td>
                                                     </tr>
                                                 </tfoot>

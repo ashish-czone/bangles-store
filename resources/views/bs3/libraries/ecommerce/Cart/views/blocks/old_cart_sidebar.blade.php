@@ -79,7 +79,7 @@
             <tfoot>
             <tr>
                 <td colspan="4">
-                    <p class="text-info">Tax will be shown, after shipping info is submitted.</p>
+                    <p class="text-info">Tax and Shipping Charges will be shown, after shipping info is submitted</p>
                 </td>
             </tr>
 
