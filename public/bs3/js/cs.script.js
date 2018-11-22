@@ -728,13 +728,11 @@ function handleDropdown(){
       }
     });*/
       $('#login-link-id').click(function (){
-          if(touch == false && getWidthBrowser() > 767 ){
               $(this).closest('.login').find('#loginBox').stop(true, true).slideDown(300).css({
                   visibility: 'visible',
                   opacity: 1,
                   top: '18px'
               });
-          }
       });
       $('body').click(function () {
           if(event.target !== document.getElementById('loginBox') && event.target !== document.getElementById('login-link-id')){

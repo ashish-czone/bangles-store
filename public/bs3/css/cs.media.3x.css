@@ -190,7 +190,10 @@
                              .top-navigation .navbar ul.navbar-nav{float:none;}
                          }
 }
-@media (max-width:991px){.templateIndex header#top{/*position:static;*/}
+@media (max-width:991px){
+    .templateIndex header#top{
+        position: relative;
+    }
     .customer-links{display:block;width:auto;float:left;}
     #accounts li.my-account{padding-left:0;}
     #header-search{margin-right:-70px;}
