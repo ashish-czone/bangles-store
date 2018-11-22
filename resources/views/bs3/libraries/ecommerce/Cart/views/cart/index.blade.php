@@ -23,7 +23,7 @@
                             <div id="page-header" class="col-md-24">
                                 <h1 id="page-title">Shopping Cart</h1>
                             </div>
-                            <div id="col-main" class="col-md-24 cart-page content">
+                            <div id="col-main" class="col-md-24 cart-page">
                                     <div class="row table-cart">
                                         <div class="wrap-table">
                                             {!! BsForm::open(['route' => 'cart.update', 'id' =>'cartform', 'class'=> 'clearfix']) !!}

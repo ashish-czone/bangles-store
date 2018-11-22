@@ -130,7 +130,7 @@
                             <div class="panel-body">
                                 {!! BsForm::open(['route' => ['checkout.step3.post',Request::route('key')], 'model' => Session::get(Request::route('key')), 'onSubmit' => 'return reviewCart(this)']) !!}
                                 @if($paymentMethods)
-                                    {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id'), NULL, true, ['required' => 'required']) !!}
+                                    {!! BsForm::radios('payment_method_id', null, $paymentMethods->pluck('title', 'id'), NULL, false, ['required' => 'required']) !!}
                                 @endif
 
                                 {!! BsForm::textarea('notes', __('Special instructions for seller'), null, ['rows' => 5]) !!}

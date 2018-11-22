@@ -151,15 +151,16 @@
                                     </li>
                                 </ul>
                             </div>
-                            <div id="menu-items" class="collapse navbar-collapse">
-                                <div class="menu-wrapper">
-                                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                        Close x
-                                    </button>
-                                    {!! \Czone\Theme\Themes\ThemeHelper::themePosition('top_menu') !!}
-                                </div>
 
+                        </div>
+                        <div id="menu-items" class="collapse navbar-collapse">
+                            <div class="menu-wrapper">
+                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                                    Close x
+                                </button>
+                                {!! \Czone\Theme\Themes\ThemeHelper::themePosition('top_menu') !!}
                             </div>
+
                         </div>
                     </nav>
                 </li>
@@ -301,24 +302,25 @@
             }
         })
 
+       // Get the header
+       var header = document.getElementById("top");
+
+       // Get the offset position of the navbar
+
+
         // below lines are by default theme provided
         function addaffix(scr){
-            if($(window).innerWidth() >= 1024){
-                if(scr > $('#top').innerHeight()){
-                    if(!$('#top').hasClass('affix')){
-                        $('#top').addClass('affix').addClass('animated');
+            var sticky = $(header).height();
+            if(window.pageYOffset > sticky) {
 
-                    }
-                }
-                else{
-                    if($('#top').hasClass('affix')){
-                        $('#top').prev().remove();
+                $("body").css({marginTop:sticky})
+                $('#top').addClass('affix').addClass('animated');
+            }else{
+                        //$('#top').prev().remove();
                         $('#top').removeClass('affix').removeClass('animated');
+                $("body").css({marginTop:0})
 
-                    }
-                }
             }
-            else $('#top').removeClass('affix');
         }
         $(window).scroll(function() {
             var scrollTop = $(this).scrollTop();

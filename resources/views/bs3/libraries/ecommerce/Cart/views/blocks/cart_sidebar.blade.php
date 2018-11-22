@@ -1,4 +1,4 @@
-<div id="cartform">
+<div id="cartform" class="cart-sidebar">
     {{--<div>Cart</div>--}}
     <table class="cart-items haft-border" v-if="cart">
         <thead>
@@ -12,8 +12,7 @@
             <th>
                 Quantity
             </th>
-            <th>Tax </th>
-            <th>Tax Amount</th>
+            <th>Tax</th>
             <th>
                 Amount
             </th>
@@ -30,51 +29,46 @@
                                 </a>
                             </li>
                             <li class="link">
-                                <a :href="item.cartable.product_url">
-                                    <span class="title-5">@{{item.cartable.product?item.cartable.product.title:item.cartable.title}}</span>
-                                    <br/>
-                                    <span v-if="item.cartable.attributeValues" v-for="(attribute,index) in item.cartable.attributeValues">
+                                <a :href="item.cartable.product_url" style="display: block">
+                                    <div class="title-4">@{{item.cartable.product?item.cartable.product.title:item.cartable.title}}</div>
+                                </a>
+                                <div class="text-nowrap">
+                                  <span class="text-small" v-if="item.cartable.attributeValues" v-for="(attribute,index) in item.cartable.attributeValues">
                                           @{{attribute.attribute.title}}: @{{(item.cartable.attributeValues.length-1 > index)?attribute.title+',':attribute.title}}
 
-                                    </span>
-                                </a>
-                                <br>
-                                <span class="variant_title">SKU: @{{item.cartable.sku}}</span>
-                                <br>
+                                  </span>
+                                </div>
+                                <div class="text-small">SKU: @{{item.cartable.sku}}</div>
                             </li>
                         </ul>
 
                     </td>
-                    <td class="title-1" data-title="Price">
+                    <td class="title-2" data-title="Price">
                        @{{item.cartable.formatted_price}}
                     </td>
                     <td data-title="Quantity">
                         @{{item.quantity}}
                     </td>
-                    <td>
+                    <td data-title="Tax">
                         <div v-if="item.taxes" v-for="(itemTax) in item.taxes">
-                            @{{ itemTax.title + ' '+itemTax.rate+'%' }}
+                            @{{ itemTax.tax }} <span class="text-tiny text-nowrap">(@{{ itemTax.title + ' '+itemTax.rate+'%' }})</span>
                         </div>
+
                     </td>
-                    <td>
-                        <div v-if="item.taxes" v-for="(itemTax) in item.taxes">
-                            @{{ itemTax.tax }}
-                        </div>
-                    </td>
-                    <td class="total title-1" data-title="Amount">
+                    <td class="total title-2" data-title="Amount">
                         @{{ getFormattedPrice(item.taxes?calculateSubTotal(item.taxes, item.cartable.price*item.quantity):item.cartable.price*item.quantity) }}
                     </td>
                 </tr>
             </tbody>
         <tfoot>
             <tr>
-                <td colspan="6">
+                <td colspan="5">
                     <p class="text-info">Tax will be shown, after shipping info is submitted(for INDIA only).</p>
                 </td>
             </tr>
 
             <tr class="bottom-summary">
-                <td colspan="3">
+                <td colspan="2">
 
                     <p>Sub Total:</p>
                     <p>Total Tax: </p>

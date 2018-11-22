@@ -5,8 +5,9 @@
 @section('content')
     <div class="container">
     <div class="row">
-                <h1>Order #{{$model->id}}</h1>
+
                 <div class="col-md-18" style="margin-top: 10px">
+                    <h1 style="margin-bottom: 10px">Order #{{$model->id}}</h1>
 
                     <button class="btn" onclick="window.location = '{{route('customers.edit')}}'">My Profile</button>
 
@@ -138,7 +139,7 @@
                     @endif
 
                     @if($model->status  ==  \Czone\Sales\Models\Order::STATUS_CANCELED)
-                        <span>Canceled</span>
+                        <span>Cancelled</span>
                     @endif
                 </div>
                 <div class="col-md-6">

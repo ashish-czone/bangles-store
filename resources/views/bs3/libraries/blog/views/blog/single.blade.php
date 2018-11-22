@@ -28,7 +28,7 @@ Blogs
                                     <article class="blogs-item">
                                         <div class="row">
                                             <div class="article-content single-article-content col-md-24">
-                                                <div>
+                                                <div class="clearfix" style="margin-bottom: 15px">
                                                     @component('blog::blog.elements.date', ['post' => $post, 'class' => 'date'])
                                                     @endcomponent
                                                     <h4 class="blog-title">{{$post->title}}</h4>
