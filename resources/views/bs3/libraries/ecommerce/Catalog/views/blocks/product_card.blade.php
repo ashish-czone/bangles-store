@@ -41,7 +41,7 @@
             <form action="#" method="post">
                 <div class="effect-ajax-cart">
                     <input name="quantity" value="1" type="hidden">
-                    <a class="select-option" {!! \Czone\ECommerce\Catalog\CatalogHelper::productDetailLinkTarget() !!} href="{{route('product.view', [$product->slug])}}"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Option</span></a>
+                    <a class="select-option" {!! \Czone\ECommerce\Catalog\CatalogHelper::productDetailLinkTarget() !!} href="{{route('product.view', ['slug' => $product->slug, 'variant_id' => $product->id])}}"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Option</span></a>
                 </div>
             </form>
             <div class="product-ajax-qs hidden-xs hidden-sm">

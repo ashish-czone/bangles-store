@@ -117,7 +117,10 @@
                                                     <a href="{{route('orders.view', $order->id)}}" title="view order detail">#{{$order->id}}</a>
                                                 </td>
                                             <td>
-                                                <span class="note">{{$order->status}}</span>
+                                                @php
+                                                    $orderStatus = Czone\Sales\Models\Order::getStatusOptions();
+                                                @endphp
+                                                <span class="note">{{ $orderStatus[$order->status] }}</span>
                                             </td>
                                             {{--<td>
                                                 <table style="overflow: scroll; height: 10px;">
