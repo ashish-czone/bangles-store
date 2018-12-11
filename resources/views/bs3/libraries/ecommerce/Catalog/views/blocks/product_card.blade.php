@@ -1,7 +1,7 @@
 @php $item = $product->variant?$product->variant:$product @endphp
 <ul class="row-container list-unstyled clearfix">
     <li class="row-left">
-        <a href="{{route('product.view', ['slug' => $product->slug, 'variant_id' => $product->id])}}" class="container_item">
+        <a href="{{route('product.view', isset($variantId)? ['slug' => $product->slug, 'variant_id' => $variantId]: ['slug' => $product->slug])}}" class="container_item">
             <img src="{{ \Czone\ECommerce\Catalog\Models\ProductImage::imageUrl($item->image?$item->image->file_thumbnails[isset($thumbnail)?$thumbnail:'MEDIUM']:null)}}" class="img-responsive" alt="{{$item->image && $item->image->alt?$item->image->alt:$item->title}}">
             <span class="sale_banner">
                 @if($item->regular_price > $item->price)
@@ -15,7 +15,7 @@
     </li>
     <li class="row-right parent-fly animMix">
         <div class="product-content-left">
-            <a class="title-5" href="{{route('product.view', ['slug' => $product->slug, 'variant_id' => $product->id])}}">{{$product->title}}</a>
+            <a class="title-5" href="{{route('product.view', isset($variantId)? ['slug' => $product->slug, 'variant_id' => $variantId]: ['slug' => $product->slug])}}">{{$product->title}}</a>
             <span class="spr-badge" id="spr_badge_129323821155" data-rating="0.0">
 															<span class="spr-starrating spr-badge-starrating"><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i><i class="spr-icon spr-icon-star-empty" style=""></i></span>
 															<span class="spr-badge-caption">
@@ -41,7 +41,7 @@
             <form action="#" method="post">
                 <div class="effect-ajax-cart">
                     <input name="quantity" value="1" type="hidden">
-                    <a class="select-option" {!! \Czone\ECommerce\Catalog\CatalogHelper::productDetailLinkTarget() !!} href="{{route('product.view', [$product->slug])}}"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Option</span></a>
+                    <a class="select-option" {!! \Czone\ECommerce\Catalog\CatalogHelper::productDetailLinkTarget() !!} href="{{route('product.view', isset($variantId)? ['slug' => $product->slug, 'variant_id' => $variantId]: ['slug' => $product->slug])}}"><i class="fa fa-th-list" title="Select Options"></i><span class="list-mode">Select Option</span></a>
                 </div>
             </form>
             <div class="product-ajax-qs hidden-xs hidden-sm">
