@@ -28,13 +28,13 @@
             /* Handle main slideshow */
             if($('#home-slider-widget-{{$widget->id}}').length){
                 var k;
-                if($(window),innerWidth>=1200)
+                if($(window).innerWidth()>=992)
                     k = $(window).innerHeight()+'px';
                 else
-                if($(window),innerWidth>=768)
-                    k = "50%";
+                if($(window).innerWidth()>=768)
+                    k = "40%";
                 else
-                    k = "30%";
+                    k = "40%";
                 $('#home-slider-widget-{{$widget->id}}').camera({
                     height: k,
                     time:@if(isset($options['slide_interval'])) {{$options['slide_interval']}} @else 2000 @endif,

@@ -67,25 +67,27 @@
                 </td>
             </tr>
 
-            <tr class="bottom-summary">
-                <td colspan="2">
-
-                    <p>Sub Total:</p>
-                    <p>Total Tax: </p>
-                    <p>Total Amount:</p>
-                    <p>Shipping Charges</p>
-                    <p>Amount Payable</p>
-                </td>
-                <td data-title="Total" colspan="3">
-
-                    <p>@{{ getFormattedPrice(cart.amount) }} (excluding tax)</p>
-                    <p>@{{ getFormattedPrice(cart.totalTax?cart.totalTax:0) }}</p>
-                    <p>@{{ getFormattedPrice(cart.totalTax?cart.amount+cart.totalTax:cart.amount) }} (including tax)</p>
-                    <p>@{{ getFormattedPrice(cart.shippingAmount?cart.shippingAmount:0) }}</p>
-                    <p>@{{ getFormattedPrice(cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount):cart.amount) }}</p>
-                </td>
+           <tr><td colspan="5" class="font-bold">Order Summary</td></tr>
+            <tr class="item no-border">
+                <td class="hidden-1024-and-down" colspan="2">Sub Total:</td>
+                <td data-title="Sub Total" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.amount) }} (excluding tax)</td>
             </tr>
-
+            <tr class="item no-border">
+                <td class="hidden-1024-and-down" colspan="2">Total Tax: </td>
+                <td data-title="Total Tax" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.totalTax?cart.totalTax:0) }}</td>
+            </tr>
+            <tr class="item no-border">
+                <td class="hidden-1024-and-down" colspan="2">Total Amount:</td>
+                <td data-title="Total Amount" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.totalTax?cart.amount+cart.totalTax:cart.amount) }} (including tax)</td>
+            </tr>
+            <tr class="item no-border">
+                <td class="hidden-1024-and-down" colspan="2">Shipping Charges</td>
+                <td data-title="Shipping Charges" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.shippingAmount?cart.shippingAmount:0) }}</td>
+            </tr>
+            <tr class="item no-border">
+                <td class="hidden-1024-and-down" colspan="2">Amount Payable</td>
+                <td data-title="Amount Payable" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount):cart.amount) }}</td>
+            </tr>
             </tfoot>
     </table>
 </div>

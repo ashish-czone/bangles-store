@@ -93,7 +93,10 @@ blockquote p{font-weight:600;margin-bottom:15px;line-height:1.3em;font-size:1em;
 .status_fulfilled{text-transform:capitalize;color:#666666;}
 .status_unfulfilled{text-transform:capitalize;color:#ff2222;}
 .dropdown-menu.focus{display:block !important;}
-.wrap-table{overflow-y:hidden;overflow-x:auto;clear:both;margin-bottom:110px;margin-top:30px;}
+.wrap-table{overflow-y:hidden;overflow-x:auto;clear:both;margin-bottom:10px;margin-top:0px;}
+.page-wishlist .wrap-table{
+    margin-top: 10px;
+}
 .cart-items .action button{background:none;border:0;color:#000000;font-size:12px;font-family:'Lato', sans-serif;text-transform:uppercase;font-weight:300;}
 .cart-items .action button i.fa{line-height:10px;border:1px solid #000;border-radius:50%;padding:7px;text-align:center;font-size:15px;color:#000;margin-right:10px;}
 select{width:134px;background-color:#ffffff;background-image:none;filter:none;-webkit-box-shadow:none;-moz-box-shadow:none;box-shadow:none;-webkit-border-radius:0px;-moz-border-radius:0px;border-radius:0px;border:1px solid #dedede;outline:none;height:40px;line-height:20px;padding:6px;font-style:italic;}

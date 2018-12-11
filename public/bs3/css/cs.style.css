@@ -48,7 +48,7 @@ input:-ms-input-placeholder{color:#b4b4b4;}
 .btn-group,
 .btn-navbar{cursor:pointer;}
 .btn-group.open .dropdown-toggle{box-shadow:none;}
-#top .top a:hover{color:#a07936;}
+#top .top a:hover, #top .top #loginButton:hover a{color:#a07936;}
 .dropdown-menu > .active > a,
 .dropdown-menu > .active > a:hover,
 .dropdown-menu > .active > a:focus,
@@ -77,11 +77,14 @@ input:focus,
 #header-search i.fa{font-size:12px;vertical-align:-10px;line-height:9px;}
 #header-search i.fa:focus{outline:none;}
 ul.list-inline{margin-left:0;margin-bottom:0;}
-header#top.affix{z-index:999;width:100%;opacity: 1}
+header#top.affix{z-index:999;width:100%;opacity: 1;position: fixed!important;}
 @media (max-width: 767px) {
     header{
         top:0;z-index:999;width:100%;background-color:rgba(255,255,255,.8);
         border-bottom: 1px solid #e3e3e3;
+    }
+    .templateIndex header#top{
+        opacity: 1;
     }
     body{
 
@@ -454,8 +457,8 @@ button:focus{outline:none !important;}
 #contact-form h3{margin-top:0;}
 .contact-form .alert-danger{margin:10px 0;}
 .contact-page .left-block,
-.contact-page .right-block{margin-bottom:50px;}
-.contact-page .right-block ul.right-content{margin-bottom:50px;}
+.contact-page .right-block{margin-bottom:0;}
+.contact-page .right-block ul.right-content{margin-bottom:20px;}
 #contact-form li:first-child{padding-top:0;}
 .contact-page .right-block .title h6{border-bottom:none;padding-bottom:0;margin-bottom:10px;}
 .contact-page i.fa{margin-right:10px;}
@@ -469,7 +472,7 @@ button:focus{outline:none !important;}
 .contact-page ul.right-content li.pinterest i.fa-circle{color:#e01738;}
 .group-faq{padding-left:15px;padding-right:15px;}
 .form-control{font-size:13px !important;}
-#register-form{margin-left:0;margin-right:0;margin-bottom:110px;}
+#register-form{margin-left:0;margin-right:0;margin-bottom:0;}
 #register-form .form-control{height:40px;width:45%;}
 #register-form li,
 #customer-login ul li,
@@ -480,10 +483,10 @@ button:focus{outline:none !important;}
 .login-wrapper button{margin-bottom:15px;margin-top:18px;}
 #customer_detail .fa,
 .address_info .fa{font-size:40px;color:#969696;font-weight:200;padding-right:25px;}
-#customer_orders .sb-title{margin-top:5px;margin-bottom:17px;}
+#customer_orders .sb-title{margin-top:5px;margin-bottom:0px;}
 .customer_address_table .set_default input{vertical-align:-1px;}
 .customer_address span.update button{margin-left:-15px;}
-div.customer_address{margin-bottom:45px;}
+div.customer_address{margin-bottom:15px;}
 .address_info .address1,
 .address .address1{font-size:13px;color:#000000;font-family:'Lato', sans-serif;font-weight:400;line-height:7px;}
 .address_actions .fa-edit{color:#054b8a;font-size:20px;margin-right:5px;margin-top:5px;}
@@ -502,6 +505,10 @@ div.customer_address{margin-bottom:45px;}
 #login-form ul.login-wrapper > li{color:#969696;}
 #login-form ul.login-wrapper > li > a.action{color:#141414;}
 #login-form ul.login-wrapper > li > a.return{text-decoration:underline;}
+.alert{
+    position: relative;
+    z-index: 999999;
+}
 .alert-danger,
 .alert-success{background-color:#f2e4cc;border:none;color:#000;border-radius:0;font-size:12px;text-transform:uppercase;font-weight:500;}
 .alert,
@@ -621,7 +628,7 @@ h6.general-title{text-align:center;margin-top:37px;margin-bottom:37px;}
 .element .row-right span.dash,
 #product-info-right span.dash,
 #quick-shop-price-container.detail-price span.dash{color:#cccccc;}
-#content .content{background-color:#f7f7f7;padding-bottom:50px;}
+#content .content{background-color:#f7f7f7;padding-bottom:20px;}
 .templateIndex #content .content{background-color:transparent;padding-bottom:0;}
 .collection-banner{margin-top:43px;}
 #options{margin-top:50px;margin-bottom:30px;}
@@ -937,17 +944,17 @@ table{border:1px solid #ebebeb;}
 .sidebar .blogs-item ul.post{padding-top:10px;padding-bottom:10px;}
 form.comment-form{margin-top:20px;}
 #comment-form h2{margin-top:40px;}
-#comments{margin-top:53px;}
+#comments{margin-top:20px;}
 #comments .mini-line{margin-bottom:25px;}
 #comments .comment-head,
 #comments .comment-content,
 #comments .post-reply{margin-left:15px;margin-right:15px;}
 #comments .comment{
     background-color: white;
-    padding: 20px;
+    padding: 10px;
     border: 1px solid #eeeeee;
     border-radius: 4px;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
 }
 #comments .comment-comment{
     font-weight: 400;
@@ -961,14 +968,18 @@ form.comment-form{margin-top:20px;}
     align-items: center;
 }
 #comments .comment-reply{
-    margin: 10px 30px 0 60px;
+    margin: 0px 30px 0 60px;
 }
-#comments .comment-reply:not(:last-child){
-    border-bottom: 1px solid #eeeeee;
-    margin-bottom: 20px;
+#comments .comment-reply:not(:first-child){
+    margin-top: 10px;
 }
 
-#comments .comment-content{margin-bottom:25px;}
+#comments .comment-reply:not(:last-child){
+    border-bottom: 1px solid #eeeeee;
+    /*margin-bottom: 20px;*/
+}
+
+/*#comments .comment-content{margin-bottom:25px;}*/
 
 .comment-reply-form{
     background-color: #eee;
@@ -982,7 +993,7 @@ form.comment-form{margin-top:20px;}
 }
 #comment-form .alert{margin-left:0;margin-right:0;}
 #comment-form .contact-form{margin-bottom:0;}
-#comments .post{margin-bottom:10px;font-size:11px;font-family:'Lato', sans-serif;font-weight:400;color:#202020;text-transform:uppercase;}
+#comments .post{margin-bottom:5px;font-size:11px;font-family:'Lato', sans-serif;font-weight:400;color:#202020;text-transform:uppercase;}
 .article-content .date p{font-size:34px;line-height:36px;text-align:center;color:#202020;font-family:'Quicksand', sans-serif;font-weight:500;margin:0;}
 .article-content .date small{background:#a07936;font-size:12px;line-height:12px;font-weight:600;color:#fff;text-transform:uppercase;padding:8px 0;display:block;border-top-left-radius:10px;border-top-right-radius:10px;font-family:'Belleza', sans-serif;}
 #comment-form .general-title{padding-left:0;}
@@ -1530,4 +1541,8 @@ ul#price-table{display:block;width:100%;height:auto;margin-top:40px;}
 
 .cart-sidebar table tbody td, .cart-sidebar table tfoot td, .cart-sidebar table thead th, .cart-sidebar table thead td{
     padding: 10px 8px;
+}
+
+.page ul{
+    padding: 0 0 0 20px;
 }

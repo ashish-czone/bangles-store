@@ -142,6 +142,9 @@
     #prod-related-wrapper .row-left .hoverBorder a.wish-list{top:160%;}
     .owl-theme .owl-controls{right:8.5%;}
     #prod-related-wrapper .row-left .hoverBorder:hover .overlay_mask{border:0;}
+    .hidden-1024-and-down{
+        display: none;
+    }
     table,
     thead,
     tbody,
@@ -708,4 +711,15 @@
     div.jGrowl div.jGrowl-notification, div.jGrowl div.jGrowl-closer{margin:20px 15px;}
     .article-content .date{width:22%;float:left;display:inline-block;*display:inline;zoom:1;}
     .article-content h4{width:calc(100% - 22% - 10px);float:left;display:inline-block;*display:inline;zoom:1;}
+}
+
+tr.no-border{
+    border: 0!important;
+}
+tr.no-border td{
+    border: 0!important;
+}
+
+.font-bold{
+    font-weight: bold!important;
 }

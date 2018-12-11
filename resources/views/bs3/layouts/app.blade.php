@@ -160,4 +160,12 @@
 @endforeach
 
 @stack('script')
+<script>
+    $(function () {
+        setTimeout(function () {
+            $('.alert').fadeOut(400);
+        }, 3000)
+
+    })
+</script>
 </body>
