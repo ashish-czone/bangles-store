@@ -35,7 +35,7 @@
                                         </h1>
                                         <div class="product-details">
                                         <div id="product-image" class="product-image row ">
-                                            <div id="detail-left-column" class="hidden-xs left-coloum col-sm-6 col-sm-6 fadeInRight not-animated" data-animate="fadeInRight">
+                                            <div id="detail-left-column" class="hidden-xs left-coloum col-sm-6 col-sm-6">
                                                 <div id="gallery_main" class="product-image-thumb thumbs full_width ">
 
                                                     <ul class="slide-product-image">
@@ -58,7 +58,7 @@
                                                 </ul>
                                             </div>
 
-                                            <div style="overflow: hidden" class="image featured col-smd-18 col-sm-18 fadeInUp not-animated" data-animate="fadeInUp">
+                                            <div style="overflow: hidden" class="image featured col-smd-18 col-sm-18">
                                                 <img id="big-image" :src="product.image?product.image.file_thumbnails.LARGE:defaultThumbImage" :data-zoom-image="product.image?product.image.file:defaultZoomImage" :alt="product.image && product.image.alt?product.image.alt:product.title" />
 
                                             </div>
