@@ -26,7 +26,7 @@
                                 <h1 id="page-title">{{$page->title}}</h1>
                             </div>
                             <div id="col-main" class="col-md-24 normal-page clearfix">
-                                <div class="page about-us ">
+                                <div class="page">
                                     {!! $page->description !!}
                                 </div>
                             </div>

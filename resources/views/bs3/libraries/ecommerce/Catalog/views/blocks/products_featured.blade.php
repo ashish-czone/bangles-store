@@ -9,7 +9,7 @@
                     <div class="home_fp_wrapper">
                         <div id="home_fp_{{$widget->id}}">
                             @foreach($products as $key=>$product)
-                            <div class="element no_full_width not-animated" data-animate="fadeInUp" data-delay="{{$key*200}}">
+                            <div class="element no_full_width">
                                 @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#quick-shop-modal', 'thumbnail' => 'MEDIUM'])
                                 @endcomponent
                             </div>

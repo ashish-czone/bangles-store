@@ -9,7 +9,7 @@
                     <div class="home_products_wrapper">
                         <div id="home_products">
                             @foreach($products as $product)
-                            <div class="element no_full_width col-md-8 col-sm-8 not-animated" data-animate="fadeInUp" data-delay="0">
+                            <div class="element no_full_width col-md-8 col-sm-8">
                                 @component('catalog::blocks.product_card', ['product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#quick-shop-modal', 'thumbnail' => 'LARGE'])
                                 @endcomponent
                             </div>
