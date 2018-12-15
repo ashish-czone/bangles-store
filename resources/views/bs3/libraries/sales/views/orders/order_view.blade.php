@@ -111,7 +111,7 @@
                             <td class="text-center"><strong style="font-size: 16px;">Order Summary</strong></td>
                         </tr>
                         <tr>
-                            <td colspan="7" class="display-1025-up">Sub Total</td>
+                            <td colspan="7" class="display-1025-up">Total Price</td>
                             <td class="text-right"><strong><span class="money"> {{\Czone\Core\Api\Utils::getFormattedCurrency($model->total_amount)}}</span> </strong> (excluding tax)</td>
                         </tr>
                         <tr>

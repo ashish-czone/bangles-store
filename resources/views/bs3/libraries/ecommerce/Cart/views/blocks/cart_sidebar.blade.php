@@ -61,16 +61,12 @@
                 </tr>
             </tbody>
         <tfoot>
-            <tr>
-                <td colspan="5">
-                    <p class="text-info">Tax and Shipping Charges will be shown, after shipping info is submitted</p>
-                </td>
-            </tr>
+
 
            <tr><td colspan="5" class="font-bold">Order Summary</td></tr>
             <tr class="item no-border">
-                <td class="hidden-1024-and-down" colspan="2">Sub Total:</td>
-                <td data-title="Sub Total" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.amount) }} (excluding tax)</td>
+                <td class="hidden-1024-and-down" colspan="2">Total Price:</td>
+                <td data-title="Total Price" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.amount) }} (excluding tax)</td>
             </tr>
             <tr class="item no-border">
                 <td class="hidden-1024-and-down" colspan="2">Total Tax: </td>
@@ -88,6 +84,11 @@
                 <td class="hidden-1024-and-down" colspan="2">Amount Payable</td>
                 <td data-title="Amount Payable" colspan="3" class="font-bold">@{{ getFormattedPrice(cart.shippingAmount || cart.totalTax?(cart.amount+cart.totalTax+cart.shippingAmount):cart.amount) }}</td>
             </tr>
+           <tr>
+               <td colspan="5">
+                   <p class="text-info">Tax and Shipping Charges will be shown, after shipping info is submitted</p>
+               </td>
+           </tr>
             </tfoot>
     </table>
 </div>

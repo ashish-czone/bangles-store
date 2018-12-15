@@ -181,7 +181,7 @@
     #order-details tbody td:nth-of-type(5):before{content:"Quantity";}
     #order-details tbody td:nth-of-type(7):before{content:"Tax";}
     #order-details tbody td:nth-of-type(8):before{content:"Amount";}
-    #order-details tfoot tr:nth-of-type(2) td:before{content:"Sub Total";}
+    #order-details tfoot tr:nth-of-type(2) td:before{content:"Total Price";}
     #order-details tfoot tr:nth-of-type(3) td:before{content:"Total Tax";}
     #order-details tfoot tr:nth-of-type(4) td:before{content:"Shipping Charges";}
     #order-details tfoot tr:nth-of-type(5) td:before{content:"Total Amount";}
