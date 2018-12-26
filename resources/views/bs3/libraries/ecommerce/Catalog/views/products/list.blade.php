@@ -142,7 +142,7 @@
                                                 @foreach($products as $product)
 
                                                     <li class="element first no_full_width" data-alpha="{{$product->title}}" data-price="{{$product->price}}">
-                                                        @component('catalog::blocks.product_card', [/*'variantId' => $product->id,*/ 'product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#card-quick-shop-modal'])
+                                                        @component('catalog::blocks.product_card', ['variantId' => \Request::input('filters')?$product->id:null, 'product' => $product, 'modalHref' => route('product.shortview', [$product->slug]), 'modalTarget' => '#card-quick-shop-modal'])
                                                         @endcomponent
                                                     </li>
                                                 @endforeach
