@@ -35,8 +35,11 @@
                     k = "40%";
                 else
                     k = "40%";
+
+                k = "46%";
                 $('#home-slider-widget-{{$widget->id}}').camera({
                     height: k,
+                    minHeight: '100px',
                     time:@if(isset($options['slide_interval'])) {{$options['slide_interval']}} @else 2000 @endif,
                     pagination: false,
                     thumbnails: false,
